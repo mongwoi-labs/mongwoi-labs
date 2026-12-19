@@ -1,8 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="t d">
-<title id="t">Mongwoiching Marma — Learn deeply. Build thoughtfully.</title><desc id="d">Minimal dark editorial banner with an abstract constellation of connected ideas.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d18"/><stop offset=".64" stop-color="#101e2d"/><stop offset="1" stop-color="#142e35"/></linearGradient><radialGradient id="halo"><stop stop-color="#347a80" stop-opacity=".23"/><stop offset="1" stop-color="#347a80" stop-opacity="0"/></radialGradient><linearGradient id="rule"><stop stop-color="#7ce1d2"/><stop offset="1" stop-color="#7ce1d2" stop-opacity="0"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#80b5c7" stroke-opacity=".045"/></pattern></defs>
-<rect width="1280" height="300" rx="14" fill="url(#bg)"/><rect width="1280" height="300" rx="14" fill="url(#grid)"/><ellipse cx="1040" cy="150" rx="230" ry="145" fill="url(#halo)"/>
-<g font-family="Arial,Helvetica,sans-serif"><text x="60" y="112" font-size="57" font-weight="700" letter-spacing="-2.3" fill="#f1f5f9">Mongwoiching Marma</text><text x="63" y="162" font-size="30" font-family="Georgia,serif" fill="#c9e4e3">Learn deeply. Build thoughtfully.</text><path d="M63 187H725" stroke="url(#rule)" stroke-width="1.5"/><text x="63" y="225" font-size="18" fill="#9db8c9">Technology, philosophy &amp; the pursuit of knowledge.</text></g>
-<g transform="translate(1050 150)" fill="none" stroke="#87d9d1"><circle r="115" opacity=".13"/><circle r="87" opacity=".26"/><circle r="56" opacity=".18"/><ellipse rx="115" ry="45" transform="rotate(-32)" opacity=".36"/><ellipse rx="115" ry="45" transform="rotate(42)" opacity=".36"/><path d="M-93 -62 30 -82 105 -25 75 74 -34 82 -109 31Z" opacity=".32"/><path d="M-93 -62 75 74M30 -82 -34 82M105 -25 -109 31" opacity=".2"/><path d="M-30 -12Q-15 -19 0 -9Q15 -19 30 -12V24Q15 17 0 28Q-15 17 -30 24ZM0 -9V28" stroke="#bce8df" stroke-width="2.2" stroke-linejoin="round"/><g fill="#8be4d5" stroke="none"><circle cx="-93" cy="-62" r="3.5"/><circle cx="30" cy="-82" r="3.5"/><circle cx="105" cy="-25" r="4"/><circle cx="75" cy="74" r="3"/><circle cx="-34" cy="82" r="3"/><circle cx="-109" cy="31" r="3.5"/></g></g>
-<path d="M18 44V18H44M1236 282H1262V256" stroke="#8bd7cf" opacity=".55" stroke-width="1.4" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="t d">
+<title id="t">Mongwoiching Marma — Creative Product Architect</title><desc id="d">An original architectural composition of interlocking porcelain and copper forms on a slate background, representing ideas becoming useful products.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a28"/><stop offset="1" stop-color="#344b5d"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7e9"/><stop offset="1" stop-color="#c5d1d6"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9d7dd"/><stop offset="1" stop-color="#788fa0"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8199a9"/><stop offset="1" stop-color="#41596c"/></linearGradient>
+<linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efd7bd"/><stop offset=".5" stop-color="#bb886e"/><stop offset="1" stop-color="#835c4e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#9baebd" stop-opacity=".23"/><stop offset="1" stop-color="#9baebd" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c6d7de" stroke-opacity=".065"/></pattern>
+</defs>
+<rect width="1280" height="340" rx="18" fill="url(#bg)"/>
+<rect x="18" y="18" width="1244" height="304" rx="10" stroke="#d4dee3" stroke-opacity=".18" fill="none"/>
+<rect x="855" y="19" width="406" height="302" fill="url(#grid)"/>
+<ellipse cx="1060" cy="165" rx="220" ry="190" fill="url(#glow)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="61" font-size="13" font-weight="bold" letter-spacing="4" fill="#dac0aa">INDEPENDENT PRODUCT PRACTICE</text>
+<path d="M58 80H755" stroke="#bfd0d8" stroke-opacity=".25"/>
+<text x="56" y="146" font-family="Georgia,Times New Roman,serif" font-size="57" letter-spacing="-2.3" fill="#fff9ed">Mongwoiching Marma<tspan fill="#d5a68a">.</tspan></text>
+<text x="59" y="190" font-size="25" font-weight="bold" letter-spacing="1.6" fill="#ecdbc8">CREATIVE PRODUCT ARCHITECT</text>
+<text x="59" y="226" font-size="19" fill="#d4e0e7">Where imagination meets engineering.</text>
+<path d="M59 254H755" stroke="#bfd0d8" stroke-opacity=".25"/>
+<text x="59" y="284" font-size="12" letter-spacing="2.8" fill="#c3d2dc">LEARN DEEPLY</text><circle cx="193" cy="280" r="2" fill="#d5a68a"/>
+<text x="207" y="284" font-size="12" letter-spacing="2.8" fill="#c3d2dc">IMAGINE BOLDLY</text><circle cx="366" cy="280" r="2" fill="#d5a68a"/>
+<text x="380" y="284" font-size="12" letter-spacing="2.8" fill="#c3d2dc">BUILD THOUGHTFULLY</text>
+</g>
+<g transform="translate(862 24)">
+<ellipse cx="195" cy="265" rx="151" ry="23" fill="#080f19" opacity=".65" filter="url(#blur)"/>
+<path d="M31 228L180 163 345 227 196 292Z" fill="url(#light)"/>
+<path d="M31 228L196 292V306L31 242Z" fill="url(#face)"/>
+<path d="M196 292L345 227V241L196 306Z" fill="url(#edge)"/>
+<!-- A sculptural stepped portal: three interlocking dimensional solids -->
+<path d="M83 226V116L143 87V196L83 226Z" fill="url(#face)"/>
+<path d="M83 116L143 87 184 105 124 134Z" fill="url(#light)"/>
+<path d="M124 134L184 105V214L124 244Z" fill="url(#edge)"/>
+<path d="M83 116L124 134V244L83 226Z" fill="url(#face)"/>
+<path d="M124 84L220 40 279 62 183 107Z" fill="url(#light)"/>
+<path d="M124 84L183 107V157L124 135Z" fill="url(#face)"/>
+<path d="M183 107L279 62V113L183 157Z" fill="url(#edge)"/>
+<path d="M238 122L298 93 335 109 276 139Z" fill="url(#light)"/>
+<path d="M238 122L276 139V260L238 243Z" fill="url(#face)"/>
+<path d="M276 139L335 109V231L276 260Z" fill="url(#edge)"/>
+<!-- Central copper bridge conveys creation from idea to reality -->
+<path d="M144 194L212 163 272 188 204 221Z" fill="url(#copper)"/>
+<path d="M144 194L204 221V247L144 220Z" fill="#a57863"/>
+<path d="M204 221L272 188V214L204 247Z" fill="#745446"/>
+<path d="M83 116L124 134 184 105M124 84L183 107 279 62M238 122L276 139 335 109M144 194L204 221 272 188" stroke="#fff9ec" stroke-opacity=".76" fill="none" stroke-width="1.2"/>
+</g>
 </svg>
