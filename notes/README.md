@@ -14,7 +14,7 @@ A living index of learning directions, not a list of completed qualifications.
 
 ## Learning resources and work
 
-- [Open technology learning hub](https://github.com/Tahdaikhhui/Tohkkhui-Learning-Hub)
+- [Open technology learning hub](https://github.com/mongwoi-labs/Tohkkhui-Learning-Hub)
 - [Life Monologue](https://lifemonologue.netlify.app/)
 - [Project notes](projects.md)
 - [Project evaluation checklist](project-checklist.md)
