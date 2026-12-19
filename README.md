@@ -12,7 +12,7 @@ I believe the opportunity to learn should never depend on where we are born.
 
 — Elon Musk, [60 Minutes, March 18, 2012](https://www.elonmuskarchive.org/video/60-minutes-2012-03-18)
 
-[My projects](#what-im-building) · [LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/Tahdaikhhui) · [GitLab](https://gitlab.com/analog.tech)
+[My projects](#what-im-building) · [LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [GitLab](https://gitlab.com/analog.tech)
 
 </div>
 
@@ -26,15 +26,15 @@ That experience is why I believe knowledge should have no borders. I know what i
 
 ## What I'm building
 
-### [Origin Thinkers Academy](https://tahdaikhhui.github.io/Origin-Thinkers-Academy/)
+### [Origin Thinkers Academy](https://mongwoi-labs.github.io/Origin-Thinkers-Academy/)
 
 An educational project close to my heart. I want learners to have room to ask questions, explore ideas and discover the pleasure of understanding something for themselves. Origin brings together learning for children and more advanced study in science, mathematics, philosophy and other disciplines.
 
-### [German Pocket Teacher](https://tahdaikhhui.github.io/German-Pocket-Teacher/)
+### [German Pocket Teacher](https://mongwoi-labs.github.io/German-Pocket-Teacher/)
 
 A structured German learning workspace for people studying independently, with lessons, pronunciation, exercises and assessments.
 
-### [Finalora](https://tahdaikhhui.github.io/Finalora/)
+### [Finalora](https://mongwoi-labs.github.io/Finalora/)
 
 A workspace for independent creators preparing media for publication and delivery. I am exploring how much of that work can be done in the browser, with fewer separate tools and more control over personal files.
 
@@ -42,9 +42,9 @@ A workspace for independent creators preparing media for publication and deliver
 
 | Project | The idea behind it |
 | :--- | :--- |
-| [The Lantern Library](https://tahdaikhhui.github.io/lantern-library/) | Make openly accessible books easier to discover and read. |
-| [Everhold](https://tahdaikhhui.github.io/Everhold/) | Help people prepare for the responsibilities and relationships that must carry on when life changes unexpectedly. |
-| [Aetheris](https://tahdaikhhui.github.io/Aetheris/) | Explore a more intuitive way to understand weather and the atmosphere. |
+| [The Lantern Library](https://mongwoi-labs.github.io/lantern-library/) | Make openly accessible books easier to discover and read. |
+| [Everhold](https://mongwoi-labs.github.io/Everhold/) | Help people prepare for the responsibilities and relationships that must carry on when life changes unexpectedly. |
+| [Aetheris](https://mongwoi-labs.github.io/Aetheris/) | Explore a more intuitive way to understand weather and the atmosphere. |
 
 I am developing these projects independently. They are at different stages, and there is still much to learn from the people who use them.
 
