@@ -1,0 +1,13 @@
+{
+  "name": "mongwoi-labs",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node --test tests/site.test.mjs"
+  }
+}
