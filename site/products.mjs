@@ -1,3 +1,55 @@
+const releaseDetails = {
+  "origin": [
+    "Education platform",
+    "Children, independent learners and educators",
+    "Improve curriculum depth, reviewed learning sequences and accessibility."
+  ],
+  "german": [
+    "Learning workspace",
+    "Independent German learners",
+    "Strengthen pronunciation, active recall and reliable assessment."
+  ],
+  "praxis": [
+    "Practice environment",
+    "Students and early-career professionals",
+    "Improve realistic tasks, assessment and evidence quality."
+  ],
+  "finalora": [
+    "Creator workspace",
+    "Independent media creators and small production teams",
+    "Improve workflow reliability and device compatibility."
+  ],
+  "lantern": [
+    "Reading preview",
+    "Readers, students and independent researchers",
+    "Maintain verified editions and strengthen reading tools."
+  ],
+  "everhold": [
+    "Continuity workspace",
+    "People planning responsibilities and trusted support",
+    "Improve consent, recovery and transparent security boundaries."
+  ],
+  "aetheris": [
+    "Scientific visualization",
+    "Curious learners and weather-information users",
+    "Improve model provenance and observational comparison."
+  ],
+  "aevum": [
+    "Research candidate",
+    "Developers and cryptography researchers using test data",
+    "Seek independent review and interoperability validation."
+  ],
+  "orbit": [
+    "Editorial showcase",
+    "People researching product choices",
+    "Improve evidence-backed comparisons and buyer clarity."
+  ],
+  "press": [
+    "Sample-data preview",
+    "Independent newsletter publishers",
+    "Validate sponsorship workflows before live customer use."
+  ]
+};
 export const products = [
   {
     "id": "origin",
@@ -149,4 +201,4 @@ export const products = [
     "source": false,
     "url": "https://mongwoi-labs.github.io/PressPaid/"
   }
-];
+].map(p => ({ ...p, stage: releaseDetails[p.id][0], audience: releaseDetails[p.id][1], direction: releaseDetails[p.id][2] }));
