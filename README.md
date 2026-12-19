@@ -1,82 +1,65 @@
 <div align="center">
 
-<img src="assets/identity.svg" width="100%" alt="Mongwoiching Marma — Creative Product Architect. Where imagination meets engineering." />
+<img src="assets/identity.svg" width="100%" alt="Mongwoiching Marma — Creative Product Architect" />
 
 # Mongwoiching Marma
 
-**Creative Product Architect · Independent Builder**
+**Creative Product Architect**
 
-*Where imagination meets engineering, and technology serves human potential.*
+Based in Bangladesh. Building independently.
 
-[Explore my work](#selected-products) · [GitHub](https://github.com/Tahdaikhhui) · [GitLab](https://gitlab.com/analog.tech) · [LinkedIn](https://bd.linkedin.com/in/m0ng)
+[My projects](#what-im-building) · [LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/Tahdaikhhui) · [GitLab](https://gitlab.com/analog.tech)
 
 </div>
 
----
+## A little about me
 
-## Designing for human potential
+I grew up in a remote village in Bangladesh, where going to school meant long walks and access to books and technology was limited. I worked to support my education and eventually became a first-generation university graduate.
 
-I design and build digital products across education, creative productivity, privacy-conscious software and open knowledge. My work begins with a question: **how can technology make something genuinely better?**
+I studied Pali language and literature at the University of Chittagong. Outside the classroom, I became interested in computers, taught myself programming and started building things. I still spend much of my time learning, reading philosophy and trying to understand how the world works.
 
-From understanding the problem to defining a product, shaping its visual identity and developing its architecture, I approach each project as an opportunity to combine imagination with engineering discipline.
+That background is one reason I care so much about education. I know what it means to want to learn and have very little to learn with. Some of the products below grew directly out of that experience; others began with problems I wanted to understand for myself.
 
-I am a first-generation university graduate from Bangladesh, with an academic foundation in Pali language and literature and a growing technical practice shaped by independent learning, experimentation and real projects. Philosophy informs my thinking; technology gives that thinking a practical form.
+## What I'm building
 
-## Selected products
+### [Origin Thinkers Academy](https://tahdaikhhui.github.io/Origin-Thinkers-Academy/)
 
-| Product | What it is built to do | Explore |
-| :--- | :--- | :--- |
-| **Finalora** | Bring media preparation, publishing quality checks and professional delivery into a privacy-conscious creator workspace. | [Product](https://tahdaikhhui.github.io/Finalora/) |
-| **Origin Thinkers Academy** | Cultivate curiosity, reasoning and independent thought through a lifelong educational platform. | [Academy](https://tahdaikhhui.github.io/Origin-Thinkers-Academy/) |
-| **German Pocket Teacher** | Make structured German learning accessible through lessons, practice, pronunciation and assessment. | [Academy](https://tahdaikhhui.github.io/German-Pocket-Teacher/) |
-| **The Lantern Library** | Make rights-reviewed open editions available through a calm reading experience and original PDF downloads. | [Library](https://tahdaikhhui.github.io/lantern-library/) |
-| **Everhold** | Explore humane continuity planning for responsibilities, dependents and trusted helpers. | [Workspace](https://tahdaikhhui.github.io/Everhold/) |
-| **Aetheris** | Make modeled weather information understandable through global search and dimensional visualization. | [Weather](https://tahdaikhhui.github.io/Aetheris/) |
+An educational project close to my heart. I want learners to have room to ask questions, explore ideas and discover the pleasure of understanding something for themselves. Origin brings together learning for children and more advanced study in science, mathematics, philosophy and other disciplines.
 
-These are independently developed, evolving products and initiatives. Their public previews demonstrate the work, not a claim of commercial scale, security certification or funding.
+### [German Pocket Teacher](https://tahdaikhhui.github.io/German-Pocket-Teacher/)
 
-## My approach
+A structured German learning workspace for people studying independently, with lessons, pronunciation, exercises and assessments.
 
-**01 — Understand.** Study the human need, the constraints and the underlying system.
+### [Finalora](https://tahdaikhhui.github.io/Finalora/)
 
-**02 — Imagine.** Explore original product concepts, visual identities and meaningful interactions.
+A workspace for independent creators preparing media for publication and delivery. I am exploring how much of that work can be done in the browser, with fewer separate tools and more control over personal files.
 
-**03 — Architect.** Choose appropriate technology, modular structures and privacy-conscious data flows.
+### Other projects
 
-**04 — Build.** Turn concepts into usable software, employing AI-assisted development and open-source tools where appropriate.
-
-**05 — Verify.** Test functionality, accessibility, security boundaries and the experience across devices; improve based on evidence.
-
-## Technical practice
-
-| Area | Focus |
+| Project | The idea behind it |
 | :--- | :--- |
-| Product & experience | Product strategy, interface design, information architecture, accessible interactions, procedural SVG/CSS and dimensional visualization |
-| Application engineering | JavaScript, TypeScript, React, Next.js, browser APIs and static-first architectures |
-| Systems & security | Independent Go and Python projects, network analysis, application security and responsible experimentation |
-| Development workflow | Git, GitHub, GitLab, automated validation, technical documentation, AI-assisted engineering and iterative release practices |
+| [The Lantern Library](https://tahdaikhhui.github.io/lantern-library/) | Make openly accessible books easier to discover and read. |
+| [Everhold](https://tahdaikhhui.github.io/Everhold/) | Help people prepare for the responsibilities and relationships that must carry on when life changes unexpectedly. |
+| [Aetheris](https://tahdaikhhui.github.io/Aetheris/) | Explore a more intuitive way to understand weather and the atmosphere. |
 
-My toolkit reflects practical projects and ongoing learning, not an assertion of equal mastery in every technology.
+I am developing these projects independently. They are at different stages, and there is still much to learn from the people who use them.
 
-[Technical learning notebook](notes/README.md) · [Project evaluation checklist](notes/project-checklist.md)
+## How I work
 
-## Beyond software
+I enjoy the whole process of building a product, from the first sketch to the interface and the code behind it. My technical practice includes web development, TypeScript, JavaScript, Go, Python and software architecture. I also use AI-assisted development tools and open-source libraries, with testing and review as part of my work.
 
-I am interested in philosophy, intellectual history, scientific inquiry and the relationship between technological progress and human wisdom. Through [Life Monologue](https://lifemonologue.netlify.app/), I explore the questions of meaning, resilience and how to live.
+I am particularly interested in accessibility, privacy and the small design decisions that make software easier to live with.
 
-**Education:** BA in Pali Language and Literature, University of Chittagong (2024), alongside independent technical study and additional coursework.
+[Learning notebook](notes/README.md) · [Project evaluation checklist](notes/project-checklist.md) · [Earlier technical projects](notes/projects.md)
 
-## Open to meaningful collaboration
+## Away from the keyboard
 
-I welcome conversations with creators, educators, engineers, product-minded collaborators and early-stage investors who value useful technology and thoughtful design. My focus is on building demonstrable products, listening to users and developing sustainable opportunities grounded in evidence.
+I read philosophy and intellectual history, and I explore questions about life, resilience and meaning through [Life Monologue](https://lifemonologue.netlify.app/).
 
-[Connect on LinkedIn](https://bd.linkedin.com/in/m0ng) · [Explore GitHub](https://github.com/Tahdaikhhui) · [Explore GitLab](https://gitlab.com/analog.tech)
+There is something deeply satisfying about learning a difficult idea and finding a way to make it useful to someone else. That is the kind of work I hope to spend my life doing.
+
+If you are working on something worthwhile in education, technology or creative software, I would be glad to hear from you.
+
+[Find me on LinkedIn](https://bd.linkedin.com/in/m0ng)
 
 ---
-<div align="center">
-
-**Learn deeply. Imagine boldly. Build thoughtfully.**
-
-*Independent Builder · Bangladesh · Global Perspective*
-
-</div>

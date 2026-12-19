@@ -15,15 +15,13 @@
 <rect x="855" y="19" width="406" height="302" fill="url(#grid)"/>
 <ellipse cx="1060" cy="165" rx="220" ry="190" fill="url(#glow)"/>
 <g font-family="Arial,Helvetica,sans-serif">
-<text x="58" y="61" font-size="13" font-weight="bold" letter-spacing="4" fill="#dac0aa">INDEPENDENT PRODUCT PRACTICE</text>
+<text x="58" y="61" font-size="13" font-weight="bold" letter-spacing="4" fill="#dac0aa">INDEPENDENT BUILDER · BANGLADESH</text>
 <path d="M58 80H755" stroke="#bfd0d8" stroke-opacity=".25"/>
 <text x="56" y="146" font-family="Georgia,Times New Roman,serif" font-size="57" letter-spacing="-2.3" fill="#fff9ed">Mongwoiching Marma<tspan fill="#d5a68a">.</tspan></text>
 <text x="59" y="190" font-size="25" font-weight="bold" letter-spacing="1.6" fill="#ecdbc8">CREATIVE PRODUCT ARCHITECT</text>
-<text x="59" y="226" font-size="19" fill="#d4e0e7">Where imagination meets engineering.</text>
+<text x="59" y="226" font-size="19" fill="#d4e0e7">Learning, making things, and sharing what I discover.</text>
 <path d="M59 254H755" stroke="#bfd0d8" stroke-opacity=".25"/>
-<text x="59" y="284" font-size="12" letter-spacing="2.8" fill="#c3d2dc">LEARN DEEPLY</text><circle cx="193" cy="280" r="2" fill="#d5a68a"/>
-<text x="207" y="284" font-size="12" letter-spacing="2.8" fill="#c3d2dc">IMAGINE BOLDLY</text><circle cx="366" cy="280" r="2" fill="#d5a68a"/>
-<text x="380" y="284" font-size="12" letter-spacing="2.8" fill="#c3d2dc">BUILD THOUGHTFULLY</text>
+<text x="59" y="284" font-size="15" letter-spacing=".4" fill="#c3d2dc">A lifelong student of philosophy and technology.</text>
 </g>
 <g transform="translate(862 24)">
 <ellipse cx="195" cy="265" rx="151" ry="23" fill="#080f19" opacity=".65" filter="url(#blur)"/>
