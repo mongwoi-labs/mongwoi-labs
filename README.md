@@ -2,17 +2,15 @@
 
 <img src="assets/identity.svg" width="100%" alt="Mongwoiching Marma — Creative Product Architect" />
 
-# Mongwoiching Marma
+# Mongwoi Labs
+
+Mongwoiching Marma
 
 **Creative Product Architect**
 
 I believe the opportunity to learn should never depend on where we are born.
 
-*“When something is important enough, you do it even if it's not in your favor.”*
-
-— Elon Musk, [60 Minutes, March 18, 2012](https://www.elonmuskarchive.org/video/60-minutes-2012-03-18)
-
-[My projects](#what-im-building) · [LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [GitLab](https://gitlab.com/analog.tech)
+[Explore Mongwoi Labs](https://mongwoi-labs.github.io/mongwoi-labs/) · [My projects](#what-im-building) · [LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [GitLab](https://gitlab.com/analog.tech)
 
 </div>
 
@@ -69,3 +67,14 @@ If you are working on something worthwhile in education, technology or creative 
 [Find me on LinkedIn](https://bd.linkedin.com/in/m0ng)
 
 ---
+
+
+## Mongwoi Labs — parent platform
+
+Independent technology, research interests and product development. The portfolio includes the six projects above, [PraxisForge](https://mongwoi-labs.github.io/PraxisForge/), [Aevum Cipher](https://mongwoi-labs.github.io/Aevum-Cipher/) (research candidate; test data only), [OrbitPick](https://mongwoi-labs.github.io/OrbitLink/) and [PressPaid](https://mongwoi-labs.github.io/PressPaid/) (sample-data preview). Product branding and licensing remain independent.
+
+### Build the website
+
+Node 22 or newer. No runtime or build dependencies. Run `npm run build && npm test`. The default export is for the GitHub Pages repository path; `SITE_BASE='' npm run build` exports for a root path. GitHub Actions checks both paths and Chromium responsiveness before deploying. Enable GitHub Actions under Settings → Pages when necessary.
+
+The portfolio is an independent initiative, not an assertion of incorporation, funding or independent certification. All product illustrations are original conceptual artwork, not screenshots. Private source repositories remain private.
