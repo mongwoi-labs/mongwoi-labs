@@ -50,6 +50,8 @@ I am developing these projects independently. They are at different stages, and 
 
 ## How I work
 
+<p align="center"><img src="assets/knowledge-card.svg" width="100%" alt="Ideas grow through connection. Education, philosophy, design and engineering." /></p>
+
 I enjoy the whole process of building a product, from the first sketch to the interface and the code behind it. My technical practice includes web development, TypeScript, JavaScript, Go, Python and software architecture. I also use AI-assisted development tools and open-source libraries, with testing and review as part of my work.
 
 I am particularly interested in accessibility, privacy and the small design decisions that make software easier to live with.
