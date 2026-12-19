@@ -6,7 +6,7 @@
 
 **Creative Product Architect**
 
-Based in Bangladesh. Building independently.
+I believe the opportunity to learn should never depend on where we are born.
 
 *“When something is important enough, you do it even if it's not in your favor.”*
 
@@ -18,11 +18,11 @@ Based in Bangladesh. Building independently.
 
 ## A little about me
 
-I grew up in a remote village in Bangladesh, where going to school meant long walks and access to books and technology was limited. I worked to support my education and eventually became a first-generation university graduate.
+I grew up in a remote village, where going to school meant long walks and access to books and technology was limited. I worked to support my education and eventually became a first-generation university graduate.
 
 I studied Pali language and literature at the University of Chittagong. Outside the classroom, I became interested in computers, taught myself programming and started building things. I still spend much of my time learning, reading philosophy and trying to understand how the world works.
 
-That background is one reason I care so much about education. I know what it means to want to learn and have very little to learn with. Some of the products below grew directly out of that experience; others began with problems I wanted to understand for myself.
+That experience is why I believe knowledge should have no borders. I know what it means to want to learn and have very little to learn with. Some of the products below grew directly out of that experience; others began with problems I wanted to understand for myself.
 
 ## What I'm building
 
