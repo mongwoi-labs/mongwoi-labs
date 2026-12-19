@@ -19,9 +19,9 @@
 <path d="M58 80H755" stroke="#bfd0d8" stroke-opacity=".25"/>
 <text x="56" y="146" font-family="Georgia,Times New Roman,serif" font-size="57" letter-spacing="-2.3" fill="#fff9ed">Mongwoiching Marma<tspan fill="#d5a68a">.</tspan></text>
 <text x="59" y="190" font-size="25" font-weight="bold" letter-spacing="1.6" fill="#ecdbc8">CREATIVE PRODUCT ARCHITECT</text>
-<text x="59" y="226" font-size="18" fill="#d4e0e7">I want to build things that make the future worth looking forward to.</text>
+<text x="59" y="218" font-size="18" fill="#d4e0e7">“When something is important enough, you do it</text><text x="59" y="241" font-size="18" fill="#d4e0e7">even if it&apos;s not in your favor.”</text>
 <path d="M59 254H755" stroke="#bfd0d8" stroke-opacity=".25"/>
-<text x="59" y="284" font-size="15" letter-spacing=".4" fill="#c3d2dc">Philosophy &amp; technology</text>
+<text x="59" y="284" font-size="15" letter-spacing=".4" fill="#c3d2dc">— Elon Musk, 60 Minutes (2012)</text>
 </g>
 <g transform="translate(862 24)">
 <ellipse cx="195" cy="265" rx="151" ry="23" fill="#080f19" opacity=".65" filter="url(#blur)"/>

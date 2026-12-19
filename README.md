@@ -8,6 +8,10 @@
 
 Based in Bangladesh. Building independently.
 
+*“When something is important enough, you do it even if it's not in your favor.”*
+
+— Elon Musk, [60 Minutes, March 18, 2012](https://www.elonmuskarchive.org/video/60-minutes-2012-03-18)
+
 [My projects](#what-im-building) · [LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/Tahdaikhhui) · [GitLab](https://gitlab.com/analog.tech)
 
 </div>
