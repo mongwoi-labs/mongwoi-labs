@@ -1,0 +1,72 @@
+name: Validate and publish Mongwoi Labs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mongwoi-labs-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check root export
+        run: |
+          SITE_BASE='' npm run build
+          SITE_BASE='' npm test
+      - name: Check Pages export
+        run: |
+          npm run build
+          npm test
+      - name: Browser checks
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: evidence/
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
+      - name: Verify actual deployed revision
+        env:
+          SITE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          for i in $(seq 1 12); do
+            if test "$(curl -fsSL "${SITE_URL%/}/release.txt?revision=$GITHUB_SHA" || true)" = "$GITHUB_SHA"; then
+              curl -fsSL "${SITE_URL%/}/" | grep -q 'Curiosity is a place'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published revision could not be verified"
+          exit 1
