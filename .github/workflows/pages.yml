@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: mongwoi-labs-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -63,7 +63,7 @@ jobs:
         run: |
           for i in $(seq 1 12); do
             if test "$(curl -fsSL "${SITE_URL%/}/release.txt?revision=$GITHUB_SHA" || true)" = "$GITHUB_SHA"; then
-              curl -fsSL "${SITE_URL%/}/" | grep -q 'Curiosity is a place'
+              curl -fsSL "${SITE_URL%/}/" | grep -q 'Build for a world'
               exit 0
             fi
             sleep 5
