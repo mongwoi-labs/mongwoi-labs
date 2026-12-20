@@ -1,5 +1,13 @@
 # Mongwoi Labs release record
 
+## 2026-12-20 · Copyright and permissions
+
+Branch `main` · License commit `5b5e2c13c6bdfa880f8ed7cd8d340fe113b915f9`
+
+Added proprietary terms for project-controlled material, with exceptions for normal use, user work, third-party terms, prior licenses and statutory rights. Verified the license text and the Git tree against `e4e7a9f252c80ff67408bd614c66c1ac1bcf8649`. Application files, learning data and the README are unchanged.
+
+Learning Hub retains its existing MIT license. Verify the release marker, site responses and workflow results after publication. The [verification record](https://github.com/mongwoi-labs/mongwoi-labs/blob/verification/license-rollout/PROJECT_STATUS.md) will record the outcome.
+
 ## 2026-12-20 · Compact project gallery
 
 Tested [9c8b992860f0ca136c52330e1439d79a8e68b784](https://github.com/mongwoi-labs/mongwoi-labs/commit/9c8b992860f0ca136c52330e1439d79a8e68b784) on `feature/diamond-gallery` for release to `main`.
