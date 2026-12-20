@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/identity.svg" width="100%" alt="Mongwoiching Marma — Creative Product Architect" />
+<img src="assets/identity.svg" width="100%" alt="Mongwoiching Marma — Creative Product Architect. The opportunity to learn should never depend on where we are born." />
 
 # Mongwoi Labs
 
@@ -48,7 +48,7 @@ I am developing these projects independently. They are at different stages, and 
 
 ## How I work
 
-<p align="center"><img src="assets/knowledge-card.svg" width="100%" alt="Ideas grow through connection. Education, philosophy, design and engineering." /></p>
+<p align="center"><img src="assets/knowledge-card.svg" width="100%" alt="Learn without borders. Build with purpose. Curiosity, integrity, contribution." /></p>
 
 I enjoy the whole process of building a product, from the first sketch to the interface and the code behind it. My technical practice includes web development, TypeScript, JavaScript, Go, Python and software architecture. I also use AI-assisted development tools and open-source libraries, with testing and review as part of my work.
 
@@ -78,3 +78,7 @@ Independent technology, research interests and product development. The portfoli
 Node 22 or newer. No runtime or build dependencies. Run `npm run build && npm test`. The default export is for the GitHub Pages repository path; `SITE_BASE='' npm run build` exports for a root path. GitHub Actions checks both paths and Chromium responsiveness before deploying. Enable GitHub Actions under Settings → Pages when necessary.
 
 The portfolio is an independent initiative, not an assertion of incorporation, funding or independent certification. All product illustrations are original conceptual artwork, not screenshots. Private source repositories remain private.
+
+### Horizon visual identity
+
+The portfolio uses original vector artwork of architectural openings and distant hills. The name card expresses the human purpose behind the work; the discipline directory replaces the former network visualization. The public product routes and source links remain unchanged.
