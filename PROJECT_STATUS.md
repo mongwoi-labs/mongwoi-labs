@@ -1,5 +1,45 @@
 # Mongwoi Labs release record
 
+## 2026-12-20 · Rights verification
+
+Verification branch `verification/license-rollout` · Portfolio release `669e5d9d58d351cbaab24a3032f1f99144765c43`
+
+- Verified the published contents of 27 updated branches in 26 repositories. No executable application code changed. Preserved README files and revised licensing statements where needed. Compared archived license texts byte for byte with their original Git blobs.
+- The new terms reserve rights only in material the project controls. Existing grants, dedications, separately licensed dependencies, contributors’ rights, user work and statutory exceptions remain intact. Everhold retains AGPL for its core and CC BY for the protocol. The independent-work notice applies only to expressly designated separate material.
+- TOHKHHUI Learning Hub remains open to contributions under MIT. Both branches were untouched. Verified main at `2c9488f1e0ccca21cd46b2b7bd9ca35fadc64ec7` and gh-pages at `feb52c2cb3431332ca1992f06b9e9ab1fdd5760f`. The [contribution guide](https://github.com/mongwoi-labs/Tohkkhui-Learning-Hub/blob/main/CONTRIBUTING.md) and [MIT license](https://github.com/mongwoi-labs/Tohkkhui-Learning-Hub/blob/main/LICENSE) remain in place. Origin Thinkers Academy already has strict terms. Forks were excluded.
+- Verified all 14 public homepages returned HTTP 200. Confirmed the portfolio and library release markers, the live German course license and the unchanged Learning Hub homepage. Portfolio static checks passed 9/9 and the portfolio publication workflow succeeded.
+- The [Aevum Cipher browser job](https://github.com/mongwoi-labs/Aevum-Cipher/actions/runs/50574771513) failed at the browser test step, as did the [prior run](https://github.com/mongwoi-labs/Aevum-Cipher/actions/runs/50501787618). The [branch-based Pages job](https://github.com/mongwoi-labs/Aevum-Cipher/actions/runs/50574770424) passed. The served homepage was byte-identical to its pre-change copy.
+
+Next steps are to investigate the Aevum browser timeout and assertion in its own test suite before its next application release, and to retain earlier licenses with any reused material. Access settings are independent from copyright notices.
+
+### Revisions in public repositories
+
+| Repository | Branch | Verified commit |
+| --- | --- | --- |
+| About-Cyb3rHunter1337 | `main` | [93a19b24d7](https://github.com/mongwoi-labs/About-Cyb3rHunter1337/commit/93a19b24d7e48eef785be6e2826fb77dc929a3ce) |
+| Aetheris | `main` | [162d1a8e29](https://github.com/mongwoi-labs/Aetheris/commit/162d1a8e297773cb128af0c19783c3daf350b81d) |
+| Aevum-Cipher | `main` | [aa045eabf4](https://github.com/mongwoi-labs/Aevum-Cipher/commit/aa045eabf4c74952453d2551d836e68b5519ea32) |
+| CodeGuard | `main` | [66a0ee2ac3](https://github.com/mongwoi-labs/CodeGuard/commit/66a0ee2ac3ec90324cfde2fabd6185fa887497ce) |
+| Cyberguard | `main` | [155712d39f](https://github.com/mongwoi-labs/Cyberguard/commit/155712d39fff1659323129b5a8fb3b5f49479d3c) |
+| EditorPro-Hub | `main` | [037a12194a](https://github.com/mongwoi-labs/EditorPro-Hub/commit/037a12194a88af08b8cbf5719030b1d744673cef) |
+| Everhold | `main` | [806fd21b3a](https://github.com/mongwoi-labs/Everhold/commit/806fd21b3ad3fce73263ddc7a3751e1877ce270f179da936bbb82ada846cde4d) |
+| Finalora | `main` | [1120f66eb3](https://github.com/mongwoi-labs/Finalora/commit/1120f66eb3305a052764196f8495f86cbb680d5c) |
+| German-Pocket-Teacher | `gh-pages` | [c355972737](https://github.com/mongwoi-labs/German-Pocket-Teacher/commit/c3559727378b8cd25f0acaeda461c99da98eb58f) |
+| German-Pocket-Teacher | `main` | [0a83a9517f](https://github.com/mongwoi-labs/German-Pocket-Teacher/commit/0a83a9517feb75a237d2b97915cef06aacba1449) |
+| Hack-the-code | `main` | [c6a00a4d6b](https://github.com/mongwoi-labs/Hack-the-code/commit/c6a00a4d6bd0b2dc889471585d4872bea563ca0c) |
+| HyperGrid-Defenders-Lab | `main` | [08dc1dd3c4](https://github.com/mongwoi-labs/HyperGrid-Defenders-Lab/commit/08dc1dd3c41c8d97e06d8df9dc3a24de84691511) |
+| PhishGuardAI | `main` | [ffac9ee69b](https://github.com/mongwoi-labs/PhishGuardAI/commit/ffac9ee69b003dbd2a31e8b23f944b0e0cdd3782) |
+| PraxisForge | `main` | [1227cc8d40](https://github.com/mongwoi-labs/PraxisForge/commit/1227cc8d4054c3dc8ca9138e55b30e8c98bc3fb8) |
+| SecureFileTransferApp | `main` | [dafbe6e003](https://github.com/mongwoi-labs/SecureFileTransferApp/commit/dafbe6e00385f50e342eb31fbc9d6688bfaf5185) |
+| StreakHelper | `main` | [6d5e622e24](https://github.com/mongwoi-labs/StreakHelper/commit/6d5e622e247cf6e738d3f811f0f73c94a7820c51) |
+| bangladesh-gov-data-breach-analysis | `main` | [9877110362](https://github.com/mongwoi-labs/bangladesh-gov-data-breach-analysis/commit/98771103629dae6ae180254d3d7764e4fb7cfee7) |
+| bybit-2025-crypto-hack-analysis | `main` | [3315a7d24a](https://github.com/mongwoi-labs/bybit-2025-crypto-hack-analysis/commit/3315a7d24afa8879ec6debf1b7f608dd11c94081) |
+| mongwoi-labs | `main` | [669e5d9d58](https://github.com/mongwoi-labs/mongwoi-labs/commit/669e5d9d58d351cbaab24a3032f1f99144765c43) |
+| novacyberbarrier-firewall-project | `main` | [b4bf454ea4](https://github.com/mongwoi-labs/novacyberbarrier-firewall-project/commit/b4bf454ea4155a59094916a40ee1ee512d1e8ad3) |
+| prodigy-infotech-caesar-cipher-project | `main` | [4c0353ecb8](https://github.com/mongwoi-labs/prodigy-infotech-caesar-cipher-project/commit/4c0353ecb8521fc63e36b0672f2b548a5ab23421) |
+| sentinelmind-ai | `main` | [1e32c41736](https://github.com/mongwoi-labs/sentinelmind-ai/commit/1e32c41736d9592998694e41b17bc400d2f097ea) |
+| sniphawk | `main` | [364b907f3f](https://github.com/mongwoi-labs/sniphawk/commit/364b907f3f896566d0bc5028bd657edb64af1010) |
+
 ## 2026-12-20 · Copyright and permissions
 
 Branch `main` · License commit `5b5e2c13c6bdfa880f8ed7cd8d340fe113b915f9`
