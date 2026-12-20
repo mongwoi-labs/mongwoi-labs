@@ -64,7 +64,6 @@ export const products = [
     "color": "#355e91",
     "pale": "#dce8f5",
     "art": "book",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/Origin-Thinkers-Academy/"
   },
   {
@@ -79,7 +78,6 @@ export const products = [
     "color": "#ae603b",
     "pale": "#f4e1cd",
     "art": "language",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/German-Pocket-Teacher/"
   },
   {
@@ -94,7 +92,6 @@ export const products = [
     "color": "#856a42",
     "pale": "#eee3cf",
     "art": "forge",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/PraxisForge/"
   },
   {
@@ -109,7 +106,6 @@ export const products = [
     "color": "#6d609e",
     "pale": "#e6dff2",
     "art": "media",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/Finalora/"
   },
   {
@@ -124,7 +120,6 @@ export const products = [
     "color": "#8b556b",
     "pale": "#f0dce4",
     "art": "library",
-    "source": false,
     "url": "https://mongwoi-labs.github.io/lantern-library/"
   },
   {
@@ -139,7 +134,6 @@ export const products = [
     "color": "#447970",
     "pale": "#dbece4",
     "art": "continuity",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/Everhold/"
   },
   {
@@ -154,7 +148,6 @@ export const products = [
     "color": "#416e9d",
     "pale": "#daeaf6",
     "art": "weather",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/Aetheris/"
   },
   {
@@ -169,7 +162,6 @@ export const products = [
     "color": "#596780",
     "pale": "#e1e5ef",
     "art": "shield",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/Aevum-Cipher/"
   },
   {
@@ -184,7 +176,6 @@ export const products = [
     "color": "#46727d",
     "pale": "#d9e9ec",
     "art": "orbit",
-    "source": false,
     "url": "https://mongwoi-labs.github.io/OrbitLink/"
   },
   {
@@ -199,7 +190,6 @@ export const products = [
     "color": "#936943",
     "pale": "#f3e8d6",
     "art": "press",
-    "source": false,
     "url": "https://mongwoi-labs.github.io/PressPaid/"
   },
   {
@@ -214,7 +204,6 @@ export const products = [
     "color": "#56618d",
     "pale": "#dcdff3",
     "art": "library",
-    "source": true,
     "url": "https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/"
   }
 ].map(p => ({ ...p, stage: releaseDetails[p.id][0], audience: releaseDetails[p.id][1], direction: releaseDetails[p.id][2] }));

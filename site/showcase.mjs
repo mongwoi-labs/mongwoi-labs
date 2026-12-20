@@ -24,39 +24,54 @@ export const arrow = (diagonal=false)=>'<svg width="18" height="18" viewBox="0 0
 export function showcase({u,esc}){
   const preview = p=>`<span class="screen" style="--tint:${p.pale}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
   const hero = `<section class="passage">
-    <picture><source srcset="${u('assets/passage.webp')}" type="image/webp">
-      <img src="${u('assets/hero.svg')}" alt="" fetchpriority="high" width="1536" height="1024">
-    </picture>
-    <div class="wrap"><div class="passage-copy">
-      <p class="eyebrow">Independent product studio</p>
-      <h1>Build for a world<br>without <em>limits.</em></h1>
-      <p class="intro-line">Mongwoi Labs builds open learning platforms and creative tools for people who teach themselves.</p>
-      <div class="actions">
-        <a class="button" href="${u('academy/')}">Explore the academy ${arrow()}</a>
-        <a class="button outline" href="${u('products/')}">All products</a>
+    <div class="wrap">
+      <div class="passage-copy">
+        <p class="eyebrow">Independent product studio</p>
+        <h1>Build for a world<br>without <em>limits.</em></h1>
+        <p class="intro-line">Learning platforms and tools for creative work.</p>
+        <div class="actions">
+          <a class="button" href="${u('academy/')}">Explore the academy ${arrow()}</a>
+          <a class="button outline" href="${u('products/')}">All products</a>
+        </div>
       </div>
-    </div></div>
+      <div class="vista" aria-hidden="true">
+        <picture><source srcset="${u('assets/passage.webp')}" type="image/webp">
+          <img src="${u('assets/hero.svg')}" alt="" fetchpriority="high" width="1536" height="1024">
+        </picture>
+        <svg viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
+          <path d="M208 0 58 150 208 300M247 0 97 150 247 300M155 0 305 150 155 300" stroke="currentColor" stroke-opacity=".5"/>
+          <path d="M87 42Q87 74 60 74Q87 74 87 106Q87 74 114 74Q87 74 87 42M43 197Q43 213 29 213Q43 213 43 229Q43 213 57 213Q43 213 43 197" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
   </section>`;
 
   function feature(p){
-    return `<article class="show-item">
-      <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">${preview(p)}</a>
-      <div class="show-title"><h3><a href="${u('products/'+p.id+'/')}">${esc(p.name)}</a></h3>
-        <a class="open-app" href="${p.url}" aria-label="Open ${esc(p.name)}" title="Open project">${arrow(true)}</a>
+    return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
+      <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
+        <span class="plinth"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
+      </a>
+      <div class="show-title">
+        <h3><a class="open-app" href="${p.url}" aria-label="Open ${esc(p.name)}">${esc(p.name)}&nbsp;${arrow(true)}</a></h3>
       </div>
       <p>${esc(p.description)}</p>
     </article>`;
   }
+  const order=['origin','german','praxis','lantern','hub','finalora'];
+  const ordered=[...order.map(byId),...products.filter(p=>!order.includes(p.id))];
   const featured = `<section class="wrap highlights" aria-labelledby="featured">
     <div class="show-head">
-      <h2 id="featured">Selected work</h2>
-      <div class="paging" hidden>
-        <button type="button" aria-label="Previous projects" aria-controls="showcase">${arrow()}</button>
-        <button type="button" aria-label="Next projects" aria-controls="showcase">${arrow()}</button>
+      <h2 id="featured">Projects <sup>${products.length}</sup></h2>
+      <div class="display-mode" role="group" aria-label="Project layout" hidden>
+        <button type="button" data-layout="diamonds" aria-controls="showcase" aria-pressed="true" aria-label="Diamond view" title="Diamond view">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1 5 5-5 5-5-5Zm0 12 5 5-5 5-5-5ZM6 7l5 5-5 5-5-5Zm12 0 5 5-5 5-5-5Z"/></svg>
+        </button>
+        <button type="button" data-layout="rows" aria-controls="showcase" aria-pressed="false" aria-label="List view with descriptions" title="List view with descriptions">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></svg>
+        </button>
       </div>
     </div>
-    <div class="show-grid" id="showcase">${['origin','german','praxis','lantern','finalora','hub'].map(id=>feature(byId(id))).join('')}</div>
-    <span class="sr-only" id="project-status" role="status"></span>
+    <div class="show-grid" id="showcase" data-layout="diamonds">${ordered.map(feature).join('')}</div>
   </section>`;
   const start = p=>{
     const entry=journeys.find(item=>item.id===p.id);
