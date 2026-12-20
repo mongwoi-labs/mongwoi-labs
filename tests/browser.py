@@ -60,8 +60,12 @@ with tempfile.TemporaryDirectory() as tmp:
    assert page.locator("html").get_attribute("data-theme")=="dark"
    page.reload()
    assert page.locator("html").get_attribute("data-theme")=="dark"
+   page.goto(url+"")
+   expect(page.locator(".name-card")).to_be_visible()
+   expect(page.locator(".name-card h2")).to_contain_text("Mongwoiching")
+   page.screenshot(path=str(evidence/"horizon-dark-mobile.png"),full_page=True)
    page.goto(url+"ecosystem/")
-   page.locator(".map-select").get_by_role("button",name="Security",exact=True).click()
+   page.locator(".map-select").get_by_role("button",name="Security",exact=False).click()
    assert page.locator('details[data-field="Security"]').evaluate("e=>e.open")
    page.get_by_role("button",name="Menu").click()
    page.keyboard.press("Escape")
