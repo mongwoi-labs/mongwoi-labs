@@ -1,5 +1,14 @@
 # Mongwoi Labs release record
 
+## 2026-12-20 · Compact project gallery
+
+Tested [9c8b992860f0ca136c52330e1439d79a8e68b784](https://github.com/mongwoi-labs/mongwoi-labs/commit/9c8b992860f0ca136c52330e1439d79a8e68b784) on `feature/diamond-gallery` for release to `main`.
+
+- Reduced the homepage landscape and profile banner height. Replaced the carousel with 11 upright previews on diamond bases. The layout adapts from two columns to six and offers a saved list view with descriptions.
+- Retained the README files, external website destinations and five academy paths. Removed source buttons from product detail pages. Repository access is managed separately through GitHub administration.
+- Both export paths passed all nine static checks. Chromium passed 19 routes at seven widths including layout density, sizing, list preference, direct navigation and fallback without JavaScript. An automated axe scan of nine representative routes at two widths in both themes found zero violations.
+- Next steps at this checkpoint are to compare the release marker and deployed files with the local export and retest both layouts on the live site. See the [release branch log](https://github.com/mongwoi-labs/mongwoi-labs/blob/feature/diamond-gallery/PROJECT_STATUS.md) for results.
+
 ## 2026-12-20 · Profile and academy
 
 | Checkpoint | Revision |
