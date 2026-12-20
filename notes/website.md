@@ -20,7 +20,9 @@ The first build checks a root deployment. The second writes the GitHub Pages exp
 
 ## Maintaining the portfolio
 
-- Edit project facts, visibility and destination URLs in `site/products.mjs`. Keep existing IDs stable so links continue to work.
+- Edit project facts and public website destinations in `site/products.mjs`. Keep existing IDs stable so links continue to work. Do not add links to product source repositories or copy their source files into this site.
 - Edit the academy paths in `site/showcase.mjs`. Check the destination and any fragment identifier on the public app before publishing. Each path also supplies the links on its product page.
 - The Horizon identity pairs an AI-generated architectural landscape with original vector illustrations. The images in `assets/previews/` are screenshots of the public products. To refresh a preview, use a clean browser profile without personal data and export the same aspect ratio as the current image.
 - The profile banner doubles as the social sharing image. Keep its alternative text in the profile up to date. Font licences live beside the self-hosted fonts in `assets/fonts/`.
+
+After building, run `python tools/profile.py` with Playwright installed to refresh the compact README header and social sharing image.

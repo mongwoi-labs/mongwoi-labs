@@ -52,24 +52,21 @@ if(filters&&tools){
 const map=document.querySelector('.map-select');
 if(map){map.hidden=false;const bs=[...map.querySelectorAll('[data-map-field]')],details=[...document.querySelectorAll('.map-list details')];for(const b of bs)b.addEventListener('click',()=>{const target=details.find(d=>d.dataset.field===b.dataset.mapField);if(!target)return;for(const d of details)d.open=d===target;target.querySelector('summary').focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});for(const d of details)d.addEventListener('toggle',()=>{for(const b of bs)b.setAttribute('aria-pressed',String(details.some(x=>x.open&&x.dataset.field===b.dataset.mapField)))});}
 })();
-const show = document.getElementById('showcase');
+const show=document.getElementById('showcase');
 if(show){
-  const cards=[...show.children], group=document.querySelector('.paging');
-  const [prev,next]=group.querySelectorAll('button');
-  const phone=matchMedia('(max-width:700px)'), tablet=matchMedia('(max-width:1000px)');
-  let first=0;
-  function render(change=0){
-    const size=phone.matches?1:tablet.matches?2:3;
-    first=(Math.floor(first/size)*size+change*size+cards.length)%cards.length;
-    cards.forEach((item,i)=>item.hidden=i<first||i>=first+size);
-    document.getElementById('project-status').textContent=cards.slice(first,first+size).map(c=>c.querySelector('h3').textContent).join(', ');
+  const group=document.querySelector('.display-mode');
+  const modes=[...group.querySelectorAll('button')];
+  const key='mongwoi:showcase:v1';
+  function render(mode){
+    show.dataset.layout=mode;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)));
   }
+  try{if(localStorage.getItem(key)==='rows')render('rows')}catch{}
+  modes.forEach(b=>b.addEventListener('click',()=>{
+    render(b.dataset.layout);
+    try{localStorage.setItem(key,b.dataset.layout)}catch{}
+  }));
   group.hidden=false;
-  prev.onclick=()=>render(-1);
-  next.onclick=()=>render(1);
-  phone.addEventListener('change',()=>render());
-  tablet.addEventListener('change',()=>render());
-  render();
 }
 const goals=document.querySelector('.goals');
 if(goals){
