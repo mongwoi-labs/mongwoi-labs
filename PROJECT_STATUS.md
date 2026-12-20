@@ -22,8 +22,15 @@
 - Automated axe checks reported zero WCAG 2.0/2.1 A and AA violations across nine representative routes, two themes and two widths. This is not a full manual accessibility audit.
 - All 11 public product URLs and 15 academy destinations returned HTTP 200. Verified rendered Origin Gateway, Knowledge Map and Origin Frontier in Chromium because those destinations depend on client-side routing.
 
-### Publication checks
+### Publication verified on 2026-12-20
 
-At this checkpoint, the remaining steps are to fast-forward main, confirm [Actions](https://github.com/mongwoi-labs/mongwoi-labs/actions/workflows/pages.yml) passes, compare the [release marker](https://mongwoi-labs.github.io/mongwoi-labs/release.txt) to the published commit and check the live HTML and assets. See the [verification log on the release branch](https://github.com/mongwoi-labs/mongwoi-labs/blob/feature/academy-showcase/PROJECT_STATUS.md) for the post-deployment result.
+- Published [64a05a33328fd545855389c7b93b2c42f015c297](https://github.com/mongwoi-labs/mongwoi-labs/commit/64a05a33328fd545855389c7b93b2c42f015c297) by fast-forwarding `main`. The [validation and deployment workflow](https://github.com/mongwoi-labs/mongwoi-labs/actions/runs/50572198487) and the [branch-based Pages job](https://github.com/mongwoi-labs/mongwoi-labs/actions/runs/50572197598) both succeeded.
+- The live release marker matched the main SHA. Compared all 65 public files with the local export, including 19 HTML routes. Every file matched byte for byte.
+- Tested the deployed carousel, academy selector, German path and product links at 390 and 1440 pixels in Chromium. Both sessions passed with no script errors. Confirmed the [public GitHub profile](https://github.com/mongwoi-labs) includes the revised README and that all four image URLs returned the expected files.
+- This final entry is on `feature/academy-showcase` to preserve the verified release SHA on main.
 
-GitHub currently reports both a branch-based Pages source and a custom Pages deployment workflow. Check the final release marker after both runs. The [website guide](notes/website.md) covers reproduction and maintenance.
+### Remaining maintenance
+
+The repository is still configured for branch-based Pages publication alongside its custom Actions workflow. During this release the branch build briefly served the repository root without the portfolio release marker. The validated workflow then published the correct site. The GitHub integration returned HTTP 403 when updating the Pages source.
+
+A repository administrator can select **GitHub Actions** under [Settings → Pages → Build and deployment → Source](https://github.com/mongwoi-labs/mongwoi-labs/settings/pages). On the next main push, confirm the custom workflow alone publishes and compare [release.txt](https://mongwoi-labs.github.io/mongwoi-labs/release.txt) to the new main SHA. The [website guide](notes/website.md) covers reproduction and maintenance.
