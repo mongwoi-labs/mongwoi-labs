@@ -13,16 +13,9 @@
 
 From a remote village to becoming the first university graduate in my family and village, self-directed learning shaped my belief that technology can expand human potential. Through Mongwoi Labs, I independently design educational systems, privacy-conscious software and practical digital tools, with a long-term vision of building meaningful, sustainable technology products.
 
-<details>
-<summary><strong>My journey</strong></summary>
-
-I was born and raised in a remote village nestled in a valley among the hills, where reaching school meant hours of walking and access to books and technology was limited. I worked to support my education and became the first university graduate in both my family and my village.
-
-My academic background is in the arts and humanities, culminating in a Bachelor of Arts degree. During my undergraduate years, I discovered a passion for computing and technology. That curiosity grew into a multidisciplinary pursuit of philosophy, human cognition, design, cybersecurity and software development.
-
-Today I run **Mongwoi Labs™** independently. I keep coming back to a question I remember from those years. When you’re learning on your own, how do you know what to try next?
-
-</details>
+<p>
+  <a href="notes/my-journey.md"><img src="assets/my-journey-link.svg" width="111" height="32" alt="My journey — read my story"></a>
+</p>
 
 ## Selected work
 
@@ -59,7 +52,7 @@ Agent-assisted development · Privacy-conscious design · Local-first systems ·
 </p>
 
 <p align="center">
-  <a href="notes/technology-inventory.md"><img src="assets/technology-inventory-link.svg" width="700" alt="Complete technology inventory and areas of exploration — explore the full engineering ecosystem"></a>
+  <a href="notes/technology-inventory.md"><img src="assets/technology-inventory-link.svg" width="177" height="32" alt="Complete technology inventory and areas of exploration — explore the full engineering ecosystem"></a>
 </p>
 
 Source availability and project maturity vary. Public access does not imply an open-source license. Security research candidates are not independently audited.
