@@ -20,31 +20,31 @@
     ctx.scale(r,r);
     ctx.globalCompositeOperation='lighter';
     const angle=t*.18-.5, c=cos(angle), s=sin(angle);
-    ctx.fillStyle='rgba(255,195,104,.68)';
+    ctx.fillStyle='rgba(255,195,104,.23)';
     ctx.beginPath();
     for(const [a,b,d] of land){
       const z=d*c-a*s;
-      if(z<0 || b>.52-.38*(a*c+d*s)) continue;
-      const size=.009+.013*z;
+      if(z<0) continue;
+      const size=.004+.008*z;
       ctx.rect(a*c+d*s,b,size,size);
     }
     ctx.fill();
     // A circular orbit projected at inclination i has minor radius R cos(i).
     for(let k=0;k<3;k++){
       ctx.save();
-      const R=1.75+k*.27, i=1.18+.21*sin(.32*t+k), phase=t*(.52+k*.12)+2*k;
+      const R=1.12+k*.095, i=1.18+.21*sin(.32*t+k), phase=t*(.52+k*.12)+2*k;
       ctx.rotate(k*1.08-.5+.12*sin(t*.27+k));
-      ctx.lineWidth=.008;
-      ctx.strokeStyle='rgba(255,195,117,.48)';
+      ctx.lineWidth=.004;
+      ctx.strokeStyle='rgba(255,195,117,.32)';
       const cut=Math.asin(Math.min(1,Math.sqrt(1-1/(R*R))/sin(i)));
       ctx.beginPath();
       ctx.ellipse(0,0,R,R*cos(i),0,-cut,PI+cut);
       ctx.stroke();
       const u=R*cos(phase), v=R*cos(i)*sin(phase);
       if(sin(phase)>0 || u*u+v*v>1){
-        const glow=ctx.createRadialGradient(u,v,0,u,v,.19);
-        glow.addColorStop(0,'#fffbed');glow.addColorStop(.19,'#ffbf54');glow.addColorStop(1,'#ff810000');
-        ctx.fillStyle=glow;ctx.fillRect(u-.19,v-.19,.38,.38);
+        const glow=ctx.createRadialGradient(u,v,0,u,v,.11);
+        glow.addColorStop(0,'#fffbed');glow.addColorStop(.11,'#ffbf54');glow.addColorStop(1,'#ff810000');
+        ctx.fillStyle=glow;ctx.fillRect(u-.11,v-.11,.22,.22);
       }
       ctx.restore();
     }
@@ -56,7 +56,7 @@
     canvas.width=w*ratio;canvas.height=h*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
     const scale=Math.max(w/1942,h/809);
-    x=330*scale;y=h/2+(366-809/2)*scale;r=118*scale;
+    x=281*scale;y=h/2+(298-809/2)*scale;r=230*scale;
     draw();
   }).observe(canvas);
   function tick(now){

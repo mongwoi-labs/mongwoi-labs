@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(play).to_be_visible()
    cards=page.locator("#showcase .show-item:visible")
    expect(cards).to_have_count(10)
-   for width,columns in [(320,1),(390,1),(600,2),(768,2),(1024,2),(1440,2),(1920,2)]:
+   for width,columns in [(320,2),(390,2),(600,3),(768,4),(1024,6),(1440,6),(1920,6)]:
     page.set_viewport_size({"width":width,"height":900})
     sizes=cards.evaluate_all("cards=>cards.map(card=>card.getBoundingClientRect().top)")
     assert sizes.count(sizes[0])==columns,(width,sizes)
@@ -62,8 +62,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert 380 <= hero["height"] <= 760,(width,hero)
     assert abs(page.locator(".vista").bounding_box()["width"]-width)<=2
     assert page.locator(".vista img").evaluate("img=>img.complete && img.naturalWidth>0")
-    assert page.locator(".plinth img").first.bounding_box()["width"]>175
-   expect(page.locator(".show-item p:visible")).to_have_count(10)
+    assert page.locator(".plinth img").first.bounding_box()["width"]<175
+   expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("button",name="List view with descriptions").click()
    expect(page.locator(".show-item p:visible")).to_have_count(10)
    page.set_viewport_size({"width":320,"height":900})
@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator("#showcase")).to_have_attribute("data-layout","rows")
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    page.get_by_role("button",name="Gallery view").click()
-   expect(page.locator(".show-item p:visible")).to_have_count(10)
+   expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("link",name="About German Pocket Teacher",exact=True).click()
    expect(page).to_have_url(url+"products/german/")
    page.goto(url)
@@ -110,6 +110,8 @@ with tempfile.TemporaryDirectory() as tmp:
    page.reload()
    expect(page.locator("#directory")).to_have_attribute("data-view","list")
    page.get_by_role("button",name="Gallery",exact=True).click()
+   page.get_by_role("button",name="Switch to light theme").click()
+   expect(page.locator("html")).to_have_attribute("data-theme","light")
    page.get_by_role("button",name="Switch to dark theme").click()
    assert page.locator("html").get_attribute("data-theme")=="dark"
    page.reload()

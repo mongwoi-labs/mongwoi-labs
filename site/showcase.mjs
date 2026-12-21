@@ -44,7 +44,7 @@ export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
   function feature(p){
     return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
       <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
-        <span class="plinth"><span class="badge">${esc(p.field)}</span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
+        <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </a>
       <div class="show-title">
         <h3><a class="open-app" href="${p.url}" aria-label="Open ${esc(p.name)}">${esc(p.name)}&nbsp;${arrow(true)}</a></h3>
