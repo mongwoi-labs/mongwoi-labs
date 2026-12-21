@@ -7,7 +7,19 @@
   <a href="https://bd.linkedin.com/in/m0ng">LinkedIn</a>
 </p>
 
-I’m **Mongwoiching Marma**. I build tools for people who teach themselves.
+<p align="center">
+  <img alt="Approximate profile views" src="https://komarev.com/ghpvc/?username=mongwoi-labs&amp;label=Profile%20views&amp;color=34465e&amp;style=flat-square">
+  <a href="https://github.com/mongwoi-labs?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/mongwoi-labs?label=Followers&amp;style=flat-square&amp;color=34465e"></a>
+  <a href="https://github.com/mongwoi-labs?tab=repositories"><img alt="Browse public repositories" src="https://img.shields.io/badge/Repositories-Explore-34465e?style=flat-square&amp;logo=github"></a>
+</p>
+
+# Mongwoiching Marma
+
+**Founder & Innovator · Mongwoi Labs™**
+
+*Intellectual Advancement · Human Potential · Technological Innovation*
+
+I build tools for people who teach themselves, with a focus on educational systems, human-centered software and trustworthy technology.
 
 I was born and raised in a remote village nestled in a valley among the hills, where reaching school meant hours of walking and access to books and technology was limited. I worked to support my education and became the first university graduate in both my family and my village.
 
@@ -15,46 +27,93 @@ My academic background is in the arts and humanities, culminating in a Bachelor 
 
 Today I run **Mongwoi Labs™** independently. I keep coming back to a question I remember from those years. When you’re learning on your own, how do you know what to try next?
 
-## Inside the academy
+## Engineering & technology ecosystem
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<a href="https://mongwoi-labs.github.io/Origin-Thinkers-Academy/"><img src="assets/previews/origin.webp" width="100%" alt="Origin Thinkers Academy homepage"><br><strong>Origin Thinkers Academy</strong></a>
-<p>Follow a question through science, maths and philosophy.</p>
-<a href="https://mongwoi-labs.github.io/Origin-Thinkers-Academy/#academy">Find a course →</a>
-</td>
-<td width="33%" valign="top">
-<a href="https://mongwoi-labs.github.io/German-Pocket-Teacher/"><img src="assets/previews/german.webp" width="100%" alt="German Pocket Teacher homepage"><br><strong>German Pocket Teacher</strong></a>
-<p>Listen to spoken German, practise recall and take a mock exam.</p>
-<a href="https://mongwoi-labs.github.io/German-Pocket-Teacher/courses/">Choose a level →</a>
-</td>
-<td width="33%" valign="top">
-<a href="https://mongwoi-labs.github.io/PraxisForge/"><img src="assets/previews/praxis.webp" width="100%" alt="PraxisForge homepage"><br><strong>PraxisForge</strong></a>
-<p>Work through a simulated brief and make something you can show.</p>
-<a href="https://mongwoi-labs.github.io/PraxisForge/#curriculum">Pick a track →</a>
-</td>
-</tr>
-</table>
+My work spans product design, application development, cybersecurity, AI-assisted engineering and cloud deployment. The following is a working technology inventory, including tools I use and areas I am actively developing; it is not a claim of expert-level proficiency in every technology or of production deployment on every platform.
 
-Prefer to set your own curriculum? Open a textbook in [The Lantern Library](https://mongwoi-labs.github.io/lantern-library/explore/) or plan a week of study in [TOHKHHUI Learning Hub](https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/#paths).
+### Application engineering
 
-## Beyond the classroom
+| Domain | Languages, frameworks & tools |
+| :--- | :--- |
+| **Programming languages** | TypeScript · JavaScript · Go · Python · SQL |
+| **Web standards** | HTML5 · CSS3 · SVG · Web APIs |
+| **Frontend** | React · Vite · Responsive UI · Progressive web apps · Accessibility |
+| **Backend** | Go services · Node.js · Python · REST APIs · Server-side logic |
+| **Data & persistence** | PostgreSQL · SQL · Supabase · Firebase · SQLite · IndexedDB · Browser storage |
+| **Application architecture** | Modular applications · Static and client-side applications · Local-first and offline-first design · Service workers · API-driven systems · Encrypted local storage |
 
-| Area | Projects |
-| --- | --- |
-| Creative work | [Finalora](https://mongwoi-labs.github.io/Finalora/) prepares media for publication in the browser. |
-| Everyday decisions | [Everhold](https://mongwoi-labs.github.io/Everhold/) helps people plan who can take over important responsibilities. [OrbitPick](https://mongwoi-labs.github.io/OrbitLink/) compares products. |
-| Experiments | [Aetheris](https://mongwoi-labs.github.io/Aetheris/) visualises weather patterns. [Aevum Cipher](https://mongwoi-labs.github.io/Aevum-Cipher/) is a research candidate for test data only. |
+### Artificial intelligence & developer tools
+
+| Domain | Platforms, libraries & workflows |
+| :--- | :--- |
+| **AI-assisted software engineering** | OpenAI Codex · Claude Code · Google Gemini · Gemini CLI · Google AI Studio |
+| **Model & API integration** | OpenAI API · Gemini API via Google AI Studio · OpenRouter |
+| **Machine learning & experimentation** | Python · PyTorch · Hugging Face · Model evaluation and experimentation |
+| **AI engineering workflows** | Prompt design · Agent-assisted development · Structured outputs · API integration · AI-assisted code review and testing |
+
+### Infrastructure, deployment & developer operations
+
+| Domain | Platforms & tools |
+| :--- | :--- |
+| **Source control** | Git · GitHub · GitLab |
+| **Hosting & edge computing** | GitHub Pages · Cloudflare · Netlify |
+| **Backend platforms** | Supabase · Firebase |
+| **Build & release engineering** | GitHub Actions · npm · Node.js · CI/CD · Automated build and release validation |
+| **Testing & quality assurance** | Playwright · Node.js test runner · Browser testing · Regression testing · Accessibility checks |
+| **Containers & environments** | Docker · Local development environments · Linux command line |
+| **Commerce integrations under evaluation** | Paddle · Payment APIs · Webhooks · Subscription and entitlement workflows |
+
+### Operating systems & cybersecurity
+
+| Domain | Systems & technical focus |
+| :--- | :--- |
+| **Desktop & development** | Windows · Ubuntu · Linux |
+| **Server environments** | Ubuntu Server · Red Hat Enterprise Linux (RHEL) |
+| **Security & privacy distributions** | Kali Linux · Parrot OS · Tails |
+| **Security engineering** | Secure coding · Threat modeling · Network security · Vulnerability analysis · Authentication · Authorization · Data protection |
+| **Cryptographic research** | Web Crypto API · Authenticated encryption · Key management · Hybrid post-quantum cryptography |
+| **Engineering principles** | Privacy by design · Least privilege · Reproducibility · Maintainability · Accessibility |
+
+My public projects show the implemented scope and current limitations. AI-assisted development is part of my workflow; testing, source review and clear release boundaries remain essential. Research candidates are not independently audited security products, and technologies under evaluation are not represented as active production integrations.
+
+## Selected repositories
+
+### Education & human potential
+
+| Repository | Focus |
+| :--- | :--- |
+| [Origin Thinkers Academy](https://github.com/mongwoi-labs/Origin-Thinkers-Academy) | Multidisciplinary learning, interactive simulations and structured assessment |
+| [German Pocket Teacher](https://github.com/mongwoi-labs/German-Pocket-Teacher) | German language practice, spaced repetition, audio and learner progression |
+| [PraxisForge](https://github.com/mongwoi-labs/PraxisForge) | Simulated professional practice and structured learning evidence |
+| [Tohkkhui Learning Hub](https://github.com/mongwoi-labs/Tohkkhui-Learning-Hub) | Self-directed technical learning and organized study pathways |
+
+### Software, privacy & applied research
+
+| Repository | Focus |
+| :--- | :--- |
+| [Everhold](https://github.com/mongwoi-labs/Everhold) | Human continuity planning, local encrypted vault and Go/PostgreSQL research backend |
+| [Aevum Cipher](https://github.com/mongwoi-labs/Aevum-Cipher) | Hybrid post-quantum cryptography research; test data only |
+| [Aetheris](https://github.com/mongwoi-labs/Aetheris) | Modeled weather data, provider integration and procedural visualization |
+| [CodeGuard](https://github.com/mongwoi-labs/CodeGuard) | Static vulnerability-pattern analysis |
+| [SnipHawk](https://github.com/mongwoi-labs/sniphawk) | Network packet analysis for authorized environments |
+| [SecureFileTransferApp](https://github.com/mongwoi-labs/SecureFileTransferApp) | Secure file-transfer research and experimentation |
+
+[All public repositories](https://github.com/mongwoi-labs?tab=repositories) · [Complete product portfolio](https://mongwoi-labs.github.io/mongwoi-labs/products/) · [Project notes](notes/projects.md)
+
+Other product initiatives include The Lantern Library, Finalora, OrbitPick and PressPaid. Source availability varies by project; product access does not imply an open-source license.
 
 ## How I work
 
-I design the interface, write the code and test the experience. I work in TypeScript, JavaScript, Go and Python, with open-source libraries and AI-assisted development tools. I pay particular attention to accessibility and what stays on the user’s device.
+I design the interface, write the code and test the experience, drawing on open-source libraries and AI-assisted development tools. I pay particular attention to accessibility and what stays on the user's device. I value useful software, transparent limitations and continuous learning over technology for its own sake.
 
-[Learning notebook](notes/README.md) · [Project checklist](notes/project-checklist.md) · [Earlier projects](notes/projects.md) · [Life Monologue](https://lifemonologue.netlify.app/)
+[Learning notebook](notes/README.md) · [Project checklist](notes/project-checklist.md) · [Website source guide](notes/website.md) · [Life Monologue](https://lifemonologue.netlify.app/)
 
 ## Work with me
 
-I’d like to hear from educators, independent learners and partners interested in widening access to learning. If you try a lesson, tell me where you got stuck and what would have helped you keep going.
+I welcome conversations with educators, independent learners, developers and prospective collaborators interested in purposeful technology and widening access to learning.
 
-[Connect on LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [Website source guide](notes/website.md)
+[LinkedIn](https://bd.linkedin.com/in/m0ng) · [Mongwoi Labs™](https://mongwoi-labs.github.io/mongwoi-labs/) · [GitHub](https://github.com/mongwoi-labs)
+
+---
+
+<p align="center"><strong>Learn without borders. Build with purpose.</strong></p>
