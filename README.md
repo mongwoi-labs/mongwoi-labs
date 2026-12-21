@@ -46,7 +46,9 @@ My work spans product design, application development, cybersecurity, AI-assiste
 
 | Domain | Platforms, libraries & workflows |
 | :--- | :--- |
-| **AI-assisted software engineering** | OpenAI Codex · Claude Code · Google Gemini · Gemini CLI · Google AI Studio |
+| **Agentic coding & terminal tools** | OpenAI Codex · Claude Code · OpenCode · Gemini CLI |
+| **Agentic development environments** | Google Antigravity |
+| **AI development & prototyping** | Google Gemini · Google AI Studio |
 | **Model & API integration** | OpenAI API · Gemini API via Google AI Studio · OpenRouter |
 | **Machine learning & experimentation** | Python · PyTorch · Hugging Face · Model evaluation and experimentation |
 | **AI engineering workflows** | Prompt design · Agent-assisted development · Structured outputs · API integration · AI-assisted code review and testing |
