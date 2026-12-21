@@ -40,15 +40,24 @@ test('portfolio previews and social card resolve in the export',async()=>{
   }
 });
 
-test('each portfolio project has a screenshot, a detail page and a direct launch link',async()=>{
+test('every preview launches its project website directly',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
+  const directory=await fs.readFile('dist/products/index.html','utf8');
+  const academy=await fs.readFile('dist/academy/index.html','utf8');
   const cards=home.match(/<article class="show-item".*?<\/article>/gs);
   assert.equal(cards.length,products.length);
   for(const p of products){
     const card=cards.find(c=>c.includes('src="'+base+'/assets/previews/'+p.id+'.webp"'));
     assert.ok(card,p.name);
-    assert.ok(card.includes('href="'+base+'/products/'+p.id+'/"'));
-    assert.ok(card.includes('href="'+p.url+'"'));
+    const detail=await fs.readFile('dist/products/'+p.id+'/index.html','utf8');
+    const pages=[card,directory,detail];
+    if(journeys.some(j=>j.id===p.id))pages.push(academy);
+    for(const page of pages){
+      const links=page.match(/<a [^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g);
+      const preview=links.find(a=>a.includes('/assets/previews/'+p.id+'.webp'));
+      assert.ok(preview?.includes('href="'+p.url+'"'),p.name);
+    }
+    assert.ok(directory.includes('href="'+base+'/products/'+p.id+'/"'));
   }
 });
 

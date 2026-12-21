@@ -43,7 +43,7 @@ export function showcase({u,esc}){
 
   function feature(p){
     return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
-      <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
+      <a class="project-view" href="${esc(p.url)}" aria-label="Visit ${esc(p.name)}">
         <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </a>
       <div class="show-title">
