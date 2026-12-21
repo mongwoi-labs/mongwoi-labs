@@ -36,8 +36,8 @@ const releaseDetails = {
     "Improve model provenance and observational comparison."
   ],
   "aevum": [
-    "Research candidate",
-    "Developers and cryptography researchers using test data",
+    "Experimental practice",
+    "Learners and developers practicing cryptography with synthetic test data",
     "Seek independent review and interoperability validation."
   ],
   "orbit": [
@@ -151,7 +151,7 @@ export const products = [
     "field": "Security",
     "slug": "Aevum-Cipher",
     "line": "Privacy beyond time.",
-    "description": "Browser-local hybrid post-quantum cryptography research.",
+    "description": "Browser-local experimental practice with hybrid post-quantum cryptography.",
     "capabilities": "Experimental text and file encryption with documented design.",
     "limits": "Not independently audited; use test data only.",
     "color": "#596780",
