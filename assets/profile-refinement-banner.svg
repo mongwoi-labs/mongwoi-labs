@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+<title id="title">Mongwoi Labs™</title><desc id="desc">Building technology for a better human future. The existing M emblem on a warm ivory tile, with a slate background and restrained copper accents.</desc>
+<rect width="1200" height="220" rx="12" fill="#202a39"/>
+<g fill="none" stroke="#c58a72" stroke-width="1.2" opacity=".38"><path d="M1008 22l152 88-152 88-152-88z"/><path d="M1008 44l114 66-114 66-114-66z"/><path d="M1008 66l76 44-76 44-76-44z"/><path d="M1008 88l38 22-38 22-38-22z"/></g><path d="M1008 22v176M856 110h304" stroke="#e5c9b5" stroke-opacity=".12" fill="none"/><circle cx="1008" cy="110" r="4" fill="#e5c9b5"/>
+<rect x="48" y="58" width="104" height="104" rx="16" fill="#f4f0e8"/>
+<g transform="translate(56 66) scale(1.86)"><path d="M5 39V9h8l11 17L35 9h8v30h-8V22L24 38 13 22v17z" fill="#202a39"/><path d="M24 5 29 12 24 19 19 12Z" fill="#ad664f"/></g>
+<g font-family="Arial, Helvetica, sans-serif"><text x="184" y="74" font-size="15" letter-spacing="2" fill="#e5c9b5">INDEPENDENT TECHNOLOGY INITIATIVE</text><text x="181" y="130" font-size="54" font-weight="700" letter-spacing="-1.6" fill="#f4f0e8">Mongwoi Labs<tspan font-size="23" baseline-shift="super" fill="#e5c9b5">™</tspan></text><text x="184" y="167" font-size="25" fill="#f4f0e8">Building technology for a better human future.</text></g>
+</svg>
