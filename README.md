@@ -41,7 +41,7 @@ Today I run **Mongwoi Labs™** independently. I keep coming back to a question 
 </tr>
 </table>
 
-**Further initiatives:** [Aetheris](https://mongwoi-labs.github.io/Aetheris/) — weather workspace · [PraxisForge](https://mongwoi-labs.github.io/PraxisForge/) — simulated professional practice · [Aevum Cipher](https://mongwoi-labs.github.io/Aevum-Cipher/) — cryptography research preview (not independently audited).
+**Further initiatives:** [Aetheris](https://mongwoi-labs.github.io/Aetheris/) — weather workspace · [PraxisForge](https://mongwoi-labs.github.io/PraxisForge/) — simulated professional practice · [Aevum Cipher](https://mongwoi-labs.github.io/Aevum-Cipher/) — experimental cryptography practice (not independently audited).
 
 ## Engineering ecosystem
 
@@ -55,7 +55,7 @@ Today I run **Mongwoi Labs™** independently. I keep coming back to a question 
 </p>
 <p align="center">
 <strong>AI, security &amp; architecture</strong><br>
-Agent-assisted development · Privacy-conscious design · Local-first systems · Cryptography research
+Agent-assisted development · Privacy-conscious design · Local-first systems · Cryptography experimentation
 </p>
 
 <details>
@@ -107,6 +107,6 @@ This stack reflects hands-on work and ongoing learning; it does not imply expert
 
 </details>
 
-Source availability and project maturity vary. Public access does not imply an open-source license. Security research candidates are not independently audited.
+Source availability and project maturity vary. Public access does not imply an open-source license. Experimental security projects are not independently audited.
 
 <p align="center"><strong>Learn without borders. Build with purpose.</strong></p>
