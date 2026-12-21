@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
  url=f"http://127.0.0.1:{server.server_port}{base}/"
  try:
   with sync_playwright() as p:
-   b=p.chromium.launch()
+   b=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
    page=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
    errors=[]
    page.on("pageerror",lambda e:errors.append(str(e)))
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert sizes.count(sizes[0])==columns,(width,sizes)
     assert len(set(sizes))==(len(sizes)+columns-1)//columns
     hero=page.locator(".passage").bounding_box()
-    assert hero["height"] <= (270 if width<=390 else 330),(width,hero)
+    assert 380 <= hero["height"] <= 760,(width,hero)
     assert abs(page.locator(".vista").bounding_box()["width"]-width)<=2
     assert page.locator(".vista img").evaluate("img=>img.complete && img.naturalWidth>0")
     assert page.locator(".plinth img").first.bounding_box()["width"]<175
@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page).to_have_url(url+"products/german/")
    page.goto(url)
    page.set_viewport_size({"width":390,"height":900})
-   page.get_by_role("link",name="Explore the academy").click()
+   page.get_by_role("link",name="Explore Academy").click()
    expect(page.locator("#origin")).to_be_visible()
    for project in ["german","praxis","lantern","hub","origin"]:
     goal=page.locator('[data-goal="'+project+'"]')

@@ -86,3 +86,13 @@ if(goals){
   addEventListener('popstate',choose);
   choose();
 }
+
+// Tilt each display about its centre without moving the pointer target.
+for (const link of document.querySelectorAll('.project-view')) {
+  link.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const box = link.getBoundingClientRect();
+    link.style.setProperty('--rx', (0.5 - (event.clientY-box.top)/box.height)*24+'deg');
+    link.style.setProperty('--ry', ((event.clientX-box.left)/box.width-0.5)*32+'deg');
+  });
+}

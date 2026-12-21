@@ -29,12 +29,12 @@ export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
     </div>
     <div class="wrap">
       <div class="passage-copy">
-        <p class="eyebrow">Independent technology &amp; innovation initiative</p>
-        <h1>Build for a world<br>without <em>limits.</em></h1>
-        <p class="intro-line">Intellectual advancement. Human potential. Technological innovation.</p>
+        <p class="eyebrow">Independent research &amp; technology</p>
+        <h1>Build for a world<br><em>without limits.</em></h1>
+        <p class="intro-line">Explore open textbooks, study a language, or build new skills through hands-on projects.</p>
         <div class="actions">
-          <a class="button" href="${u('academy/')}">Explore the academy ${arrow()}</a>
-          <a class="button outline" href="${u('products/')}">All products</a>
+          <a class="button" href="${u('academy/')}">Explore Academy ${arrow()}</a>
+          <a class="button outline" href="${u('products/')}">All products ${arrow(true)}</a>
         </div>
       </div>
     </div>
