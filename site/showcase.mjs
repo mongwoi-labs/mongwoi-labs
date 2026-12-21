@@ -21,17 +21,17 @@ export const journeys = [
 ];
 const byId = id=>products.find(p=>p.id===id);
 export const arrow = (diagonal=false)=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(diagonal?'M5 19 19 5M6 5h13v13':'M3 12h18m-7-7 7 7-7 7')+'"/></svg>';
-export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
+export function showcase({u,esc}){
   const preview = p=>`<span class="screen" style="--tint:${p.pale}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
   const hero = `<section class="passage knowledge-horizon">
     <div class="vista" aria-hidden="true">
-      <picture><img src="${u('assets/'+horizonImage)}" alt="" fetchpriority="high" width="1942" height="809"><canvas aria-hidden="true"></canvas></picture>
+      <canvas aria-hidden="true"></canvas>
     </div>
     <div class="wrap">
       <div class="passage-copy">
         <p class="eyebrow">Independent research &amp; technology</p>
         <h1>Build for a world<br><em>without limits.</em></h1>
-        <p class="intro-line">Explore open textbooks, study a language, or build new skills through hands-on projects.</p>
+        <p class="intro-line">Learn a language, explore science, and build practical skills through hands-on projects.</p>
         <div class="actions">
           <a class="button" href="${u('academy/')}">Explore Academy ${arrow()}</a>
           <a class="button outline" href="${u('products/')}">All products ${arrow(true)}</a>

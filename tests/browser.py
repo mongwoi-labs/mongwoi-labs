@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
     response=page.goto(url+route)
     assert response.status==200,route
     expect(page.locator("main h1")).to_be_visible()
-    for width in [320,390,600,768,1024,1440,1920]:
+    for width in [320,390,600,768,1024,1265,1440,1920]:
      page.set_viewport_size({"width":width,"height":900})
      page.wait_for_function("document.documentElement.scrollWidth<=innerWidth+1")
      if width<=700:
@@ -59,9 +59,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert sizes.count(sizes[0])==columns,(width,sizes)
     assert len(set(sizes))==(len(sizes)+columns-1)//columns
     hero=page.locator(".passage").bounding_box()
-    assert 380 <= hero["height"] <= 760,(width,hero)
+    assert 210 <= hero["height"] <= (440 if width<=700 else 350),(width,hero)
     assert abs(page.locator(".vista").bounding_box()["width"]-width)<=2
-    assert page.locator(".vista img").evaluate("img=>img.complete && img.naturalWidth>0")
+    assert page.locator(".vista canvas").evaluate("el=>el.width>0 && el.height>0")
     assert page.locator(".plinth img").first.bounding_box()["width"]<175
    expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("button",name="List view with descriptions").click()

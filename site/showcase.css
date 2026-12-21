@@ -42,12 +42,6 @@ h2{font-weight:480}
 .intro-line{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
 .passage .actions{margin-top:18px}
 .passage .button{font-size:13px;padding:9px 18px;min-height:42px}
-.vista{position:absolute;inset:0 0 0 auto;width:51%;color:var(--accent)}
-.vista picture,.vista>svg{position:absolute;inset:0;width:100%;height:100%}
-.vista picture{clip-path:polygon(37.92% 0,100% 0,100% 100%,37.92% 100%,12.92% 50%);background:#d4b38c}
-.vista img{width:100%;height:100%;object-fit:cover;object-position:50% 41%}
-html[data-theme=dark] .passage{background:#202632}
-html[data-theme=dark] .vista img{filter:brightness(.77) saturate(.85)}
 
 /* An upright screen floats over a pair of shallow diamond facets. */
 .highlights{padding-block:22px 32px}
@@ -163,8 +157,6 @@ html[data-theme=dark] .vista img{filter:brightness(.77) saturate(.85)}
  .mast nav{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:1481px){
- .vista{right:var(--gutter);inset-block:14px;width:45%}
- .vista picture{border-radius:14px}
 }
 @media(max-width:1160px){
  .passage-copy{width:50%}
@@ -172,7 +164,6 @@ html[data-theme=dark] .vista img{filter:brightness(.77) saturate(.85)}
 }
 @media(max-width:1023px){.show-grid{--across:4}}
 @media(max-width:900px){
- .vista{width:46%}
  .passage-copy{width:56%}
  .passage .button{padding-inline:14px}
  .show-grid[data-layout=rows]{grid-template-columns:1fr}
@@ -186,10 +177,6 @@ html[data-theme=dark] .vista img{filter:brightness(.77) saturate(.85)}
  .passage-copy{width:100%}
  .intro-line{width:55%;font-size:13px}
  .passage .actions{gap:8px;margin-top:15px}
- .vista{width:42%;bottom:70px}
- .vista img{object-position:78% 40%}
- .vista picture{clip-path:polygon(42% 0,100% 0,100% 74%,66% 100%,10% 50%)}
- .vista>svg{display:none}
  .highlights{padding-block:17px 22px}
  .show-grid{row-gap:13px}
  .show-title{padding-inline:0}
@@ -204,7 +191,6 @@ html[data-theme=dark] .vista img{filter:brightness(.77) saturate(.85)}
  .passage .button{font-size:12px;padding-inline:13px}
  .passage h1{font-size:7.9vw}
  .intro-line{width:64%;text-wrap:balance}
- .vista{width:39%;bottom:70px}
  .eyebrow{font-size:8px;letter-spacing:.13em;margin-bottom:13px}
  .show-title h3{font-size:14px}
  [data-layout=rows] .show-item{grid-template-columns:70px 1fr;column-gap:11px}
@@ -220,19 +206,6 @@ html[data-theme=dark] .vista img{filter:brightness(.77) saturate(.85)}
 /* Knowledge horizon: full-bleed, text-free artwork with live, accessible copy. */
 .passage.knowledge-horizon{position:relative;isolation:isolate;background:#0b2337;color:#fff8ee;border-color:#32475a}
 .knowledge-horizon .vista{position:absolute;inset:0;width:100%;z-index:-1;pointer-events:none}
-.knowledge-horizon .vista picture{clip-path:none;border-radius:0;background:#0b2337}
-.knowledge-horizon .vista img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:none}
-html[data-theme=dark] .knowledge-horizon .vista img{filter:none}
-.knowledge-horizon .vista::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071b2e05 0%,#071b2e14 31%,#071b2ed4 55%,#071b2edc 100%)}
-.knowledge-horizon .wrap{min-height:275px;display:flex;align-items:center;justify-content:flex-end;padding-block:30px}
-.knowledge-horizon .passage-copy{width:59%;margin-left:auto}
-.knowledge-horizon h1{color:#fff8ee;text-shadow:0 2px 15px #071b2e66}
-.knowledge-horizon h1 em{color:#efc2a1}
-.knowledge-horizon .eyebrow{color:#edc6ac;margin-bottom:12px}
-.knowledge-horizon .intro-line{color:#f6eee6;max-width:41em;width:100%;text-wrap:pretty}
-.knowledge-horizon .button:not(.outline){background:#f2e7d7;color:#122b3e;border-color:#f2e7d7}
-.knowledge-horizon .button.outline{color:#fff8ee;border-color:#c9d0d5;background:#0b233780}
-.knowledge-horizon .button:hover,.knowledge-horizon .button.outline:hover{background:#fff8ee;color:#122b3e;border-color:#fff8ee}
 .knowledge-horizon :focus-visible{outline:2px solid #fff8ee;outline-offset:4px}
 .name-card{background-position:left center;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:14px}
 .name-card::before{background:linear-gradient(90deg,#071b2e0d,#071b2ebf 37%,#071b2ef2 100%)}
@@ -240,12 +213,6 @@ html[data-theme=dark] .knowledge-horizon .vista img{filter:none}
 .name-card-emblem{grid-column:1;grid-row:1;justify-self:start;align-self:end;opacity:.85}
 @media(max-width:900px){.knowledge-horizon .passage-copy{width:65%}.knowledge-horizon .vista img{object-position:29% center}.name-card{grid-template-columns:minmax(0,.35fr) minmax(0,1fr)}}
 @media(max-width:700px){
- .knowledge-horizon .wrap{min-height:220px;padding-block:24px;align-items:center}
- .knowledge-horizon .passage-copy{width:100%;margin-left:0}
- .knowledge-horizon .vista img{object-position:19% center}
- .knowledge-horizon .vista::after{background:linear-gradient(90deg,#071b2ee9,#071b2ed9 60%,#071b2eaa)}
- .knowledge-horizon .intro-line{max-width:34em;font-size:13px}
- .knowledge-horizon .eyebrow{font-size:9px;margin-bottom:12px}
  .name-card{grid-template-columns:minmax(0,1fr);background-position:18% center}
  .name-card-content{grid-column:1}
  .name-card::before{background:linear-gradient(90deg,#071b2eec,#071b2ed9 72%,#071b2ebb)}
@@ -254,20 +221,7 @@ html[data-theme=dark] .knowledge-horizon .vista img{filter:none}
 /* Sunrise palette and full-bleed observatory */
 :root{--ink:#09243b;--accent:#925117;--bg:#faf8f3}
 html[data-theme=dark]{--bg:#071a2a;--surface:#10293e;--accent:#ffc979;--line:#294154}
-.mast{--bg:#041a2c;--surface:#0f3049;--ink:#fffaf2;--accent:#ffd18d;--line:#ffffff35;color:var(--ink)}
 .mast .brand svg,.mast .brand-name span{color:var(--accent)}
-.mast .brand svg path+path{fill:white}
-.mast nav a:hover{color:var(--accent)}
-.knowledge-horizon .wrap{min-height:clamp(480px,42vw,735px);padding-block:4vw 6vw}
-.knowledge-horizon .passage-copy{width:55%}
-.knowledge-horizon h1{font-size:clamp(50px,6.1vw,108px);font-weight:430;line-height:1;letter-spacing:-.046em;margin-bottom:14px}
-.knowledge-horizon h1 em{color:#ffcf87}
-.knowledge-horizon .eyebrow{color:#ffcf87;margin-bottom:24px;letter-spacing:.21em}
-.knowledge-horizon .intro-line{font-size:clamp(15px,1.17vw,19px);max-width:29em;line-height:1.65;color:#f7fbff;text-shadow:0 1px 5px #00152b}
-.knowledge-horizon .vista img{object-position:left center}
-.knowledge-horizon .vista::after{background:linear-gradient(90deg,transparent 28%,#03193277 48%,#03193255 74%,transparent)}
-.knowledge-horizon .actions{margin-top:28px;gap:13px}
-.knowledge-horizon .button{min-height:49px;padding:12px 22px;font-size:14px}
 .knowledge-horizon .button:not(.outline){background:linear-gradient(115deg,#ffe1ab,#ffbd62);border-color:#ffd896;box-shadow:0 5px 24px #fba73829;color:#091d2f}
 .knowledge-horizon .button.outline{background:#061d31ab;backdrop-filter:blur(10px);border-color:#ffffff9e}
 .knowledge-horizon .button:hover{background:white;color:#071e32}
@@ -282,19 +236,8 @@ html[data-theme=dark]{--bg:#071a2a;--surface:#10293e;--accent:#ffc979;--line:#29
 @media(min-width:701px) and (max-width:1000px){
  .knowledge-horizon .passage-copy{width:56%}
  .knowledge-horizon .button{font-size:12px;padding-inline:14px}
- .knowledge-horizon .vista::after{background:linear-gradient(90deg,transparent 23%,#041a32be 47%,#041a3277)}
 }
 @media(max-width:700px){
- .knowledge-horizon .wrap{align-items:start;min-height:0;padding-block:38px clamp(253px,61vw,380px)}
- .knowledge-horizon .passage-copy{width:100%;text-align:center}
- .knowledge-horizon h1{font-size:clamp(38px,11.5vw,64px)}
- .knowledge-horizon .eyebrow{justify-content:center;font-size:8px;letter-spacing:.16em;margin-bottom:18px}
- .knowledge-horizon .eyebrow::after{content:'';width:30px;height:1px;background:currentColor}
- .knowledge-horizon .intro-line{margin:auto;font-size:14px}
- .knowledge-horizon .actions{justify-content:center;gap:8px;margin-top:18px}
- .knowledge-horizon .button{font-size:12px;padding:10px 13px;gap:6px;min-height:44px}
- .knowledge-horizon .vista picture{top:auto;height:clamp(255px,65vw,415px)}
- .knowledge-horizon .vista::after{background:linear-gradient(#0b2337,transparent 28%);top:auto;height:clamp(255px,65vw,415px)}
  .highlights{padding-block:28px}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
@@ -334,8 +277,6 @@ html[data-theme=dark]{--bg:#071a2a;--surface:#10293e;--accent:#ffc979;--line:#29
 /* A shared sky behind every route, with an opaque reading surface on panels. */
 html[data-theme=dark]{--bg:#060f23;--surface:#0e2039;--ink:#f4f8ff;--muted:#c0cfe2;--line:#314660;--accent:#ffcf8d;--accent-soft:#263952}
 body{isolation:isolate}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#faf9f1e6,#edf6ffd9),url(knowledge-horizon.webp) center / cover}
-html[data-theme=dark] body::before{background:linear-gradient(115deg,#030b20e8,#081329c9 55%,#051328bf),url(knowledge-horizon.webp) center / cover}
 .mast{--bg:#060e21f5;backdrop-filter:blur(22px)}
 .footer{background:#050f23;box-shadow:0 0 0 100vmax #050f23}
 .highlights{padding-block:32px 42px}
@@ -365,13 +306,54 @@ html[data-theme=dark] .open-app svg{color:var(--glow)}
 .grid:not([data-view=list]) .product-art{background:linear-gradient(130deg,var(--pale),#53758a);padding:12px 10% 0}
 .grid:not([data-view=list]) .product-art img{border-radius:8px 8px 0 0;box-shadow:0 3px 15px #0006}
 @media(max-width:579px){.show-head h2{font-size:7vw}.highlights{padding-block:24px}}
-.knowledge-horizon .vista::after{background:linear-gradient(0deg,#050e22 0%,transparent 13%)}
-.knowledge-horizon .vista picture,.passage.knowledge-horizon,html[data-theme=dark] .passage.knowledge-horizon{background:#030e22;border-color:transparent}
-@media(max-width:700px){
- .knowledge-horizon .vista::after{background:linear-gradient(#030e22,transparent 16%,transparent 86%,#050e22)}
- body:before,html[data-theme=dark] body:before{background-position:75% center}
-}
-html[data-theme=dark] .highlights{position:relative;isolation:isolate}
-html[data-theme=dark] .highlights:before{content:"";position:absolute;inset:0 0 auto;z-index:-1;height:165px;background:linear-gradient(#050e22,transparent);width:100%;box-shadow:0 0 0 100vmax #050e22;clip-path:inset(0 -100vmax);mask-image:linear-gradient(black,transparent);pointer-events:none}
 .motion[aria-label="Play animation"]{font-size:0}
 .motion[aria-label="Play animation"]:before{content:"";display:block;margin:auto;transform:translateX(1px);width:0;border:7px solid transparent;border-right:0;border-left:11px solid white}
+
+/* Graph paper and light pools extend across all routes. */
+body:before,.name-card,.passage.knowledge-horizon{
+ --wire:#578dba10;
+ background:linear-gradient(var(--wire) 1px,transparent 1px) center/38px 38px,
+ linear-gradient(90deg,var(--wire) 1px,transparent 1px) center/38px 38px,
+ radial-gradient(ellipse at 72% 52%,#0d395590,transparent 42%),
+ radial-gradient(ellipse at 100% 10%,#38236e59,transparent 39%),#060f23
+}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+html[data-theme=light] body:before{opacity:.055}
+.mast{--ink:#f5faff;--accent:#ffcf8d;--line:#ffffff30;--surface:#10223b;color:var(--ink);padding-block:6px}
+.mast .brand svg{width:34px}
+.mast .brand-name{font-size:19px;letter-spacing:-.8px}
+.mast nav a{font-size:13px;min-height:38px}
+.mast nav a:hover{color:var(--accent)}
+.mast .theme,.mast .header-github{min-width:36px;min-height:36px;width:36px;height:36px}
+.knowledge-horizon .wrap{padding-block:clamp(24px,2.5vw,38px)}
+.knowledge-horizon .eyebrow{color:#7eecdd;font-size:9px;margin-bottom:14px}
+.knowledge-horizon h1{font-size:clamp(40px,4.15vw,61px);letter-spacing:-.048em;line-height:.98;margin-bottom:10px;color:#f7fbff}
+.knowledge-horizon h1 em{color:#ffce89}
+.knowledge-horizon .intro-line{font-size:14px;color:#ccdaeb;max-width:30em}
+.knowledge-horizon .actions{margin-top:16px}
+.knowledge-horizon .button{min-height:39px;padding:8px 16px}
+.knowledge-horizon .motion{width:34px;height:34px;font-size:12px;bottom:14px;right:3vw}
+.knowledge-horizon .motion[aria-label="Play animation"]{font-size:0}
+.highlights{padding-block:22px 34px}
+.show-head{margin-bottom:20px}
+.show-head h2{font-size:clamp(26px,2.55vw,38px)}
+@media(max-width:1050px) and (min-width:701px){
+ .mast nav a{min-height:30px;padding-block:3px}
+ .mast{gap:2px}
+ .knowledge-horizon .passage-copy{width:52%}
+}
+@media(max-width:700px){
+ .mast .brand svg{width:29px}
+ .mast .brand-name{font-size:17px}
+ .knowledge-horizon .wrap{padding-block:22px 124px;text-align:center}
+ .knowledge-horizon .passage-copy{width:100%}
+ .knowledge-horizon h1{font-size:clamp(33px,9vw,42px)}
+ .knowledge-horizon .eyebrow{justify-content:center;font-size:8px;letter-spacing:.12em;margin-bottom:11px}
+ .knowledge-horizon .eyebrow:before{display:none}
+ .knowledge-horizon .intro-line{margin:auto;font-size:13px}
+ .knowledge-horizon .actions{justify-content:center;gap:7px;margin-top:13px}
+ .knowledge-horizon .button{padding:7px 11px;font-size:12px;gap:6px}
+ .show-head h2{font-size:clamp(21px,6.8vw,30px)}
+ html:not(:has(.motion:not([hidden]))) .knowledge-horizon .wrap{padding-bottom:22px}
+}
+.motion[aria-label="Pause animation"]::before{content:"";display:block;width:10px;height:11px;border-inline:3px solid currentColor;box-sizing:border-box;margin:auto}

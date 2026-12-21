@@ -1,4 +1,3 @@
-// Orthographic projection. Land samples from Natural Earth 1:110m (public domain).
 (() => {
   const canvas = document.querySelector('.vista canvas');
   if (!canvas) return;
@@ -7,46 +6,55 @@
   const button = document.querySelector('.motion');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI} = Math;
-  const land = []/*LAND*/.map(([lon,lat]) => {
-    const a = lon*PI/180, b = lat*PI/180;
-    return [sin(a)*cos(b), -sin(b), cos(a)*cos(b)];
+  let paused=motion.matches, visible=false, frame, last, t=0, w, h;
+  // Each discipline follows a twisted ribbon on a spatial lemniscate.
+  const colors=['#42caff','#54f5df','#88fff7','#eefaff','#ffcf81','#ff9166','#a690ff'];
+  const steps=240;
+  const angles=Array.from({length:steps+1},(_,i)=>{
+    const u=2*PI*i/steps;
+    return [sin(u),cos(u),sin(2*u),cos(2*u),sin(3*u),cos(3*u)];
   });
-  let paused = motion.matches, visible = false, frame, last, t=0;
-  let x,y,r,w,h;
   function draw(){
+    const small=w<=700;
+    const r=small?Math.min(76,w*.23):Math.min(h*.63,w*.197,285);
+    const cx=small?w/2:w/2+Math.min(1480,w)*.217;
+    const cy=small?h-62:h*.5;
     ctx.clearRect(0,0,w,h);
     ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(r,r);
+    ctx.translate(cx,cy);
+    ctx.rotate(-.14);
     ctx.globalCompositeOperation='lighter';
-    const angle=t*.18-.5, c=cos(angle), s=sin(angle);
-    ctx.fillStyle='rgba(255,195,104,.23)';
-    ctx.beginPath();
-    for(const [a,b,d] of land){
-      const z=d*c-a*s;
-      if(z<0) continue;
-      const size=.004+.008*z;
-      ctx.rect(a*c+d*s,b,size,size);
-    }
-    ctx.fill();
-    // A circular orbit projected at inclination i has minor radius R cos(i).
-    for(let k=0;k<3;k++){
-      ctx.save();
-      const R=1.12+k*.095, i=1.18+.21*sin(.32*t+k), phase=t*(.52+k*.12)+2*k;
-      ctx.rotate(k*1.08-.5+.12*sin(t*.27+k));
-      ctx.lineWidth=.004;
-      ctx.strokeStyle='rgba(255,195,117,.32)';
-      const cut=Math.asin(Math.min(1,Math.sqrt(1-1/(R*R))/sin(i)));
-      ctx.beginPath();
-      ctx.ellipse(0,0,R,R*cos(i),0,-cut,PI+cut);
-      ctx.stroke();
-      const u=R*cos(phase), v=R*cos(i)*sin(phase);
-      if(sin(phase)>0 || u*u+v*v>1){
-        const glow=ctx.createRadialGradient(u,v,0,u,v,.11);
-        glow.addColorStop(0,'#fffbed');glow.addColorStop(.11,'#ffbf54');glow.addColorStop(1,'#ff810000');
-        ctx.fillStyle=glow;ctx.fillRect(u-.11,v-.11,.22,.22);
+    // Fixed samples keep the projected curves smooth at every frame.
+    for(let k=0;k<colors.length;k++){
+      ctx.strokeStyle=ctx.fillStyle=colors[k];
+      for(let j=-3;j<=3;j++){
+        const phase=k*2*PI/7+t*.39+j*.088;
+        const a=cos(phase),b=sin(phase);
+        const runner=(t*.083+k/7)*steps%steps;
+        let px,py;
+        ctx.beginPath();
+        for(let n=0;n<=steps;n++){
+          const [s,c,s2,c2,s3,c3]=angles[n];
+          const twist=a*s3+b*c3, depth=b*s3-a*c3;
+          const scale=r/(1+.17*c+.05*depth);
+          const x=scale*(s+.075*depth*s+.05*twist*c2);
+          const y=scale*(.365*s2+.112*twist+.035*c*sin(t*.53));
+          ctx.lineTo(x,y);
+          if(j===0 && n===Math.floor(runner)){px=x;py=y}
+        }
+        ctx.globalAlpha=j===0?.74:.21;
+        ctx.lineWidth=j===0?1.05:.58;
+        ctx.stroke();
+        if(j===0){
+          ctx.globalAlpha=.065;
+          ctx.lineWidth=8;
+          ctx.stroke();
+          ctx.globalAlpha=1;
+          ctx.shadowBlur=10;ctx.shadowColor=colors[k];
+          ctx.beginPath();ctx.arc(px,py,small?1.6:2.7,0,2*PI);ctx.fill();
+          ctx.shadowBlur=0;
+        }
       }
-      ctx.restore();
     }
     ctx.restore();
   }
@@ -55,8 +63,6 @@
     const ratio=Math.min(devicePixelRatio,2);
     canvas.width=w*ratio;canvas.height=h*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    const scale=Math.max(w/1942,h/809);
-    x=281*scale;y=h/2+(298-809/2)*scale;r=230*scale;
     draw();
   }).observe(canvas);
   function tick(now){
@@ -69,7 +75,6 @@
     cancelAnimationFrame(frame);
     button.hidden=false;
     button.setAttribute('aria-label',paused?'Play animation':'Pause animation');
-    button.textContent=paused?'▶︎':'Ⅱ';
     if(visible && !document.hidden && !paused){last=performance.now();frame=requestAnimationFrame(tick)}
   }
   button.onclick=()=>{paused=!paused;sync()};
