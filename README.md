@@ -28,20 +28,20 @@ Today I run **Mongwoi Labs™** independently. I keep coming back to a question 
 
 <table>
 <tr>
-<td width="90" align="center"><a href="https://github.com/mongwoi-labs/Origin-Thinkers-Academy"><img src="https://raw.githubusercontent.com/mongwoi-labs/Origin-Thinkers-Academy/main/mark.svg" width="56" alt="Origin Thinkers Academy emblem"></a></td>
-<td><strong><a href="https://github.com/mongwoi-labs/Origin-Thinkers-Academy">Origin Thinkers Academy</a></strong><br>Education for independent thought, scientific discovery and lifelong learning.<br><a href="https://mongwoi-labs.github.io/Origin-Thinkers-Academy/">Explore the academy</a></td>
+<td width="90" align="center"><a href="https://mongwoi-labs.github.io/Origin-Thinkers-Academy/"><img src="assets/selected-work/origin.svg" width="56" alt="Origin Thinkers Academy emblem"></a></td>
+<td><strong><a href="https://mongwoi-labs.github.io/Origin-Thinkers-Academy/">Origin Thinkers Academy</a></strong><br>Education for independent thought, scientific discovery and lifelong learning.<br><a href="https://mongwoi-labs.github.io/Origin-Thinkers-Academy/">Explore the academy</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://github.com/mongwoi-labs/Everhold"><img src="https://raw.githubusercontent.com/mongwoi-labs/Everhold/main/assets/img/icon.svg" width="56" alt="Everhold emblem"></a></td>
-<td><strong><a href="https://github.com/mongwoi-labs/Everhold">Everhold</a></strong><br>Human continuity tools for organizing responsibilities, care and family preparedness.<br><a href="https://mongwoi-labs.github.io/Everhold/">Explore Everhold</a></td>
+<td align="center"><a href="https://mongwoi-labs.github.io/Everhold/"><img src="assets/selected-work/everhold.svg" width="56" alt="Everhold emblem"></a></td>
+<td><strong><a href="https://mongwoi-labs.github.io/Everhold/">Everhold</a></strong><br>Human continuity tools for organizing responsibilities, care and family preparedness.<br><a href="https://mongwoi-labs.github.io/Everhold/">Explore Everhold</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://github.com/mongwoi-labs/German-Pocket-Teacher"><img src="https://raw.githubusercontent.com/mongwoi-labs/German-Pocket-Teacher/main/portfolio/pocket.svg" width="56" alt="German Pocket Teacher emblem"></a></td>
-<td><strong><a href="https://github.com/mongwoi-labs/German-Pocket-Teacher">German Pocket Teacher</a></strong><br>Self-directed German study, pronunciation and vocabulary practice.<br><a href="https://mongwoi-labs.github.io/German-Pocket-Teacher/">Explore the learning platform</a></td>
+<td align="center"><a href="https://mongwoi-labs.github.io/German-Pocket-Teacher/"><img src="assets/selected-work/german-pocket-teacher.svg" width="56" alt="German Pocket Teacher emblem"></a></td>
+<td><strong><a href="https://mongwoi-labs.github.io/German-Pocket-Teacher/">German Pocket Teacher</a></strong><br>Self-directed German study, pronunciation and vocabulary practice.<br><a href="https://mongwoi-labs.github.io/German-Pocket-Teacher/">Explore the learning platform</a></td>
 </tr>
 </table>
 
-**Further initiatives:** [Aetheris](https://github.com/mongwoi-labs/Aetheris) — weather workspace · [PraxisForge](https://github.com/mongwoi-labs/PraxisForge) — simulated professional practice · [Aevum Cipher](https://github.com/mongwoi-labs/Aevum-Cipher) — cryptography research preview (not independently audited).
+**Further initiatives:** [Aetheris](https://mongwoi-labs.github.io/Aetheris/) — weather workspace · [PraxisForge](https://mongwoi-labs.github.io/PraxisForge/) — simulated professional practice · [Aevum Cipher](https://mongwoi-labs.github.io/Aevum-Cipher/) — cryptography research preview (not independently audited).
 
 ## Engineering ecosystem
 
