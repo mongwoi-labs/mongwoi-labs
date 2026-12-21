@@ -25,7 +25,7 @@ export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
   const preview = p=>`<span class="screen" style="--tint:${p.pale}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
   const hero = `<section class="passage knowledge-horizon">
     <div class="vista" aria-hidden="true">
-      <picture><img src="${u('assets/'+horizonImage)}" alt="" fetchpriority="high" width="1920" height="640"></picture>
+      <picture><img src="${u('assets/'+horizonImage)}" alt="" fetchpriority="high" width="1942" height="809"><canvas aria-hidden="true"></canvas></picture>
     </div>
     <div class="wrap">
       <div class="passage-copy">
@@ -38,12 +38,13 @@ export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
         </div>
       </div>
     </div>
+    <button class="motion" hidden type="button" aria-label="Pause animation"></button>
   </section>`;
 
   function feature(p){
     return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
       <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
-        <span class="plinth"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
+        <span class="plinth"><span class="badge">${esc(p.field)}</span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </a>
       <div class="show-title">
         <h3><a class="open-app" href="${p.url}" aria-label="Open ${esc(p.name)}">${esc(p.name)}&nbsp;${arrow(true)}</a></h3>
@@ -55,9 +56,9 @@ export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
   const ordered=[...order.map(byId),...products.filter(p=>!order.includes(p.id))];
   const featured = `<section class="wrap highlights" aria-labelledby="featured">
     <div class="show-head">
-      <h2 id="featured">Projects <sup>${products.length}</sup></h2>
+      <h2 id="featured">Explore projects <sup>${products.length}</sup></h2>
       <div class="display-mode" role="group" aria-label="Project layout" hidden>
-        <button type="button" data-layout="diamonds" aria-controls="showcase" aria-pressed="true" aria-label="Diamond view" title="Diamond view">
+        <button type="button" data-layout="diamonds" aria-controls="showcase" aria-pressed="true" aria-label="Gallery view" title="Gallery view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1 5 5-5 5-5-5Zm0 12 5 5-5 5-5-5ZM6 7l5 5-5 5-5-5Zm12 0 5 5-5 5-5-5Z"/></svg>
         </button>
         <button type="button" data-layout="rows" aria-controls="showcase" aria-pressed="false" aria-label="List view with descriptions" title="List view with descriptions">

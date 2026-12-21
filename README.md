@@ -43,7 +43,7 @@ Prefer to set your own curriculum? Open a textbook in [The Lantern Library](http
 
 | Area | Projects |
 | --- | --- |
-| Creative work | [Finalora](https://mongwoi-labs.github.io/Finalora/) prepares media for publication in the browser. [PressPaid](https://mongwoi-labs.github.io/PressPaid/) previews newsletter sponsorships with sample data. |
+| Creative work | [Finalora](https://mongwoi-labs.github.io/Finalora/) prepares media for publication in the browser. |
 | Everyday decisions | [Everhold](https://mongwoi-labs.github.io/Everhold/) helps people plan who can take over important responsibilities. [OrbitPick](https://mongwoi-labs.github.io/OrbitLink/) compares products. |
 | Experiments | [Aetheris](https://mongwoi-labs.github.io/Aetheris/) visualises weather patterns. [Aevum Cipher](https://mongwoi-labs.github.io/Aevum-Cipher/) is a research candidate for test data only. |
 
@@ -57,4 +57,4 @@ I design the interface, write the code and test the experience. I work in TypeSc
 
 I’d like to hear from educators, independent learners and partners interested in widening access to learning. If you try a lesson, tell me where you got stuck and what would have helped you keep going.
 
-[Connect on LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [GitLab](https://gitlab.com/analog.tech) · [Website source guide](notes/website.md)
+[Connect on LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [Website source guide](notes/website.md)

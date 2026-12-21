@@ -45,11 +45,6 @@ const releaseDetails = {
     "People researching product choices",
     "Improve evidence-backed comparisons and buyer clarity."
   ],
-  "press": [
-    "Sample-data preview",
-    "Independent newsletter publishers",
-    "Validate sponsorship workflows before live customer use."
-  ]
 };
 export const products = [
   {
@@ -177,20 +172,6 @@ export const products = [
     "pale": "#d9e9ec",
     "art": "orbit",
     "url": "https://mongwoi-labs.github.io/OrbitLink/"
-  },
-  {
-    "id": "press",
-    "name": "PressPaid",
-    "field": "Creation",
-    "slug": "PressPaid",
-    "line": "Make sponsorship work simpler.",
-    "description": "Newsletter sponsorship workflow software with a public sample-data preview.",
-    "capabilities": "Sponsor pipeline, slot booking and invoice workflow.",
-    "limits": "Preview only: do not enter actual customer information.",
-    "color": "#936943",
-    "pale": "#f3e8d6",
-    "art": "press",
-    "url": "https://mongwoi-labs.github.io/PressPaid/"
   },
   {
     "id": "hub",
