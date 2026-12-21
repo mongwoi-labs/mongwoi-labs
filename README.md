@@ -51,26 +51,6 @@ A domain-based inventory of technologies used in my work and areas of ongoing de
 | **Security & architecture** | <img alt="Web Crypto API" src="https://img.shields.io/badge/Web%20Crypto%20API-34465e?style=flat-square"> <img alt="Local-first" src="https://img.shields.io/badge/Local--first-34465e?style=flat-square"> <img alt="Secure coding" src="https://img.shields.io/badge/Secure%20coding-34465e?style=flat-square"><br>Threat modeling · Vulnerability analysis · Network security · Authentication · Authorization · Authenticated encryption · Key management · Hybrid post-quantum research · Modular, API-driven, offline-first architecture · Service workers · Accessibility |
 | **Payments (evaluation)** | <img alt="Paddle" src="https://img.shields.io/badge/Paddle-34465e?style=flat-square"><br>Paddle · Payment APIs · Webhooks · Subscription and entitlement workflows |
 
-## Contribution highlights
-
-<p>
-  <a href="https://github.com/mongwoi-labs#year-list"><img alt="GitHub contribution calendar" src="https://img.shields.io/badge/Contribution_calendar-View_activity-34465e?style=flat-square&amp;logo=github"></a>
-  <a href="https://github.com/mongwoi-labs?tab=repositories&amp;sort=updated"><img alt="Recently updated repositories" src="https://img.shields.io/badge/Repositories-Recently_updated-34465e?style=flat-square&amp;logo=github"></a>
-  <a href="https://github.com/search?q=author%3Amongwoi-labs&amp;type=commits"><img alt="Public commit history" src="https://img.shields.io/badge/Commits-Public_history-34465e?style=flat-square&amp;logo=git"></a>
-</p>
-
-Selected public commits attributed to this account, verified on 21 December 2026 (UTC).
-
-| Repository | Contribution |
-| :--- | :--- |
-| Origin Thinkers Academy | [Field missions, portfolios and certificates](https://github.com/mongwoi-labs/Origin-Thinkers-Academy/commit/360e23cba83cbadf9379f68d12fae18c82d38035) · 21 Dec |
-| German Pocket Teacher | [Release verification checkpoint](https://github.com/mongwoi-labs/German-Pocket-Teacher/commit/77bf5f77bdfc92a0019067eb67dacb05ed4cae5c) · 20 Dec |
-| Everhold | [Project rights and licensing clarification](https://github.com/mongwoi-labs/Everhold/commit/0c88d1d500066229d1262c6e5351d2d26f6597286df87bffd8da470727f8e692) · 20 Dec |
-| Aetheris | [METAR verification and mobile weather hierarchy](https://github.com/mongwoi-labs/Aetheris/commit/08d98ffa1d22516609b7628a8b993f8ceb56fabb) · 19 Dec |
-| PraxisForge | [English-only academy and Project Studio](https://github.com/mongwoi-labs/PraxisForge/commit/8d2369e5e432863ec105fb3e6309b3632b1a717d) · 29 Nov |
-
-This curated snapshot complements GitHub's automatically updated native contribution calendar and activity timeline.
-
 ## Selected repositories
 
 ### Education & human potential
