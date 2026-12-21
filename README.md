@@ -8,10 +8,18 @@
 </p>
 
 <p align="center">
-  <img alt="Approximate profile views" src="https://komarev.com/ghpvc/?username=mongwoi-labs&amp;label=Profile%20views&amp;color=34465e&amp;style=flat-square">
-  <a href="https://github.com/mongwoi-labs?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/mongwoi-labs?label=Followers&amp;style=flat-square&amp;color=34465e"></a>
-  <a href="https://github.com/mongwoi-labs?tab=repositories"><img alt="Browse public repositories" src="https://img.shields.io/badge/Repositories-Explore-34465e?style=flat-square&amp;logo=github"></a>
+  <img alt="Approximate profile views" height="28" src="https://komarev.com/ghpvc/?username=mongwoi-labs&amp;label=PROFILE+VIEWS&amp;color=3478A0&amp;style=for-the-badge&amp;abbreviated=true">
+  <a href="https://github.com/mongwoi-labs?tab=followers"><img alt="GitHub followers" height="28" src="https://img.shields.io/github/followers/mongwoi-labs?label=FOLLOWERS&amp;style=for-the-badge&amp;color=536B8B&amp;logo=github"></a>
+  <a href="https://github.com/mongwoi-labs?tab=repositories"><img alt="Explore repositories" height="28" src="https://img.shields.io/badge/REPOSITORIES-EXPLORE-536B8B?style=for-the-badge&amp;logo=github"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/mongwoi-labs#year-list">
+    <img width="100%" alt="GitHub activity: total contributions, current streak and longest streak" src="https://streak-stats.demolab.com/?user=mongwoi-labs&amp;short_numbers=true&amp;card_width=820&amp;card_height=180&amp;border_radius=12&amp;background=121C2B&amp;border=34465E&amp;stroke=34465E&amp;ring=55B5D8&amp;fire=55B5D8&amp;currStreakNum=F3F6FC&amp;sideNums=F3F6FC&amp;currStreakLabel=9AD7ED&amp;sideLabels=B8CBE2&amp;dates=9CAFC8">
+  </a>
+</p>
+
+<p align="center"><sub>Activity metrics update through third-party counters. Profile views are approximate page hits, not unique visitors. <a href="https://github.com/mongwoi-labs#year-list">Official GitHub contribution activity</a>.</sub></p>
 
 # Mongwoiching Marma
 
