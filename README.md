@@ -14,7 +14,7 @@
 From a remote village to becoming the first university graduate in my family and village, self-directed learning shaped my belief that technology can expand human potential. Through Mongwoi Labs, I independently design educational systems, privacy-conscious software and practical digital tools, with a long-term vision of building meaningful, sustainable technology products.
 
 <details>
-<summary><img src="assets/my-journey-link.svg" width="111" height="32" alt="My journey"></summary>
+<summary><strong>My journey</strong></summary>
 
 I was born and raised in a remote village nestled in a valley among the hills, where reaching school meant hours of walking and access to books and technology was limited. I worked to support my education and became the first university graduate in both my family and my village.
 
@@ -59,7 +59,7 @@ Agent-assisted development · Privacy-conscious design · Local-first systems ·
 </p>
 
 <details>
-<summary><img src="assets/technology-inventory-link.svg" width="177" height="32" alt="Technology inventory — complete technology inventory and areas of exploration"></summary>
+<summary><strong>Technology inventory</strong></summary>
 
 <p align="center"><strong>Languages & frontend</strong></p>
 <p align="center">
