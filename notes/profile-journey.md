@@ -1,6 +1,6 @@
 # Founder's journey
 
-**Mongwoiching Marma · Founder & Innovator, Mongwoi Labs**
+**Mongwoiching Marma · Founder & Product Architect, Mongwoi Labs**
 
 I was born and raised in a remote village nestled in a valley among the hills, where reaching school meant hours of walking and access to books and technology was limited. I worked to support my education and became the first university graduate in both my family and my village.
 
