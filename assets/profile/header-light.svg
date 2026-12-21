@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="156" viewBox="0 0 920 156" role="img">
+<title>Mongwoi Labs — Software, Intelligence, Digital Experiences</title>
+<rect x=".5" y=".5" width="919" height="155" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
+<g transform="translate(27 16)"><path d="M28 90V34L55 66L82 34V90" fill="none" stroke="#161B22" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/><path d="M96 34V90H130" fill="none" stroke="#087C6E" stroke-width="9" stroke-linecap="square"/></g>
+<path d="M187 37V119" stroke="#D0D7DE"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="216" y="57" font-size="12" letter-spacing="3" font-weight="700" fill="#087C6E">INDEPENDENT TECHNOLOGY</text>
+<text x="213" y="100" font-size="42" font-weight="700" letter-spacing="2.5" fill="#161B22">MONGWOI LABS</text>
+<text x="216" y="125" font-size="15" letter-spacing=".6" fill="#53616E">Software · Intelligence · Digital Experiences</text>
+</g>
+<g fill="none" stroke="#D0D7DE"><path d="M779 28H892V141M807 28V141M835 28V141M863 28V141M779 56H892M779 84H892M779 112H892" opacity=".65"/><path d="M779 112L835 56H892" stroke="#087C6E" stroke-width="2" opacity=".8"/></g>
+<circle cx="835" cy="56" r="3" fill="#087C6E"/><circle cx="779" cy="112" r="3" fill="#087C6E"/>
+</svg>
