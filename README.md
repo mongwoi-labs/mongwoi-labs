@@ -7,11 +7,11 @@
   <a href="https://bd.linkedin.com/in/m0ng">LinkedIn</a>
 </p>
 
-I’m **Mongwoiching Marma**. I build tools for people who teach themselves.
+I’m **Mongwoiching Marma**. **Creative Product Architect** — building technology for a better human future.
 
 Growing up in a remote village, I walked a long way to school. Books were scarce. I worked to support my studies and became the first person in my family to graduate from university. I studied Pali language and literature at the University of Chittagong and taught myself to program.
 
-Today I run **Mongwoi Labs** independently. I keep coming back to a question I remember from those years. When you’re learning on your own, how do you know what to try next?
+Today I run **Mongwoi Labs** independently, developing technology products and exploring cybersecurity with the ambition to grow into a commercial software business. I keep coming back to a question I remember from those years. When you’re learning on your own, how do you know what to try next?
 
 ## Inside the academy
 
@@ -55,4 +55,4 @@ I design the interface, write the code and test the experience. I work in TypeSc
 
 I’d like to hear from educators, independent learners and partners interested in widening access to learning. If you try a lesson, tell me where you got stuck and what would have helped you keep going.
 
-[Connect on LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [GitLab](https://gitlab.com/analog.tech) · [Website source guide](notes/website.md)
+[Connect on LinkedIn](https://bd.linkedin.com/in/m0ng) · [GitHub](https://github.com/mongwoi-labs) · [GitLab](https://gitlab.com/analog.tech) · [Website source guide](notes/website.md) · [Rights & permissions](https://mongwoi-labs.github.io/mongwoi-labs/rights/)

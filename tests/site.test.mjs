@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {products} from '../site/products.mjs';
 const base=(process.env.SITE_BASE??'/mongwoi-labs').replace(/\/$/,'');
 import {journeys} from '../site/showcase.mjs';
-const routes=['','academy/','products/','research/','ecosystem/','about/','collaborate/','privacy/',...products.map(p=>'products/'+p.id+'/')];
+const routes=['','academy/','products/','research/','ecosystem/','about/','collaborate/','privacy/','rights/',...products.map(p=>'products/'+p.id+'/')];
 test('unique products with renamed HTTPS destinations',()=>{assert.equal(new Set(products.map(p=>p.id)).size,products.length);for(const p of products){assert.equal(new URL(p.url).hostname,'mongwoi-labs.github.io');for(const k of ['name','field','description','capabilities','limits'])assert.ok(p[k])}});
 test('all pages include semantic navigation and valid internal links',async()=>{for(const route of routes){const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');assert.match(h,/<html lang="en"/);assert.match(h,/<main id="main" tabindex="-1">/);assert.match(h,/<nav id="main-nav" aria-label="Main navigation">/);assert.equal((h.match(/<h1>/g)||[]).length,1,route);assert.match(h,/<link rel="canonical"/);assert.ok(!/tahdaikhhui\.github\.io/i.test(h));for(const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)){if(!u.startsWith(base+'/'))continue;const r=u.slice(base.length+1).split(/[?#]/)[0];await fs.access(path.join('dist',r.endsWith('/')||!r?r+'index.html':r))}}});
 test('product repositories are not linked; limitations are explicit',async()=>{for(const p of products){const h=await fs.readFile('dist/products/'+p.id+'/index.html','utf8');assert.match(h,/What to know/);assert.doesNotMatch(h,/github\.com\/mongwoi-labs\//i);assert.match(h,/Who it is for/);assert.match(h,/Next direction/);assert.match(h,/not an interface screenshot/)}});
@@ -48,4 +48,22 @@ test('each portfolio project has a screenshot, a detail page and a direct launch
     assert.ok(card.includes('href="'+base+'/products/'+p.id+'/"'));
     assert.ok(card.includes('href="'+p.url+'"'));
   }
+});
+
+
+test('approved brand, privacy disclosures and unmodified rights notice are published',async()=>{
+  const home=await fs.readFile('dist/index.html','utf8');
+  const about=await fs.readFile('dist/about/index.html','utf8');
+  const privacy=await fs.readFile('dist/privacy/index.html','utf8');
+  const rights=await fs.readFile('dist/rights/index.html','utf8');
+  assert.match(home,/Building technology for a better human future\./);
+  assert.match(about,/commercial software business/);
+  assert.match(privacy,/catalogue layout and homepage gallery layout/);
+  assert.match(privacy,/browser history or shared links/);
+  assert.match(privacy,/not a security isolation boundary/);
+  assert.ok(rights.includes(base+'/rights/notice.txt'));
+  assert.ok(home.includes(base+'/rights/'));
+  assert.deepEqual(await fs.readFile('dist/rights/notice.txt'),await fs.readFile('LICENSE'));
+  assert.ok((await fs.readFile('dist/sitemap.xml','utf8')).includes('https://mongwoi-labs.github.io'+base+'/rights/'));
+  assert.equal((await fs.readFile('dist/release.txt','utf8')).trim(),process.env.GITHUB_SHA||'local');
 });

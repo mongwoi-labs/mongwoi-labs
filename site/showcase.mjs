@@ -26,9 +26,9 @@ export function showcase({u,esc}){
   const hero = `<section class="passage">
     <div class="wrap">
       <div class="passage-copy">
-        <p class="eyebrow">Independent product studio</p>
+        <p class="eyebrow">Independent technology initiative</p>
         <h1>Build for a world<br>without <em>limits.</em></h1>
-        <p class="intro-line">Learning platforms and tools for creative work.</p>
+        <p class="intro-line">Building technology for a better human future.</p>
         <div class="actions">
           <a class="button" href="${u('academy/')}">Explore the academy ${arrow()}</a>
           <a class="button outline" href="${u('products/')}">All products</a>
