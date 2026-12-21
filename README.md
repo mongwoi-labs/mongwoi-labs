@@ -1,4 +1,4 @@
-<a href="https://mongwoi-labs.github.io/mongwoi-labs/"><img src="assets/profile-refinement-banner.svg" width="100%" alt="Mongwoi Labs™ — Building technology for a better human future."></a>
+<a href="https://mongwoi-labs.github.io/mongwoi-labs/"><img src="assets/profile-refinement-banner.svg" width="100%" alt="Mongwoi Labs™ — Technology with purpose. Innovation with meaning."></a>
 
 <p align="center">
   <a href="https://mongwoi-labs.github.io/mongwoi-labs/">Website</a> &nbsp;·&nbsp;
