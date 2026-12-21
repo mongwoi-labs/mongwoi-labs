@@ -309,16 +309,19 @@ html[data-theme=dark] .open-app svg{color:var(--glow)}
 .motion[aria-label="Play animation"]{font-size:0}
 .motion[aria-label="Play animation"]:before{content:"";display:block;margin:auto;transform:translateX(1px);width:0;border:7px solid transparent;border-right:0;border-left:11px solid white}
 
-/* Graph paper and light pools extend across all routes. */
-body:before,.name-card,.passage.knowledge-horizon{
- --wire:#578dba10;
- background:linear-gradient(var(--wire) 1px,transparent 1px) center/38px 38px,
- linear-gradient(90deg,var(--wire) 1px,transparent 1px) center/38px 38px,
- radial-gradient(ellipse at 72% 52%,#0d395590,transparent 42%),
- radial-gradient(ellipse at 100% 10%,#38236e59,transparent 39%),#060f23
+/* Distant ridges remain quiet behind the reading area. */
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(#060f22b5,#060f22eb),url(valley.svg) center bottom / 100% 100% no-repeat}
+html[data-theme=light] body:before{opacity:.065}
+.passage.knowledge-horizon,.name-card{background:#061728 url(valley.svg) center / 100% 100% no-repeat;border-color:#87c5c32b}
+.lab-mark{border-radius:24%;flex:none;object-fit:contain}
+.name-card-emblem .lab-mark{width:56px;height:56px}
+.name-card-emblem{justify-self:center;align-self:center;border-radius:22px}
+.vista canvas{mix-blend-mode:normal}
+@media(max-width:700px){
+ .mast .lab-mark{width:29px;height:29px}
+ .passage.knowledge-horizon{background-size:165% 57%;background-position:95% bottom;background-image:linear-gradient(#061728,transparent 42%),url(valley.svg)}
 }
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
-html[data-theme=light] body:before{opacity:.055}
 .mast{--ink:#f5faff;--accent:#ffcf8d;--line:#ffffff30;--surface:#10223b;color:var(--ink);padding-block:6px}
 .mast .brand svg{width:34px}
 .mast .brand-name{font-size:19px;letter-spacing:-.8px}

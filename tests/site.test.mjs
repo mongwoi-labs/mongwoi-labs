@@ -57,3 +57,15 @@ test('trademark branding is consistent across pages and assets',async()=>{for(co
 test('About uses broad academic background and current founder identity',async()=>{const about=await fs.readFile('dist/about/index.html','utf8');assert.match(about,/arts and humanities/);assert.match(about,/Bachelor of Arts/);assert.match(about,/Founder &amp; Innovator/);assert.match(about,/first university graduate in both my family and my village/);assert.doesNotMatch(about,/Pali language|University of Chittagong/i)});
 
 test('knowledge horizon fallback has no baked-in text or people',async()=>{const art=await fs.readFile('dist/assets/knowledge-horizon.svg','utf8');assert.match(art,/<svg/);assert.match(art,/id="earth"/);assert.doesNotMatch(art,/<text\b/);const home=await fs.readFile('dist/index.html','utf8');assert.match(home,/Learn a language/);});
+
+test('all routes share the archived trademark and procedural landscape',async()=>{
+  const logo=await fs.readFile('assets/logo-tm.svg','utf8');
+  assert.equal(await fs.readFile('dist/assets/mark.svg','utf8'),logo);
+  for(const route of routes){
+    const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
+    assert.match(html,/class="lab-mark"[^>]+logo-tm[.]svg/);
+    assert.match(html,/rel="icon"[^>]+logo-tm[.]svg/);
+  }
+  assert.match(await fs.readFile('dist/assets/style.css','utf8'),/url\(valley\.svg\)/);
+  assert.match(await fs.readFile('dist/assets/valley.svg','utf8'),/<path /);
+});

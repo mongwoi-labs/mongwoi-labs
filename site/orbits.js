@@ -7,54 +7,74 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI} = Math;
   let paused=motion.matches, visible=false, frame, last, t=0, w, h;
-  // Each discipline follows a twisted ribbon on a spatial lemniscate.
-  const colors=['#42caff','#54f5df','#88fff7','#eefaff','#ffcf81','#ff9166','#a690ff'];
-  const steps=240;
-  const angles=Array.from({length:steps+1},(_,i)=>{
-    const u=2*PI*i/steps;
-    return [sin(u),cos(u),sin(2*u),cos(2*u),sin(3*u),cos(3*u)];
-  });
+  const tau=2*PI;
+  function circle(x,y,r){
+    ctx.beginPath();ctx.arc(x,y,r,0,tau);
+  }
+  function gradient(paint,colors){
+    colors.forEach((color,i)=>paint.addColorStop(i/(colors.length-1),color));
+    return paint;
+  }
+  // Trace one current around the outer circle and back along the S seam.
+  // Offset contours taper toward the tip, like the grain of polished stone.
+  function current(jade){
+    ctx.save();
+    if(jade) ctx.rotate(PI);
+    ctx.beginPath();
+    ctx.arc(0,0,100,-PI/2,PI/2);
+    ctx.arc(0,50,50,PI/2,3*PI/2);
+    ctx.arc(0,-50,50,PI/2,-PI/2,true);
+    ctx.closePath();
+    ctx.fillStyle=gradient(ctx.createLinearGradient(-55,65,89,-70),jade
+      ?['#9cfbe1','#28858b','#073948','#031c2e','#156570']
+      :['#fff9d4','#f4c176','#b26731','#fbd48d','#fff8d7']);
+    ctx.fill();
+    ctx.lineWidth=1.3;ctx.strokeStyle='#ffe4ad';ctx.stroke();
+    ctx.clip();
+    for(let i=1;i<=42;i++){
+      const q=i/43;
+      ctx.beginPath();
+      ctx.moveTo(0,-100);
+      ctx.bezierCurveTo(91+q*32,-90,45+q*97,14,0,50+q*50);
+      ctx.bezierCurveTo(-q*65,50+q*50,-q*65,50-q*50,0,50-q*50);
+      ctx.strokeStyle=jade?'#a2f7e9':'#fff2c6';
+      ctx.globalAlpha=.14+.2*(.5+.5*sin(i*.6+t*.8));
+      ctx.lineWidth=i%7===0?1.05:.45;ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    // The seed of each side carries the other side's colour.
+    circle(0,50,17);
+    ctx.fillStyle=gradient(ctx.createRadialGradient(-5,44,1,0,50,17),jade
+      ?['#fffdeb','#ffd688','#ac6028']:['#76ebd2','#176071','#031b29']);
+    ctx.shadowColor='#031523aa';ctx.shadowBlur=6;ctx.fill();ctx.shadowBlur=0;
+    ctx.strokeStyle='#fff1be';ctx.lineWidth=1;ctx.stroke();
+    ctx.restore();
+  }
   function draw(){
     const small=w<=700;
-    const r=small?Math.min(76,w*.23):Math.min(h*.63,w*.197,285);
-    const cx=small?w/2:w/2+Math.min(1480,w)*.217;
-    const cy=small?h-62:h*.5;
+    const radius=small?44:Math.min(h*.344,w*.137);
     ctx.clearRect(0,0,w,h);
     ctx.save();
-    ctx.translate(cx,cy);
-    ctx.rotate(-.14);
-    ctx.globalCompositeOperation='lighter';
-    // Fixed samples keep the projected curves smooth at every frame.
-    for(let k=0;k<colors.length;k++){
-      ctx.strokeStyle=ctx.fillStyle=colors[k];
-      for(let j=-3;j<=3;j++){
-        const phase=k*2*PI/7+t*.39+j*.088;
-        const a=cos(phase),b=sin(phase);
-        const runner=(t*.083+k/7)*steps%steps;
-        let px,py;
-        ctx.beginPath();
-        for(let n=0;n<=steps;n++){
-          const [s,c,s2,c2,s3,c3]=angles[n];
-          const twist=a*s3+b*c3, depth=b*s3-a*c3;
-          const scale=r/(1+.17*c+.05*depth);
-          const x=scale*(s+.075*depth*s+.05*twist*c2);
-          const y=scale*(.365*s2+.112*twist+.035*c*sin(t*.53));
-          ctx.lineTo(x,y);
-          if(j===0 && n===Math.floor(runner)){px=x;py=y}
-        }
-        ctx.globalAlpha=j===0?.74:.21;
-        ctx.lineWidth=j===0?1.05:.58;
-        ctx.stroke();
-        if(j===0){
-          ctx.globalAlpha=.065;
-          ctx.lineWidth=8;
-          ctx.stroke();
-          ctx.globalAlpha=1;
-          ctx.shadowBlur=10;ctx.shadowColor=colors[k];
-          ctx.beginPath();ctx.arc(px,py,small?1.6:2.7,0,2*PI);ctx.fill();
-          ctx.shadowBlur=0;
-        }
-      }
+    ctx.translate(small?w/2:w/2+Math.min(w,1480)*.215,small?h-62:h*.485);
+    ctx.scale(radius/100,radius/100);
+    circle(0,0,153);
+    ctx.fillStyle=gradient(ctx.createRadialGradient(0,0,85,0,0,153),['#fff2b28a','#ffcc6e20','#ffcf7000']);
+    ctx.fill();
+    ctx.strokeStyle='#ffe3a7ad';
+    for(const r of [105,116,119]){
+      circle(0,0,r);ctx.lineWidth=r===116?1:.5;ctx.stroke();
+    }
+    for(let i=0;i<96;i++){
+      const angle=i*tau/96;
+      const r=i%8===0?109:113;
+      ctx.beginPath();ctx.moveTo(r*cos(angle),r*sin(angle));ctx.lineTo(116*cos(angle),116*sin(angle));ctx.stroke();
+    }
+    ctx.rotate(.58+t*.105);
+    current(false);
+    current(true);
+    for(const side of [-1,1]){
+      circle(0,119*side,3.5);
+      ctx.fillStyle=side===1?'#ffdc8d':'#9affee';ctx.fill();
     }
     ctx.restore();
   }
