@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 552" role="img" aria-label="Origin Thinkers Academy blue ribbon emblem">
+<defs>
+ <linearGradient id="lower" x1="80" y1="210" x2="470" y2="485" gradientUnits="userSpaceOnUse"><stop stop-color="#6097f5"/><stop offset=".34" stop-color="#3670e5"/><stop offset=".69" stop-color="#244aa5"/><stop offset="1" stop-color="#101b56"/></linearGradient>
+ <linearGradient id="curl" x1="25" y1="43" x2="170" y2="234" gradientUnits="userSpaceOnUse"><stop stop-color="#26388e"/><stop offset=".52" stop-color="#223783"/><stop offset="1" stop-color="#3056b6"/></linearGradient>
+ <linearGradient id="upper" x1="83" y1="65" x2="354" y2="295" gradientUnits="userSpaceOnUse"><stop stop-color="#263e9b"/><stop offset=".5" stop-color="#2b4faa"/><stop offset="1" stop-color="#3d7ee0"/></linearGradient>
+ <linearGradient id="rim" x1="40" y1="23" x2="381" y2="257" gradientUnits="userSpaceOnUse"><stop stop-color="#a4c8ff"/><stop offset=".45" stop-color="#80aaff"/><stop offset="1" stop-color="#4a81e7"/></linearGradient>
+</defs>
+<!-- Reconstructed vector contours of the approved blue-loop reference. -->
+<path d="M62 218 C88 159 159 124 254 147 C324 163 399 165 460 205 C510 237 523 279 510 336 C493 433 422 513 331 531 C222 554 125 489 80 404 C50 347 42 274 62 218 Z M161 302 C209 324 279 309 324 277 C358 276 389 283 406 295 C405 344 377 404 337 421 C280 445 184 392 161 302 Z" fill="url(#lower)" fill-rule="evenodd"/>
+<path d="M17 96 C9 64 26 26 57 20 C91 11 115 29 132 52 L148 79 L113 121 C106 100 120 82 115 60 C109 32 80 14 54 25 C29 35 17 65 17 96 Z" fill="url(#rim)"/>
+<path d="M17 96 C16 59 34 31 57 25 C88 16 111 39 116 65 C120 85 109 104 114 119 L160 79 C183 111 190 149 166 196 L126 274 C72 247 30 179 20 127 Z" fill="url(#curl)"/>
+<path d="M18 94 C27 127 57 149 81 165 L62 218 C38 182 22 141 18 94 Z" fill="#20317f" opacity=".64"/>
+<path d="M113 119 C166 63 232 35 298 36 C361 35 408 66 414 125 C425 187 385 254 335 286 C292 314 246 325 203 316 C143 304 100 271 62 218 C75 178 94 141 113 119 Z M175 202 C202 155 247 130 288 139 C298 140 308 142 313 146 C304 181 276 219 243 224 C218 227 195 218 175 202 Z" fill="url(#upper)" fill-rule="evenodd"/>
+<path d="M113 119 C166 63 232 35 298 36 C361 35 408 66 414 125" fill="none" stroke="url(#rim)" stroke-width="5" stroke-linecap="round"/>
+<path d="M175 202 C198 168 228 148 259 143 C278 137 299 137 312 146 C299 176 278 206 249 220 C224 229 196 218 175 202 Z" fill="#5389ed" opacity=".55"/>
+<path d="M263 145 Q287 141 306 148 L303 157 Q282 151 263 145 Z" fill="#121b34"/>
+<path d="M169 227 Q203 243 245 247 Q281 285 325 281 Q268 322 203 316 Q175 310 160 301 Z" fill="#2455b0" opacity=".18"/>
+<path d="M284 218 H327 V262 H284 Z" fill="#70a1f5" opacity=".12"/>
+<circle cx="305" cy="240" r="13.5" fill="#d6e7ff"/>
+</svg>
