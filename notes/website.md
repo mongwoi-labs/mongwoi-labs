@@ -26,3 +26,7 @@ The first build checks a root deployment. The second writes the GitHub Pages exp
 - The profile banner doubles as the social sharing image. Keep its alternative text in the profile up to date. Font licences live beside the self-hosted fonts in `assets/fonts/`.
 
 After building, run `python tools/profile.py` with Playwright installed to refresh the compact README header and social sharing image.
+
+## Brand and trust maintenance
+
+The approved slogan is “Building technology for a better human future.” The portfolio is an independent initiative with commercial ambitions, not a claim of incorporation. Keep the public rights page aligned with the existing LICENSE; the build copies that file verbatim. Review privacy disclosures whenever browser preferences or URL behavior change. Shared GitHub Pages origins are not a security isolation boundary: sensitive applications need separately assessed origins and backend controls. Do not publish credentials, customer data or proprietary backend logic in the public portfolio. A rights notice is not access control.
