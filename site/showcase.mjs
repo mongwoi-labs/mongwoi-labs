@@ -43,7 +43,7 @@ export function showcase({u,esc}){
 
   function feature(p){
     return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
-      <a class="project-view" href="${esc(p.url)}" aria-label="Visit ${esc(p.name)}">
+      <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
         <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </a>
       <div class="show-title">
@@ -85,7 +85,7 @@ export function showcase({u,esc}){
           <h2>${title}</h2><p>${text}</p>${start(p)}
           <a href="${u('products/'+id+'/')}" class="more-info">About this project ${arrow()}</a>
         </div>
-        <a href="${p.url}" aria-label="Open ${esc(p.name)}">${preview(p)}</a>
+        <a href="${u('products/'+id+'/')}" aria-label="About ${esc(p.name)}">${preview(p)}</a>
       </article>`;
     }).join('')}
     <p class="study-note">Each project saves its own progress. Keep using the same browser to return to your work.</p>

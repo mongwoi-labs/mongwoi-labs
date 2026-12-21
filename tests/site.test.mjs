@@ -40,7 +40,7 @@ test('portfolio previews and social card resolve in the export',async()=>{
   }
 });
 
-test('every preview launches its project website directly',async()=>{
+test('project cards open details and retain separate website links',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
   const directory=await fs.readFile('dist/products/index.html','utf8');
   const academy=await fs.readFile('dist/academy/index.html','utf8');
@@ -50,14 +50,15 @@ test('every preview launches its project website directly',async()=>{
     const card=cards.find(c=>c.includes('src="'+base+'/assets/previews/'+p.id+'.webp"'));
     assert.ok(card,p.name);
     const detail=await fs.readFile('dist/products/'+p.id+'/index.html','utf8');
-    const pages=[card,directory,detail];
+    const pages=[card,directory];
     if(journeys.some(j=>j.id===p.id))pages.push(academy);
     for(const page of pages){
       const links=page.match(/<a [^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g);
       const preview=links.find(a=>a.includes('/assets/previews/'+p.id+'.webp'));
-      assert.ok(preview?.includes('href="'+p.url+'"'),p.name);
+      assert.ok(preview?.includes('href="'+base+'/products/'+p.id+'/"'),p.name);
     }
-    assert.ok(directory.includes('href="'+base+'/products/'+p.id+'/"'));
+    for(const page of [card,directory,detail])assert.ok(page.includes('href="'+p.url+'"'));
+    assert.doesNotMatch(detail,/<figure><a /);
   }
 });
 

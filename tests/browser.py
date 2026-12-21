@@ -72,11 +72,8 @@ with tempfile.TemporaryDirectory() as tmp:
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    page.get_by_role("button",name="Gallery view").click()
    expect(page.locator(".show-item p:visible")).to_have_count(0)
-   german="https://mongwoi-labs.github.io/German-Pocket-Teacher/"
-   page.route(german,lambda route:route.fulfill(status=200,body="German Pocket Teacher"))
-   page.get_by_role("link",name="Visit German Pocket Teacher",exact=True).locator("img").click()
-   expect(page).to_have_url(german)
-   page.unroute(german)
+   page.get_by_role("link",name="About German Pocket Teacher",exact=True).locator("img").click()
+   expect(page).to_have_url(url+"products/german/")
    page.goto(url)
    page.set_viewport_size({"width":390,"height":900})
    page.get_by_role("link",name="Explore Academy").click()
