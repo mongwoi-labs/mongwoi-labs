@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp:
    errors=[]
    page.on("pageerror",lambda e:errors.append(str(e)))
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
-   for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","press","hub"]]:
+   for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/","rights/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","press","hub"]]:
     response=page.goto(url+route)
     assert response.status==200,route
     expect(page.locator("main h1")).to_be_visible()
@@ -84,6 +84,10 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(plain.locator(".route-card:visible")).to_have_count(5)
    plain.goto(url)
    expect(plain.locator("#showcase .show-item:visible")).to_have_count(11)
+   plain.get_by_role("link",name="Rights & permissions").click()
+   expect(plain.locator("main h1")).to_have_text("Respect the work behind the technology.")
+   notice=plain.request.get(url+"rights/notice.txt")
+   assert notice.ok and notice.body()==Path("LICENSE").read_bytes()
    plain.close()
    page.goto(url+"products/?field=Learning")
    expect(page.locator("#count")).to_have_text("4 projects")
