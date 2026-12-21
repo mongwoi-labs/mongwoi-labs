@@ -9,7 +9,7 @@
 
 # Mongwoiching Marma
 
-**Creative Product Architect · Mongwoi Labs™**
+**Founder & Product Architect · Mongwoi Labs™**
 
 From a remote village to becoming the first university graduate in my family and village, self-directed learning shaped my belief that technology can expand human potential. Through Mongwoi Labs, I independently design educational systems, privacy-conscious software and practical digital tools, with a long-term vision of building meaningful, sustainable technology products.
 
