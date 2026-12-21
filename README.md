@@ -1,7 +1,7 @@
-<a href="https://mongwoi-labs.github.io/mongwoi-labs/"><img src="assets/profile-card.jpg" width="100%" alt="Mongwoi Labs · Mongwoiching Marma, Creative Product Architect. The opportunity to learn should never depend on where we are born."></a>
+<a href="https://mongwoi-labs.github.io/mongwoi-labs/"><img src="assets/banner-tm.svg" width="100%" alt="Mongwoi Labs™ — Intellectual Advancement, Human Potential, Technological Innovation."></a>
 
 <p align="center">
-  <a href="https://mongwoi-labs.github.io/mongwoi-labs/"><strong>Mongwoi Labs</strong></a> ·
+  <a href="https://mongwoi-labs.github.io/mongwoi-labs/"><strong>Mongwoi Labs™</strong></a> ·
   <a href="https://mongwoi-labs.github.io/mongwoi-labs/academy/">Academy</a> ·
   <a href="https://mongwoi-labs.github.io/mongwoi-labs/products/">All projects</a> ·
   <a href="https://bd.linkedin.com/in/m0ng">LinkedIn</a>
@@ -11,7 +11,7 @@ I’m **Mongwoiching Marma**. I build tools for people who teach themselves.
 
 Growing up in a remote village, I walked a long way to school. Books were scarce. I worked to support my studies and became the first person in my family to graduate from university. I studied Pali language and literature at the University of Chittagong and taught myself to program.
 
-Today I run **Mongwoi Labs** independently. I keep coming back to a question I remember from those years. When you’re learning on your own, how do you know what to try next?
+Today I run **Mongwoi Labs™** independently. I keep coming back to a question I remember from those years. When you’re learning on your own, how do you know what to try next?
 
 ## Inside the academy
 

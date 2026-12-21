@@ -78,7 +78,7 @@ export function showcase({u,esc}){
     return entry?`<div class="starts">${entry.links.map(([label,path])=>`<a href="${esc(new URL(path,p.url).href)}">${esc(label)} ${arrow(true)}</a>`).join('')}</div>`:'';
   };
   const academy = `<section class="wrap school">
-    <p class="eyebrow">Mongwoi Labs Academy</p>
+    <p class="eyebrow">Mongwoi Labs™ Academy</p>
     <h1>What will you <em>learn?</em></h1>
     <div class="goals" role="group" aria-label="Learning goal" hidden>
       ${journeys.map(({id,goal})=>`<button type="button" data-goal="${id}" aria-controls="${id}">${goal}</button>`).join('')}
