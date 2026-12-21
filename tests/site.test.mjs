@@ -8,7 +8,7 @@ test('product repositories are not linked; limitations are explicit',async()=>{f
 test('accessibility and motion safeguards',async()=>{const css=await fs.readFile('dist/assets/style.css','utf8');assert.match(css,/prefers-reduced-motion/);assert.match(css,/focus-visible/);assert.match(await fs.readFile('dist/index.html','utf8'),/Skip to content/)});
 test('catalogue controls have labels and progressive enhancement',async()=>{const h=await fs.readFile('dist/products/index.html','utf8');assert.match(h,/label for="product-search"/);assert.match(h,/data-view="list"/);assert.match(h,/class="empty-state" hidden/);assert.match(h,/data-search=/);assert.match(h,/aria-controls="main-nav"/)});
 
-test('Horizon identity replaces the network with an architectural illustration and name card',async()=>{const home=await fs.readFile('dist/index.html','utf8'),about=await fs.readFile('dist/about/index.html','utf8'),fields=await fs.readFile('dist/ecosystem/index.html','utf8');assert.match(home,/Build for a world/);for(const page of [home,about]){assert.match(page,/class="name-card"/);assert.match(page,/The opportunity to learn should never depend on where we are born/);assert.match(page,/assets\/horizon\.svg/);assert.doesNotMatch(page,/neural|knowledge network/i)}assert.match(fields,/Field directory/);assert.doesNotMatch(fields,/assets\/map\.svg|Thematic network/);await assert.rejects(fs.access('dist/assets/map.svg'));for(const file of ['hero.svg','horizon.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/<svg/);assert.doesNotMatch(svg,/neural|knowledge network/i)}});
+test('Knowledge horizon replaces architectural pillars with a globe and name card',async()=>{const home=await fs.readFile('dist/index.html','utf8'),about=await fs.readFile('dist/about/index.html','utf8'),fields=await fs.readFile('dist/ecosystem/index.html','utf8');assert.match(home,/Build for a world/);for(const page of [home,about]){assert.match(page,/class="name-card"/);assert.match(page,/The opportunity to learn should never depend on where we are born/);assert.match(page,/assets\/knowledge-horizon\.(svg|webp)/);assert.doesNotMatch(page,/neural|knowledge network/i)}assert.match(fields,/Field directory/);assert.doesNotMatch(fields,/assets\/map\.svg|Thematic network/);await assert.rejects(fs.access('dist/assets/map.svg'));for(const file of ['hero.svg','horizon.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/<svg/);assert.doesNotMatch(svg,/neural|knowledge network/i)}});
 
 test('academy paths share all fifteen links with product pages', async()=>{
   const academy=await fs.readFile('dist/academy/index.html','utf8');
@@ -31,7 +31,10 @@ test('academy paths share all fifteen links with product pages', async()=>{
 test('portfolio previews and social card resolve in the export',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
   assert.ok(home.includes(base+'/assets/profile-card.jpg'));
-  assert.ok(home.includes('srcset="'+base+'/assets/passage.webp"'));
+  assert.match(home,/class="passage knowledge-horizon"/);
+  const backdrop=home.match(/class="vista"[^>]*>\s*<picture><img src="([^"]+)"/);
+  assert.ok(backdrop);assert.ok(backdrop[1].startsWith(base+'/assets/knowledge-horizon.'));
+  const art=await fs.stat('dist/'+backdrop[1].slice(base.length+1));assert.ok(art.size>0 && art.size<4000000);
   for (const file of ['passage.webp','profile-card.jpg',...products.map(p=>'previews/'+p.id+'.webp')]){
     const data=await fs.stat('dist/assets/'+file);
     assert.ok(data.size>0 && data.size<400000,file);
@@ -53,3 +56,5 @@ test('each portfolio project has a screenshot, a detail page and a direct launch
 test('trademark branding is consistent across pages and assets',async()=>{for(const route of routes){const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');assert.match(h,/class="brand-tm">™<\/sup>/);assert.match(h,/<title>[^<]*Mongwoi Labs™<\/title>/);assert.doesNotMatch(h,/Mongwoi Labs®/)}for(const file of ['logo-tm.svg','banner-tm.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/™/);assert.doesNotMatch(svg,/®/)}});
 
 test('About uses broad academic background and current founder identity',async()=>{const about=await fs.readFile('dist/about/index.html','utf8');assert.match(about,/arts and humanities/);assert.match(about,/Bachelor of Arts/);assert.match(about,/Founder &amp; Innovator/);assert.match(about,/first university graduate in both my family and my village/);assert.doesNotMatch(about,/Pali language|University of Chittagong/i)});
+
+test('knowledge horizon fallback has no baked-in text or people',async()=>{const art=await fs.readFile('dist/assets/knowledge-horizon.svg','utf8');assert.match(art,/<svg/);assert.match(art,/id="earth"/);assert.doesNotMatch(art,/<text\b/);const home=await fs.readFile('dist/index.html','utf8');assert.match(home,/Intellectual advancement\. Human potential\. Technological innovation\./);});

@@ -10,7 +10,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const u=p=>base+'/'+p;
 const a=(p,t,cl='')=>'<a href="'+esc(u(p))+'" class="'+cl+'">'+esc(t)+'</a>';
 const ext=(p,t,cl='')=>'<a href="'+esc(p)+'" class="'+cl+'">'+esc(t)+' '+arrow(true)+'</a>';
-const {hero,featured,academy,start}=showcase({u,esc});
+// Use the original text-free WebP when supplied; retain a self-contained vector fallback.
+const horizonImage=await fs.access('assets/knowledge-horizon.webp').then(()=> 'knowledge-horizon.webp',e=>{if(e.code!=='ENOENT')throw e;return 'knowledge-horizon.svg'});
+const {hero,featured,academy,start}=showcase({u,esc,horizonImage});
 const logo=mark+'<span class="brand-name">Mongwoi <span>Labs</span><sup class="brand-tm">™</sup></span>';
 const nav=[['','Home'],['academy/','Academy'],['products/','Products'],['research/','Research'],['ecosystem/','Disciplines'],['about/','About'],['collaborate/','Collaborate']];
 const groups=[...new Set(products.map(p=>p.field))];
@@ -27,7 +29,7 @@ const tile=p=>'<article class="product" style="--pale:'+p.pale+'"><a class="prod
 
 
 const disciplineNav='<section class="wrap discipline-strip" aria-label="Browse disciplines"><div><span class="kicker">A portfolio of independent work</span><strong>'+groups.length+' disciplines · '+products.length+' products</strong></div><div class="discipline-links">'+groups.map(g=>'<a href="'+u('products/')+'?field='+encodeURIComponent(g)+'">'+esc(g)+' '+arrow(true)+'</a>').join('')+'</div></section>';
-const nameCard=(compact=false)=>'<section class="wrap name-card-section"><article class="name-card" style="--card-art:url(\''+u('assets/horizon.svg')+'\')"><div class="name-card-content"><p class="kicker">The person behind the work</p><h2>Mongwoiching'+(compact?' ':'<br>')+'Marma</h2><p class="name-role">Founder &amp; Innovator</p><blockquote>“The opportunity to learn should never depend on where we are born.”</blockquote>'+a('about/','Discover my story','button outline')+'</div><div class="name-card-emblem" aria-hidden="true">'+mark+'</div></article></section>';
+const nameCard=(compact=false)=>'<section class="wrap name-card-section"><article class="name-card" style="--card-art:url(\''+u('assets/'+horizonImage)+'\')"><div class="name-card-content"><p class="kicker">The person behind the work</p><h2>Mongwoiching'+(compact?' ':'<br>')+'Marma</h2><p class="name-role">Founder &amp; Innovator</p><blockquote>“The opportunity to learn should never depend on where we are born.”</blockquote>'+a('about/','Discover my story','button outline')+'</div><div class="name-card-emblem" aria-hidden="true">'+mark+'</div></article></section>';
 
 await page('','Home','Explore independent learning platforms, creative tools and research by Mongwoiching Marma.',hero+featured+disciplineNav+nameCard(true));
 await page('academy/','Academy','Go straight to courses, German practice, simulated work projects, open textbooks and study paths.',academy);
@@ -41,7 +43,7 @@ await page('collaborate/','Collaborate','Connect with the independent builder be
 await page('privacy/','Privacy','Privacy information for the portfolio.',intro('Privacy','A small digital footprint.','This is a static portfolio. There is no sign-in, analytics integration or contact submission form.')+section('<h2>Browser preferences</h2><p>The optional color theme is stored locally. Hosting providers may process ordinary connection logs under their policies.</p><h2>External projects</h2><p>Independent products have their own privacy and storage behavior. Browser-local records are not shared with this portfolio.</p><h2>Contact</h2><p>Use the links on the '+a('collaborate/','collaboration page')+'.</p>','prose'));
 await page('404/','Page not found','Return to the home page.',intro('404','This path ends here.','The requested page is not part of this release.')+section(a('','Return home','button')),false);
 await fs.copyFile(path.join(out,'404/index.html'),path.join(out,'404.html'));
-for(const p of ['profile.jpg','knowledge-card.svg','identity.svg','logo-tm.svg','banner-tm.svg'])await fs.copyFile('assets/'+p,path.join(out,'assets',p));
+for(const p of ['profile.jpg','knowledge-card.svg','identity.svg','logo-tm.svg','banner-tm.svg','knowledge-horizon.svg',...(horizonImage.endsWith('.webp')?[horizonImage]:[])])await fs.copyFile('assets/'+p,path.join(out,'assets',p));
 for(const name of ['fonts','previews','passage.webp','profile-card.jpg'])await fs.cp('assets/'+name,path.join(out,'assets',name),{recursive:true});
 await write('assets/style.css',(await fs.readFile('site/style.css','utf8'))+'\n'+(await fs.readFile('site/showcase.css','utf8')));
 await fs.copyFile('site/site.js',path.join(out,'assets/site.js'));

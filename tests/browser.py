@@ -51,7 +51,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(set(sizes))==(len(sizes)+columns-1)//columns
     hero=page.locator(".passage").bounding_box()
     assert hero["height"] <= (270 if width<=390 else 330),(width,hero)
-    assert page.locator(".vista").bounding_box()["width"]<=width*.52
+    assert abs(page.locator(".vista").bounding_box()["width"]-width)<=2
+    assert page.locator(".vista img").evaluate("img=>img.complete && img.naturalWidth>0")
     assert page.locator(".plinth img").first.bounding_box()["width"]<175
    expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("button",name="List view with descriptions").click()

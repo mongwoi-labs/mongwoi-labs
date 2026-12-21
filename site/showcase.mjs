@@ -21,27 +21,21 @@ export const journeys = [
 ];
 const byId = id=>products.find(p=>p.id===id);
 export const arrow = (diagonal=false)=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(diagonal?'M5 19 19 5M6 5h13v13':'M3 12h18m-7-7 7 7-7 7')+'"/></svg>';
-export function showcase({u,esc}){
+export function showcase({u,esc,horizonImage='knowledge-horizon.svg'}){
   const preview = p=>`<span class="screen" style="--tint:${p.pale}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
-  const hero = `<section class="passage">
+  const hero = `<section class="passage knowledge-horizon">
+    <div class="vista" aria-hidden="true">
+      <picture><img src="${u('assets/'+horizonImage)}" alt="" fetchpriority="high" width="1920" height="640"></picture>
+    </div>
     <div class="wrap">
       <div class="passage-copy">
-        <p class="eyebrow">Independent product studio</p>
+        <p class="eyebrow">Independent technology &amp; innovation initiative</p>
         <h1>Build for a world<br>without <em>limits.</em></h1>
-        <p class="intro-line">Learning platforms and tools for creative work.</p>
+        <p class="intro-line">Intellectual advancement. Human potential. Technological innovation.</p>
         <div class="actions">
           <a class="button" href="${u('academy/')}">Explore the academy ${arrow()}</a>
           <a class="button outline" href="${u('products/')}">All products</a>
         </div>
-      </div>
-      <div class="vista" aria-hidden="true">
-        <picture><source srcset="${u('assets/passage.webp')}" type="image/webp">
-          <img src="${u('assets/hero.svg')}" alt="" fetchpriority="high" width="1536" height="1024">
-        </picture>
-        <svg viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
-          <path d="M208 0 58 150 208 300M247 0 97 150 247 300M155 0 305 150 155 300" stroke="currentColor" stroke-opacity=".5"/>
-          <path d="M87 42Q87 74 60 74Q87 74 87 106Q87 74 114 74Q87 74 87 42M43 197Q43 213 29 213Q43 213 43 229Q43 213 57 213Q43 213 43 197" fill="currentColor"/>
-        </svg>
       </div>
     </div>
   </section>`;
