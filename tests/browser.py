@@ -1,8 +1,16 @@
-import functools,os,tempfile,threading
+import functools,os,tempfile,threading,time
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
 base=os.environ.get("SITE_BASE","").rstrip("/")
+
+def wait_for_check(page, expression, arg=None, timeout=10):
+ deadline=time.monotonic()+timeout
+ while time.monotonic()<deadline:
+  if page.evaluate(expression,arg): return
+  page.wait_for_timeout(50)
+ raise AssertionError("Browser condition failed: "+expression)
+
 with tempfile.TemporaryDirectory() as tmp:
  root=Path(tmp)
  if base:
@@ -27,7 +35,7 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(page.locator("main h1")).to_be_visible()
     for width in [320,390,600,768,1024,1265,1440,1920]:
      page.set_viewport_size({"width":width,"height":900})
-     page.wait_for_function("document.documentElement.scrollWidth<=innerWidth+1")
+     wait_for_check(page,"() => document.documentElement.scrollWidth<=innerWidth+1")
      if width<=700:
       menu=page.get_by_role("button",name="Menu")
       expect(menu).to_be_visible()
@@ -49,7 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
    canvas=page.locator(".vista canvas")
    before=canvas.evaluate("e=>e.toDataURL()")
    play.click()
-   page.wait_for_function("initial=>document.querySelector('.vista canvas').toDataURL()!==initial",arg=before)
+   wait_for_check(page,"initial=>document.querySelector('.vista canvas').toDataURL()!==initial",arg=before)
    page.get_by_role("button",name="Pause animation").click()
    expect(play).to_be_visible()
    cards=page.locator("#showcase .show-item:visible")
