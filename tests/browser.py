@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
    page=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
    errors=[]
    page.on("pageerror",lambda e:errors.append(str(e)))
+   page.on("console",lambda msg:errors.append(msg.text) if msg.type=="error" and ("Content Security Policy" in msg.text or "integrity" in msg.text.lower()) else None)
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
    for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     response=page.goto(url+route)
@@ -126,6 +127,30 @@ with tempfile.TemporaryDirectory() as tmp:
    page.get_by_role("button",name="Menu").click()
    page.keyboard.press("Escape")
    expect(page.locator("nav")).to_be_hidden()
+   # Desktop browser copy and capture-key event behavior; does not simulate OS screenshots.
+   page.goto(url)
+   assert page.evaluate("""() => {
+     const p=document.querySelector('.intro-line'), range=document.createRange();
+     range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+     const e=new Event('copy',{bubbles:true,cancelable:true});p.dispatchEvent(e);
+     selection.removeAllRanges();return e.defaultPrevented
+   }""")
+   expect(page.locator('#content-protection-status')).to_contain_text('Portfolio content is protected')
+   assert page.evaluate("""() => {
+     const e=new KeyboardEvent('keydown',{key:'PrintScreen',bubbles:true,cancelable:true});
+     document.dispatchEvent(e);return e.defaultPrevented
+   }""")
+   expect(page.locator('#content-protection-status')).to_contain_text('System screenshots cannot be controlled')
+   page.goto(url+"products/")
+   assert page.evaluate("""() => {
+     const input=document.querySelector('#product-search');input.value='German';input.focus();input.select();
+     const e=new Event('copy',{bubbles:true,cancelable:true});input.dispatchEvent(e);return !e.defaultPrevented
+   }""")
    assert not errors,errors
+   probe=b.new_page()
+   probe.goto(url)
+   probe.evaluate("""() => {const s=document.createElement('script');s.textContent='window.__unexpectedInlineScript=true';document.head.append(s)}""")
+   assert probe.evaluate("window.__unexpectedInlineScript !== true"),"CSP allowed an inline script"
+   probe.close()
    b.close()
  finally: server.shutdown()

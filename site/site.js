@@ -7,10 +7,12 @@ if(theme){
   const sync=()=>{
     const dark=root.dataset.theme==='dark';
     theme.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
-    const icon=dark
-      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'
-      : '<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>';
-    theme.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg>';
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    for(const [key,value] of Object.entries({width:'19',height:'19',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(key,value);
+    const parts=dark?[['circle',{cx:'12',cy:'12',r:'4'}],['path',{d:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'}]]:[['path',{d:'M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z'}]];
+    for(const [tag,attributes] of parts){const part=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attributes))part.setAttribute(key,value);svg.append(part)}
+    theme.replaceChildren(svg);
   };
   theme.hidden=false;sync();
   theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mongwoi:theme:v1',root.dataset.theme)}catch{}sync()});
@@ -32,7 +34,8 @@ if(filters&&tools){
   let field='all';
   const params=new URLSearchParams(location.search);
   if(buttons.some(b=>b.dataset.filter===params.get('field')))field=params.get('field');
-  search.value=params.get('q')||'';
+  search.maxLength=256;
+  search.value=(params.get('q')||'').slice(0,256);
   const render=()=>{
     const query=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.filter===field));
@@ -96,3 +99,28 @@ for (const link of document.querySelectorAll('.project-view')) {
     link.style.setProperty('--ry', ((event.clientX-box.left)/box.width-0.5)*32+'deg');
   });
 }
+
+// Deterrence only: public HTML remains readable; no clipboard inspection or global shortcut traps.
+(() => {
+  const main=document.getElementById('main');
+  const notice=document.getElementById('content-protection-status');
+  if(!main||!notice)return;
+  let timer;
+  function announce(text){clearTimeout(timer);notice.hidden=false;notice.textContent=text;timer=setTimeout(()=>{notice.hidden=true;notice.textContent=''},4000)}
+  const editable=element=>element instanceof Element&&element.closest('input,textarea,[contenteditable]:not([contenteditable="false"])');
+  document.addEventListener('copy',event=>{
+    if(editable(event.target)||editable(document.activeElement))return;
+    const selection=window.getSelection();
+    if(!selection||selection.isCollapsed||!selection.rangeCount)return;
+    if(!Array.from({length:selection.rangeCount},(_,i)=>selection.getRangeAt(i)).some(range=>range.intersectsNode(main)))return;
+    event.preventDefault();
+    announce('Portfolio content is protected. Please share the page link instead.');
+  });
+  main.addEventListener('dragstart',event=>{
+    if(event.target instanceof HTMLImageElement){event.preventDefault();announce('Original artwork is protected. Please share the page link instead.')}
+  });
+  // Only handle a capture key if the browser actually delivers it; the OS may not.
+  document.addEventListener('keydown',event=>{
+    if(event.key==='PrintScreen'){event.preventDefault();announce('Please respect original content rights. System screenshots cannot be controlled by a website.')}
+  });
+})();
