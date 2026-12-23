@@ -100,27 +100,36 @@ for (const link of document.querySelectorAll('.project-view')) {
   });
 }
 
-// Deterrence only: public HTML remains readable; no clipboard inspection or global shortcut traps.
+// Browser-level copy deterrence: protects ordinary interactions, not downloaded HTML or OS screenshots.
 (() => {
-  const main=document.getElementById('main');
   const notice=document.getElementById('content-protection-status');
-  if(!main||!notice)return;
+  if(!notice)return;
   let timer;
   function announce(text){clearTimeout(timer);notice.hidden=false;notice.textContent=text;timer=setTimeout(()=>{notice.hidden=true;notice.textContent=''},4000)}
   const editable=element=>element instanceof Element&&element.closest('input,textarea,[contenteditable]:not([contenteditable="false"])');
+  function editing(event){
+    if(editable(event.target))return true;
+    if(event.target===document||event.target===document.body)return !!editable(document.activeElement);
+    return false;
+  }
+  const message='Portfolio content is protected. Please share the page link instead.';
+  document.addEventListener('selectstart',event=>{
+    if(!editing(event))event.preventDefault();
+  },true);
   document.addEventListener('copy',event=>{
-    if(editable(event.target)||editable(document.activeElement))return;
-    const selection=window.getSelection();
-    if(!selection||selection.isCollapsed||!selection.rangeCount)return;
-    if(!Array.from({length:selection.rangeCount},(_,i)=>selection.getRangeAt(i)).some(range=>range.intersectsNode(main)))return;
-    event.preventDefault();
-    announce('Portfolio content is protected. Please share the page link instead.');
-  });
-  main.addEventListener('dragstart',event=>{
-    if(event.target instanceof HTMLImageElement){event.preventDefault();announce('Original artwork is protected. Please share the page link instead.')}
-  });
-  // Only handle a capture key if the browser actually delivers it; the OS may not.
+    if(editing(event))return;
+    event.preventDefault();announce(message);
+  },true);
+  document.addEventListener('dragstart',event=>{
+    if(editing(event))return;
+    if(event.target instanceof HTMLImageElement||(window.getSelection()&&!window.getSelection().isCollapsed)){
+      event.preventDefault();announce(message);
+    }
+  },true);
   document.addEventListener('keydown',event=>{
+    if(!editing(event)&&((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='c'||event.ctrlKey&&event.key==='Insert')){
+      event.preventDefault();announce(message);
+    }
     if(event.key==='PrintScreen'){event.preventDefault();announce('Please respect original content rights. System screenshots cannot be controlled by a website.')}
-  });
+  },true);
 })();

@@ -135,14 +135,25 @@ with tempfile.TemporaryDirectory() as tmp:
    page.get_by_role("button",name="Menu").click()
    page.keyboard.press("Escape")
    expect(page.locator("nav")).to_be_hidden()
-   # Desktop browser copy and capture-key event behavior; does not simulate OS screenshots.
+   # Test real desktop clipboard operations as well as cancellation of copy events.
    page.goto(url)
+   page.context.grant_permissions(['clipboard-read','clipboard-write'])
+   page.locator('.intro-line').dblclick()
+   assert page.evaluate("getSelection().toString() === ''")
+   for selector in ['header','.intro-line','footer']:
+    assert page.locator(selector).evaluate("el=>getComputedStyle(el).userSelect")=='none'
+   page.evaluate("navigator.clipboard.writeText('copy-control-sentinel')")
    assert page.evaluate("""() => {
      const p=document.querySelector('.intro-line'), range=document.createRange();
      range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
      const e=new Event('copy',{bubbles:true,cancelable:true});p.dispatchEvent(e);
      selection.removeAllRanges();return e.defaultPrevented
    }""")
+   expect(page.locator('#content-protection-status')).to_contain_text('Portfolio content is protected')
+   for selector in ['header','footer']:
+    assert page.locator(selector).evaluate("el=>{const e=new Event('copy',{bubbles:true,cancelable:true});el.dispatchEvent(e);return e.defaultPrevented}")
+   page.keyboard.press('Control+c')
+   assert page.evaluate('navigator.clipboard.readText()')=='copy-control-sentinel'
    expect(page.locator('#content-protection-status')).to_contain_text('Portfolio content is protected')
    assert page.evaluate("""() => {
      const e=new KeyboardEvent('keydown',{key:'PrintScreen',bubbles:true,cancelable:true});
@@ -154,6 +165,9 @@ with tempfile.TemporaryDirectory() as tmp:
      const input=document.querySelector('#product-search');input.value='German';input.focus();input.select();
      const e=new Event('copy',{bubbles:true,cancelable:true});input.dispatchEvent(e);return !e.defaultPrevented
    }""")
+   assert page.locator('#product-search').evaluate("el=>getComputedStyle(el).userSelect")=='text'
+   page.keyboard.press('Control+c')
+   assert page.evaluate('navigator.clipboard.readText()')=='German'
    assert not errors,errors
    probe=b.new_page()
    probe.goto(url)

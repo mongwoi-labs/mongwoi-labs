@@ -75,8 +75,10 @@ jobs:
               grep -q 'src="/assets/site.js?' /tmp/mongwoi-home.html
               curl -fsSL "${SITE_URL%/}/assets/style.css?revision=$GITHUB_SHA" -o /tmp/mongwoi-style.css
               grep -q 'prefers-reduced-motion' /tmp/mongwoi-style.css
+              grep -q 'user-select:none' /tmp/mongwoi-style.css
               curl -fsSL "${SITE_URL%/}/assets/site.js?revision=$GITHUB_SHA" -o /tmp/mongwoi-script.js
               grep -q 'content-protection-status' /tmp/mongwoi-script.js
+              grep -q 'selectstart' /tmp/mongwoi-script.js
               for private in '.git/config' 'site/build.mjs' 'notes/website.md' 'package.json'; do
                 code=$(curl -sSL -o /dev/null -w '%{http_code}' "${SITE_URL%/}/$private")
                 test "$code" = 404 || { echo "Unexpected status $code for private path $private"; exit 1; }
