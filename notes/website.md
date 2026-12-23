@@ -7,8 +7,8 @@ The main profile and portfolio represent an independent initiative. Each linked 
 Use Node 22 or later. The static site has no package dependencies. Run these commands from the repository root.
 
 ```sh
-SITE_BASE='' npm run build
-SITE_BASE='' npm test
+SITE_BASE=/mongwoi-labs npm run build
+SITE_BASE=/mongwoi-labs npm test
 npm run build
 npm test
 python -m pip install playwright==1.51.0
@@ -16,7 +16,7 @@ python -m playwright install chromium
 python tests/browser.py
 ```
 
-The first build checks a root deployment. The second writes the GitHub Pages export for `/mongwoi-labs/` to `dist/`. GitHub Actions runs both checks and a Chromium pass before publishing the export from main. Review the [deployment history](https://github.com/mongwoi-labs/mongwoi-labs/actions/workflows/pages.yml) and compare the deployed [release marker](https://mongwoi-labs.github.io/mongwoi-labs/release.txt) with the commit SHA.
+The first build checks the legacy `/mongwoi-labs/` layout. The second writes the root deployment for `https://mongwoilabs.me/` to `dist/`. GitHub Actions validates both exports, tests the production root in Chromium, then publishes that root export from main. Review the [deployment history](https://github.com/mongwoi-labs/mongwoi-labs/actions/workflows/pages.yml) and compare the deployed [release marker](https://mongwoilabs.me/release.txt) with the commit SHA.
 
 ## Maintaining the portfolio
 

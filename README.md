@@ -1,8 +1,8 @@
-<a href="https://mongwoi-labs.github.io/mongwoi-labs/"><img src="assets/profile-refinement-banner.svg" width="100%" alt="Mongwoi Labs™ — Technology with purpose. Innovation with meaning."></a>
+<a href="https://mongwoilabs.me/"><img src="assets/profile-refinement-banner.svg" width="100%" alt="Mongwoi Labs™ — Technology with purpose. Innovation with meaning."></a>
 
 <p align="center">
-  <a href="https://mongwoi-labs.github.io/mongwoi-labs/">Website</a> &nbsp;·&nbsp;
-  <a href="https://mongwoi-labs.github.io/mongwoi-labs/products/">Product portfolio</a> &nbsp;·&nbsp;
+  <a href="https://mongwoilabs.me/">Website</a> &nbsp;·&nbsp;
+  <a href="https://mongwoilabs.me/products/">Product portfolio</a> &nbsp;·&nbsp;
   <a href="https://github.com/mongwoi-labs?tab=repositories">Repositories</a> &nbsp;·&nbsp;
   <a href="https://bd.linkedin.com/in/m0ng">LinkedIn</a>
 </p>

@@ -2,7 +2,7 @@ import functools,os,tempfile,threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
-base=os.environ.get("SITE_BASE","/mongwoi-labs").rstrip("/")
+base=os.environ.get("SITE_BASE","").rstrip("/")
 with tempfile.TemporaryDirectory() as tmp:
  root=Path(tmp)
  if base:

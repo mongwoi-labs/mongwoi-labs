@@ -21,11 +21,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check root export
+      - name: Check legacy project-path export
+        env:
+          SITE_BASE: /mongwoi-labs
         run: |
-          SITE_BASE='' npm run build
-          SITE_BASE='' npm test
-      - name: Check Pages export
+          npm run build
+          npm test
+      - name: Build and check production root export
         run: |
           npm run build
           npm test
@@ -59,11 +61,20 @@ jobs:
         id: publish
       - name: Verify actual deployed revision
         env:
-          SITE_URL: ${{ steps.publish.outputs.page_url }}
+          SITE_URL: https://mongwoilabs.me
         run: |
           for i in $(seq 1 12); do
             if test "$(curl -fsSL "${SITE_URL%/}/release.txt?revision=$GITHUB_SHA" || true)" = "$GITHUB_SHA"; then
-              curl -fsSL "${SITE_URL%/}/" | grep -q 'Build for a world'
+              curl -fsSL "${SITE_URL%/}/" -o /tmp/mongwoi-home.html
+              grep -q 'Build for a world' /tmp/mongwoi-home.html
+              grep -q 'href="/assets/style.css?' /tmp/mongwoi-home.html
+              grep -q 'src="/assets/site.js?' /tmp/mongwoi-home.html
+              curl -fsSL "${SITE_URL%/}/assets/style.css?revision=$GITHUB_SHA" -o /tmp/mongwoi-style.css
+              grep -q 'prefers-reduced-motion' /tmp/mongwoi-style.css
+              curl -fsSL "${SITE_URL%/}/assets/site.js?revision=$GITHUB_SHA" -o /tmp/mongwoi-script.js
+              test -s /tmp/mongwoi-script.js
+              curl -fsSL "${SITE_URL%/}/products/" -o /tmp/mongwoi-products.html
+              grep -q 'class="catalog-tools"' /tmp/mongwoi-products.html
               exit 0
             fi
             sleep 5

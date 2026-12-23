@@ -8,7 +8,7 @@ with sync_playwright() as api:
     root = Path("dist").resolve()
     # Use file-relative asset URLs without needing a local server.
     page.goto(root.as_uri() + "/")
-    html = (root / "index.html").read_text().replace("/mongwoi-labs/assets/", "./assets/")
+    html = (root / "index.html").read_text().replace('="/mongwoi-labs/assets/', '="./assets/').replace('="/assets/', '="./assets/')
     page.set_content(html)
     page.evaluate("""() => {
       const copy = document.querySelector('.passage-copy');
