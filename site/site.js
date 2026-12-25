@@ -96,3 +96,6 @@ for (const link of document.querySelectorAll('.project-view')) {
     link.style.setProperty('--ry', ((event.clientX-box.left)/box.width-0.5)*32+'deg');
   });
 }
+
+// Discourage ordinary copying; preserve editable controls and keyboard navigation.
+(()=>{const editable=e=>e.target instanceof Element&&!!e.target.closest('input,textarea,[contenteditable=true]');for(const type of ['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(type,e=>{if(!editable(e))e.preventDefault()});document.addEventListener('keydown',e=>{if(!editable(e)&&(e.ctrlKey||e.metaKey)&&['a','c','x'].includes(e.key.toLowerCase()))e.preventDefault()});})();

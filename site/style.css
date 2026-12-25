@@ -24,3 +24,6 @@ html[data-theme=dark]{color-scheme:dark;--bg:#202632;--surface:#2a3341;--ink:#f5
 
 /* Trademark is part of the wordmark, not the underlying monogram. */
 .brand-tm{font-size:.49em;line-height:0;vertical-align:super;letter-spacing:0;margin-left:1px;color:var(--accent);font-weight:700}
+
+/* Discourage ordinary copying without changing layout or theme. */
+body{-webkit-user-select:none;user-select:none}input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}

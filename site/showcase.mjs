@@ -29,7 +29,7 @@ export function showcase({u,esc}){
     </div>
     <div class="wrap">
       <div class="passage-copy">
-        <p class="eyebrow">Independent research &amp; technology</p>
+        <p class="eyebrow">Human-centered innovation &amp; purposeful technology</p>
         <h1>Build for a world<br><em>without limits.</em></h1>
         <p class="intro-line">Learn a language, explore science, and build practical skills through hands-on projects.</p>
         <div class="actions">

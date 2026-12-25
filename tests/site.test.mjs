@@ -79,3 +79,5 @@ test('all routes share the archived trademark and procedural landscape',async()=
   assert.match(await fs.readFile('dist/assets/style.css','utf8'),/url\(valley\.svg\)/);
   assert.match(await fs.readFile('dist/assets/valley.svg','utf8'),/<path /);
 });
+
+test('brand and search metadata with copy deterrence',async()=>{const h=await fs.readFile('dist/index.html','utf8');assert.match(h,/Human-centered innovation &amp; purposeful technology/);assert.match(h,/application\/ld\+json/);assert.match(h,/twitter:card/);assert.match(await fs.readFile('dist/assets/style.css','utf8'),/user-select:none/);assert.match(await fs.readFile('dist/assets/site.js','utf8'),/selectstart/)});
