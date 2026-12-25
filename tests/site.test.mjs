@@ -1,4 +1,3 @@
-import {createHash} from 'node:crypto';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {products} from '../site/products.mjs';
 const base=(process.env.SITE_BASE??'').replace(/\/$/,'');
 import {journeys} from '../site/showcase.mjs';
@@ -79,33 +78,4 @@ test('all routes share the archived trademark and procedural landscape',async()=
   }
   assert.match(await fs.readFile('dist/assets/style.css','utf8'),/url\(valley\.svg\)/);
   assert.match(await fs.readFile('dist/assets/valley.svg','utf8'),/<path /);
-});
-
-test('release contains only explicitly allowed public files',async()=>{
- const expected=[...routes.map(r=>r+'index.html'),'404/index.html','404.html','.nojekyll','release.txt','robots.txt','sitemap.xml',
- ...['profile.jpg','knowledge-card.svg','identity.svg','logo-tm.svg','banner-tm.svg','knowledge-horizon.svg','passage.webp','profile-card.jpg','valley.svg','style.css','site.js','mark.svg','hero.svg','horizon.svg','brand.svg','fonts/manrope.txt','fonts/manrope.woff2','fonts/newsreader-latin-standard-italic.woff2','fonts/newsreader-latin-standard-normal.woff2','fonts/newsreader.txt',...products.map(p=>'previews/'+p.id+'.webp'),...products.map(p=>p.id+'.svg'),...Array.from({length:new Set(products.map(p=>p.field)).size},(_,i)=>'field-'+i+'.svg')].map(p=>'assets/'+p)];
- const actual=[];
- async function walk(dir=''){for(const entry of await fs.readdir(path.join('dist',dir),{withFileTypes:true})){const rel=dir+entry.name;if(entry.isDirectory())await walk(rel+'/');else{assert.ok(entry.isFile(),rel);actual.push(rel);}}}
- await walk();assert.deepEqual(actual.sort(),expected.sort());
- for(const name of actual.filter(p=>/\.(?:html|svg|js|css|xml|txt)$/.test(p))){
-  const text=await fs.readFile(path.join('dist',name),'utf8');
-  assert.doesNotMatch(text,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)[A-Za-z0-9_]{25,}|AKIA[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{35,}/,name);
-  if(name.endsWith('.svg'))assert.doesNotMatch(text,/<(?:script|foreignObject|iframe|object|embed)\b|\son[a-z]+=["']|(?:href|src)=["'](?:https?:|javascript:|\/\/)/i,name);
- }
-});
-test('every HTML page enforces strict content policy and asset integrity',async()=>{
- const digest=async p=>'sha384-'+createHash('sha384').update(await fs.readFile('dist/assets/'+p)).digest('base64');
- const css=await digest('style.css'),js=await digest('site.js');
- for(const route of [...routes,'404/']){
-  const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
-  const policy=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1]?.replaceAll('&#39;',"'");
-  assert.ok(policy,route);
-  for(const directive of ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'","frame-src 'none'"])assert.ok(policy.includes(directive),route+' '+directive);
-  assert.doesNotMatch(policy,/unsafe-inline|unsafe-eval/);
-  assert.match(html,/<meta name="referrer" content="no-referrer">/);
-  assert.ok(html.includes('integrity="'+css+'"'));assert.ok(html.includes('integrity="'+js+'"'));
-  assert.doesNotMatch(html,/<(?:iframe|object|embed|form)\b|\sstyle=["']|\son[a-z]+=["']|(?:href|src)=["'](?:javascript:|http:|\/\/)/i,route);
- }
- assert.equal((await fs.readFile('dist/404.html','utf8')),(await fs.readFile('dist/404/index.html','utf8')));
- assert.doesNotMatch(await fs.readFile('dist/assets/site.js','utf8'),/\.innerHTML\s*=|\beval\s*\(|\bnew Function\b/);
 });

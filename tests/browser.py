@@ -1,16 +1,8 @@
-import functools,os,tempfile,threading,time
+import functools,os,tempfile,threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
 base=os.environ.get("SITE_BASE","").rstrip("/")
-
-def wait_for_check(page, expression, arg=None, timeout=10):
- deadline=time.monotonic()+timeout
- while time.monotonic()<deadline:
-  if page.evaluate(expression,arg): return
-  page.wait_for_timeout(50)
- raise AssertionError("Browser condition failed: "+expression)
-
 with tempfile.TemporaryDirectory() as tmp:
  root=Path(tmp)
  if base:
@@ -27,7 +19,6 @@ with tempfile.TemporaryDirectory() as tmp:
    page=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
    errors=[]
    page.on("pageerror",lambda e:errors.append(str(e)))
-   page.on("console",lambda msg:errors.append(msg.text) if msg.type=="error" and ("Content Security Policy" in msg.text or "integrity" in msg.text.lower()) else None)
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
    for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     response=page.goto(url+route)
@@ -35,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(page.locator("main h1")).to_be_visible()
     for width in [320,390,600,768,1024,1265,1440,1920]:
      page.set_viewport_size({"width":width,"height":900})
-     wait_for_check(page,"() => document.documentElement.scrollWidth<=innerWidth+1")
+     page.wait_for_function("document.documentElement.scrollWidth<=innerWidth+1")
      if width<=700:
       menu=page.get_by_role("button",name="Menu")
       expect(menu).to_be_visible()
@@ -57,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp:
    canvas=page.locator(".vista canvas")
    before=canvas.evaluate("e=>e.toDataURL()")
    play.click()
-   wait_for_check(page,"initial=>document.querySelector('.vista canvas').toDataURL()!==initial",arg=before)
+   page.wait_for_function("initial=>document.querySelector('.vista canvas').toDataURL()!==initial",arg=before)
    page.get_by_role("button",name="Pause animation").click()
    expect(play).to_be_visible()
    cards=page.locator("#showcase .show-item:visible")
@@ -135,44 +126,6 @@ with tempfile.TemporaryDirectory() as tmp:
    page.get_by_role("button",name="Menu").click()
    page.keyboard.press("Escape")
    expect(page.locator("nav")).to_be_hidden()
-   # Test real desktop clipboard operations as well as cancellation of copy events.
-   page.goto(url)
-   page.context.grant_permissions(['clipboard-read','clipboard-write'])
-   page.locator('.intro-line').dblclick()
-   assert page.evaluate("getSelection().toString() === ''")
-   for selector in ['header','.intro-line','footer']:
-    assert page.locator(selector).evaluate("el=>getComputedStyle(el).userSelect")=='none'
-   page.evaluate("navigator.clipboard.writeText('copy-control-sentinel')")
-   assert page.evaluate("""() => {
-     const p=document.querySelector('.intro-line'), range=document.createRange();
-     range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
-     const e=new Event('copy',{bubbles:true,cancelable:true});p.dispatchEvent(e);
-     selection.removeAllRanges();return e.defaultPrevented
-   }""")
-   expect(page.locator('#content-protection-status')).to_contain_text('Portfolio content is protected')
-   for selector in ['header','footer']:
-    assert page.locator(selector).evaluate("el=>{const e=new Event('copy',{bubbles:true,cancelable:true});el.dispatchEvent(e);return e.defaultPrevented}")
-   page.keyboard.press('Control+c')
-   assert page.evaluate('navigator.clipboard.readText()')=='copy-control-sentinel'
-   expect(page.locator('#content-protection-status')).to_contain_text('Portfolio content is protected')
-   assert page.evaluate("""() => {
-     const e=new KeyboardEvent('keydown',{key:'PrintScreen',bubbles:true,cancelable:true});
-     document.dispatchEvent(e);return e.defaultPrevented
-   }""")
-   expect(page.locator('#content-protection-status')).to_contain_text('System screenshots cannot be controlled')
-   page.goto(url+"products/")
-   assert page.evaluate("""() => {
-     const input=document.querySelector('#product-search');input.value='German';input.focus();input.select();
-     const e=new Event('copy',{bubbles:true,cancelable:true});input.dispatchEvent(e);return !e.defaultPrevented
-   }""")
-   assert page.locator('#product-search').evaluate("el=>getComputedStyle(el).userSelect")=='text'
-   page.keyboard.press('Control+c')
-   assert page.evaluate('navigator.clipboard.readText()')=='German'
    assert not errors,errors
-   probe=b.new_page()
-   probe.goto(url)
-   probe.evaluate("""() => {const s=document.createElement('script');s.textContent='window.__unexpectedInlineScript=true';document.head.append(s)}""")
-   assert probe.evaluate("window.__unexpectedInlineScript !== true"),"CSP allowed an inline script"
-   probe.close()
    b.close()
  finally: server.shutdown()

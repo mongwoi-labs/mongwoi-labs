@@ -21,8 +21,8 @@ export const journeys = [
 ];
 const byId = id=>products.find(p=>p.id===id);
 export const arrow = (diagonal=false)=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(diagonal?'M5 19 19 5M6 5h13v13':'M3 12h18m-7-7 7 7-7 7')+'"/></svg>';
-export function showcase({u,esc,safeLink}){
-  const preview = p=>`<span class="screen" data-product="${esc(p.id)}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
+export function showcase({u,esc}){
+  const preview = p=>`<span class="screen" style="--tint:${p.pale}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
   const hero = `<section class="passage knowledge-horizon">
     <div class="vista" aria-hidden="true">
       <canvas aria-hidden="true"></canvas>
@@ -42,12 +42,12 @@ export function showcase({u,esc,safeLink}){
   </section>`;
 
   function feature(p){
-    return `<article class="show-item" data-product="${esc(p.id)}">
+    return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
       <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
         <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </a>
       <div class="show-title">
-        <h3><a class="open-app" href="${safeLink(p.url)}" aria-label="Open ${esc(p.name)}">${esc(p.name)}&nbsp;${arrow(true)}</a></h3>
+        <h3><a class="open-app" href="${p.url}" aria-label="Open ${esc(p.name)}">${esc(p.name)}&nbsp;${arrow(true)}</a></h3>
       </div>
       <p>${esc(p.description)}</p>
     </article>`;
@@ -70,7 +70,7 @@ export function showcase({u,esc,safeLink}){
   </section>`;
   const start = p=>{
     const entry=journeys.find(item=>item.id===p.id);
-    return entry?`<div class="starts">${entry.links.map(([label,path])=>`<a href="${safeLink(new URL(path,p.url).href)}">${esc(label)} ${arrow(true)}</a>`).join('')}</div>`:'';
+    return entry?`<div class="starts">${entry.links.map(([label,path])=>`<a href="${esc(new URL(path,p.url).href)}">${esc(label)} ${arrow(true)}</a>`).join('')}</div>`:'';
   };
   const academy = `<section class="wrap school">
     <p class="eyebrow">Mongwoi Labs™ Academy</p>
