@@ -2,6 +2,12 @@
 # The home page and other HTML files are plain static copies without front matter.
 url: https://mongwoilabs.me
 baseurl: ""
+# Pages uses Jekyll 3, which treats exclusions as prefixes. It also checks
+# included file basenames before applying those exclusions within each folder.
+include:
+  - sitemap.xml
+  - profile.jpg
+  - profile-card.jpg
 exclude:
   - README.md
   - AGENTS.md

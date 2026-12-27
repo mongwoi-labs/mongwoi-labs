@@ -3,7 +3,7 @@
   "404.html": "e4992354dbbc14b168b5b0736bee2c2bd5a507bb",
   "404/index.html": "e4992354dbbc14b168b5b0736bee2c2bd5a507bb",
   "CNAME": "ea6b272b1d99ff088586b7574147d562a3c1ad04",
-  "_config.yml": "35e15400fc9bf9c6bbf335101b306a3daf2eb757",
+  "_config.yml": "b7c4dd07af8965f0082c68b4b80e20b546058cfe",
   "about/index.html": "c2872b50c1981cfc75a8eebfa48ec786340bc9d0",
   "academy/index.html": "82788a42dea51828483a0913f8dd7af52cd6cb02",
   "assets/aetheris.svg": "f02d278c829ed73b1a11a4b627b1de80b4338334",
@@ -96,7 +96,7 @@
   "site/style.css": "0dbae1ce95b296f0a25af686306ba5d3c3efa297",
   "sitemap.xml": "843a4c51fe3e7984ef9e162d2d49c22225ba2486",
   "tests/browser.py": "190f5c69bf5874d4035f48eecfc670062cb16cdf",
-  "tests/site.test.mjs": "076f024c1b35f94e4077f58edaeae2576a7896fe",
+  "tests/site.test.mjs": "a803554bdab873e65435b494b9cc130862e84bd2",
   "tools/check-design-lock.py": "97952f12c34ab9ea524ace1536ac61615470d7b6",
   "tools/profile.py": "e79f7f3dd78bcfb5b89f0e4b43a80d9ad3ffd8c0",
   "tools/snapshot.mjs": "d11e70dd4bd22be60bfa23d8eac5033268907e66"
