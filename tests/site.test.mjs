@@ -134,7 +134,22 @@ test('each export matches the approved branch assets',async()=>{
   const marker=await fs.readFile('release.txt','utf8');
   assert.match(marker,/site\.github\.build_revision/);
   const config=await fs.readFile('_config.yml','utf8');
-  for(const item of ['README.md','notes','site','tests','tools','design-lock.json']){
-    assert.ok(config.split('\n').includes('  - '+item),'Must exclude '+item);
+  const list=key=>{
+    const lines=config.split(key+':\n')[1].split(/\n\S/)[0].trimEnd().split('\n');
+    return lines.map(line=>{assert.match(line,/^  - [a-zA-Z0-9_.\/-]+$/);return line.slice(4)});
+  };
+  const excluded=list('exclude');
+  const included=new Set(list('include'));
+  for(const item of ['README.md','notes','site','tests','tools','design-lock.json','assets/profile']){
+    assert.ok(excluded.includes(item) && !included.has(item),'Must exclude '+item);
+  }
+  // GitHub Pages' Jekyll 3 matcher treats "site" as a prefix of "sitemap.xml".
+  // Check each path component just as the branch publisher walks the export.
+  const files=await fs.readdir('dist',{recursive:true,withFileTypes:true});
+  for(const file of files){
+    if(file.name==='.nojekyll')continue;
+    const rel=path.relative('dist',path.join(file.parentPath,file.name)).split(path.sep).join('/');
+    const blocked=excluded.find(prefix=>rel.startsWith(prefix));
+    if(blocked)assert.ok(included.has(file.name),rel+' is hidden by '+blocked);
   }
 });
