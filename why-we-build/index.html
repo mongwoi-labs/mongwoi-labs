@@ -1,0 +1,115 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'sha384-37RABvQQ84p6rtVA/FkD1FJQXaRjtKFaFgXOPOTF0+ufV8Jrsb2TUm7AcBC6fLMp'; script-src 'self'; connect-src 'none'"><style>/* A low-priority reading layout remains usable if the full sheet is missing. */
+@layer fallback {
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.55 system-ui,sans-serif; background:#071327; color:#edf5ff }
+  a { color:inherit }
+  button { font:inherit; color:inherit; border:1px solid #486078; border-radius:12px; background:#132442; padding:.45rem; cursor:pointer }
+  .mast,.wrap { margin-inline:auto; padding-inline:5vw }
+  .mast,.mast nav,.actions,.show-head,.goals,.starts { display:flex;align-items:center;flex-wrap:wrap;gap:.65rem }
+  .brand,.availability { display:inline-flex;align-items:center;gap:.45rem }
+  .mast,.show-head { justify-content:space-between }
+  .passage { position:relative; background:linear-gradient(120deg,#061328,#163e4a) }
+  h1,h2,h3 { line-height:1.1; overflow-wrap:anywhere }
+  h1 { font:clamp(2.3rem,5vw,4rem)/1 Georgia,serif }
+  .availability,h1 em { color:#ffce89 }
+  .grid,.show-grid,.panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)) }
+  .show-item,.product { position:relative; min-width:0 }
+  .cover:after { position:absolute; inset:0; content:"" }
+  img { max-width:100%; height:auto }
+  .vista { position:absolute;inset:0;pointer-events:none;overflow:hidden }
+  .vista canvas { max-width:100%;max-height:100% }
+  .passage-copy { position:relative }
+  .lab-mark { max-width:36px }
+  dialog { width:min(90vw,28rem); background:#0c2036; color:#fff; border-radius:18px; border:1px solid #677686 }
+  dialog::backdrop { background:#020819bd }
+  [hidden],dialog:not([open]) { display:none!important }
+}
+</style><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060f24"><meta name="description" content="How Mongwoi Labs chooses everyday problems to solve and builds tools that more people can use, starting with a free learning hub."><title>Why we build · Mongwoi Labs™</title><link rel="canonical" href="https://mongwoilabs.me/why-we-build/"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Mongwoi Labs"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Why we build · Mongwoi Labs™"><meta name="twitter:description" content="How Mongwoi Labs chooses everyday problems to solve and builds tools that more people can use, starting with a free learning hub."><meta name="twitter:image" content="https://mongwoilabs.me/assets/profile-card.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mongwoilabs.me/#organization","name":"Mongwoi Labs","url":"https://mongwoilabs.me/","logo":"https://mongwoilabs.me/assets/logo-tm.svg"},{"@type":"WebSite","@id":"https://mongwoilabs.me/#website","name":"Mongwoi Labs","url":"https://mongwoilabs.me/","publisher":{"@id":"https://mongwoilabs.me/#organization"}},{"@type":"WebPage","name":"Why we build","description":"How Mongwoi Labs chooses everyday problems to solve and builds tools that more people can use, starting with a free learning hub.","url":"https://mongwoilabs.me/why-we-build/","isPartOf":{"@id":"https://mongwoilabs.me/#website"}}]}</script><meta property="og:title" content="Why we build · Mongwoi Labs™"><meta property="og:description" content="How Mongwoi Labs chooses everyday problems to solve and builds tools that more people can use, starting with a free learning hub."><meta property="og:url" content="https://mongwoilabs.me/why-we-build/"><meta property="og:image" content="https://mongwoilabs.me/assets/profile-card.jpg"><link rel="icon" href="/assets/logo-tm.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=e2982861c9e72eb6" integrity="sha384-04fxTqtkO/y7F6p2loguVEuoyckVUdPc2laJfpdDdrhmxZCnmVfC0khxHAq4MgHo"><script src="/assets/site.js?v=57ed7dfc754df4a6" integrity="sha384-xzmDIzt0NyoCDn8LenlylVYWkZowBf+1ye2Pwa5Rf4+/uwfZMqGkaXqs9Cgz7wTX" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><a class="brand" href="/" aria-label="Mongwoi Labs™ home"><img class="lab-mark" width="36" height="36" alt="" src="/assets/logo-tm.svg"><span class="brand-name">Mongwoi <span>Labs</span><sup class="brand-tm">™</sup></span></a><button class="menu-toggle" type="button" hidden aria-controls="main-nav" aria-expanded="false">Menu <span aria-hidden="true">+</span></button><nav id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/academy/">Academy</a><a href="/products/">Products</a><a href="/why-we-build/" aria-current="page">Why we build</a><a href="/ecosystem/">Disciplines</a><a href="/about/">About</a><a href="/collaborate/">Collaborate</a></nav><div class="header-tools"><button class="theme" type="button" hidden aria-label="Switch color theme">◐</button></div></header><main id="main" tabindex="-1"><section class="wrap intro"><p class="kicker">Our purpose</p><h1>Why we build.</h1><p class="lede">Where you live and what you can afford should never decide what you can learn or create. We build software to give more people around the world a chance to do both.</p></section><section class="wrap section purpose"><article class="purpose-story">
+    <div><p class="kicker">How we choose what to build</p>
+      <h2>What stands in someone’s way?</h2>
+      <p>We start with the person facing a problem. What are they trying to do? What makes it difficult? Could we build something useful that fits the time, money and tools they have?</p>
+    </div>
+    <div><p class="kicker">TOHKHHUI Learning Hub</p>
+      <h2>When finding a lesson takes longer than studying it.</h2>
+      <p>Imagine having half an hour to study and spending it all searching for a course. That’s why we brought free courses, books and learning paths together in one place. Choose a subject and start learning today.</p>
+      <a href="https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/" class="preview-button route-status hub-link" rel="noopener noreferrer" aria-label="TOHKHHUI Learning Hub · Open free academy"><span class="availability available">Open free academy<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+    </div>
+  </article></section><section class="wrap section purpose-examples"><p class="kicker">What we’re working on next</p><div class="panels"><article><span class="number">01</span><h2>A first lesson</h2><p>A child with a question about the world needs a clear explanation and a chance to try the idea. We’re building guided lessons around that first spark of curiosity.</p><button type="button" class="preview-button related-status" data-product="origin" aria-label="Origin Thinkers Academy · Coming soon" aria-haspopup="dialog" commandfor="notice-origin" command="show-modal">Origin Thinkers Academy<span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></button></article><article><span class="number">02</span><h2>A home for creative work</h2><p>Independent creators often juggle scripts, recordings and revisions across several tools. We want to make it easier to finish a story in one place.</p><button type="button" class="preview-button related-status" data-product="finalora" aria-label="Finalora · Coming soon" aria-haspopup="dialog" commandfor="notice-finalora" command="show-modal">Finalora<span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></button></article><article><span class="number">03</span><h2>A book within reach</h2><p>A textbook can cost more than a student can afford. We want readers to find openly licensed books, keep a copy and return to the passage they were studying.</p><button type="button" class="preview-button related-status" data-product="lantern" aria-label="The Lantern Library · Coming soon" aria-haspopup="dialog" commandfor="notice-lantern" command="show-modal">The Lantern Library<span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></button></article><article><span class="number">04</span><h2>A safe place to practise</h2><p>Students learning about privacy need room to make mistakes. We’re building exercises that use sample information so learners can keep personal details out of their practice.</p><button type="button" class="preview-button related-status" data-product="aevum" aria-label="Aevum Cipher · Coming soon" aria-haspopup="dialog" commandfor="notice-aevum" command="show-modal">Aevum Cipher<span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></button></article><article><span class="number">05</span><h2>Weather that makes sense</h2><p>A map full of numbers can be difficult to read. We want people to see how the weather is changing and understand where the information comes from.</p><button type="button" class="preview-button related-status" data-product="aetheris" aria-label="Aetheris · Coming soon" aria-haspopup="dialog" commandfor="notice-aetheris" command="show-modal">Aetheris<span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></button></article><article><span class="number">06</span><h2>A plan for the unexpected</h2><p>When someone needs help, family members often have to piece together what needs doing. We want people to decide in advance which responsibilities to share and with whom.</p><button type="button" class="preview-button related-status" data-product="everhold" aria-label="Everhold · Coming soon" aria-haspopup="dialog" commandfor="notice-everhold" command="show-modal">Everhold<span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></button></article></div></section></main><dialog class="notice" id="notice-origin" aria-labelledby="title-origin" aria-describedby="info-origin">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="/assets/logo-tm.svg" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-origin"><span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><span>Origin Thinkers Academy</span></h2>
+            <div id="info-origin"><p>Explore science, maths and philosophy through guided inquiry.</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog><dialog class="notice" id="notice-finalora" aria-labelledby="title-finalora" aria-describedby="info-finalora">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="/assets/logo-tm.svg" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-finalora"><span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><span>Finalora</span></h2>
+            <div id="info-finalora"><p>Prepare images, audio and video for publishing in your browser.</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog><dialog class="notice" id="notice-lantern" aria-labelledby="title-lantern" aria-describedby="info-lantern">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="/assets/logo-tm.svg" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-lantern"><span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><span>The Lantern Library</span></h2>
+            <div id="info-lantern"><p>Read open textbooks, save your place or download the original PDF.</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog><dialog class="notice" id="notice-everhold" aria-labelledby="title-everhold" aria-describedby="info-everhold">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="/assets/logo-tm.svg" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-everhold"><span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><span>Everhold</span></h2>
+            <div id="info-everhold"><p>Software exploring continuity planning for responsibilities and trusted helpers.</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog><dialog class="notice" id="notice-aetheris" aria-labelledby="title-aetheris" aria-describedby="info-aetheris">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="/assets/logo-tm.svg" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-aetheris"><span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><span>Aetheris</span></h2>
+            <div id="info-aetheris"><p>Weather and atmosphere visualization using modeled environmental information.</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog><dialog class="notice" id="notice-aevum" aria-labelledby="title-aevum" aria-describedby="info-aevum">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="/assets/logo-tm.svg" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-aevum"><span class="availability"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><span>Aevum Cipher</span></h2>
+            <div id="info-aevum"><p>Browser-local experimental practice with hybrid post-quantum cryptography.</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog><footer class="wrap footer"><div class="footbrand"><a class="brand" href="/"><img class="lab-mark" width="36" height="36" alt="" src="/assets/logo-tm.svg"><span class="brand-name">Mongwoi <span>Labs</span><sup class="brand-tm">™</sup></span></a><p>We build tools to help people everywhere learn, create and solve everyday problems.</p></div><div><p class="kicker">Explore</p><a href="/academy/" class="">Academy</a><a href="/products/" class="">Products</a><a href="/why-we-build/" class="">Why we build</a><a href="/ecosystem/" class="">Disciplines</a><a href="/about/" class="">About</a><a href="/privacy/" class="">Privacy</a></div><div><p class="kicker">Connect</p><a href="/collaborate/" class="">Collaborate</a></div><small>© Mongwoi Labs™ · Independent initiative</small></footer></body></html>

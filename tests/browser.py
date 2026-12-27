@@ -3,6 +3,7 @@ from pathlib import Path
 from time import monotonic
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
+hub_url="https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/"
 base=os.environ.get("SITE_BASE","").rstrip("/")
 with tempfile.TemporaryDirectory() as tmp:
  root=Path(tmp)
@@ -35,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert page.url==before and len(page.context.pages)==1
    page.on("pageerror",lambda e:errors.append(str(e)))
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
-   for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   for route in ["","academy/","products/","why-we-build/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     response=page.goto(url+route)
     assert response.status==200,route
     expect(page.locator("main h1")).to_be_visible()
@@ -53,7 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
       expect(link).to_be_visible()
       assert link.evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1}"),(route,width,link.inner_text())
      if width<=700: menu.click()
-    if route in ["","academy/","products/","ecosystem/","about/","products/finalora/"]:
+    if route in ["","academy/","products/","why-we-build/","ecosystem/","about/","products/finalora/"]:
      for width in [390,1440]:
       page.set_viewport_size({"width":width,"height":900})
       filename=(route.replace("/","-").strip("-") or "home")+"-"+str(width)+".png"
@@ -76,6 +77,10 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(play).to_be_visible()
    cards=page.locator("#showcase .show-item:visible")
    expect(cards).to_have_count(10)
+   expect(page.locator("#showcase a")).to_have_count(1)
+   expect(page.locator("#showcase a")).to_have_attribute("href",hub_url)
+   expect(page.locator("#showcase button[data-product]")).to_have_count(9)
+   expect(cards.first).to_contain_text("Free academy")
    for width,columns in [(320,2),(390,2),(600,3),(768,4),(1024,6),(1440,6),(1920,6)]:
     page.set_viewport_size({"width":width,"height":900})
     sizes=cards.evaluate_all("cards=>cards.map(card=>card.getBoundingClientRect().top)")
@@ -113,14 +118,23 @@ with tempfile.TemporaryDirectory() as tmp:
    page.goto(url)
    page.set_viewport_size({"width":390,"height":900})
    page.get_by_role("link",name="Explore Academy").click()
-   expect(page.locator("#origin")).to_be_visible()
+   expect(page.locator("#hub")).to_be_visible()
+   expect(page.locator("#hub a.route-status")).to_have_attribute("href",hub_url)
+   expect(page.locator("#hub a.preview-image")).to_have_attribute("href",hub_url)
    for project in ["german","praxis","lantern","hub","origin"]:
     goal=page.locator('[data-goal="'+project+'"]')
     goal.click()
     expect(goal).to_have_attribute("aria-pressed","true")
     expect(page).to_have_url(url+"academy/#"+project)
     expect(page.locator(".route-card:visible")).to_have_count(1)
-    expect(page.locator("#"+project+" .starts button:visible")).to_have_count(3)
+    if project=="hub":
+     expect(page.locator("#hub button[data-product]")).to_have_count(0)
+     links=page.locator("#hub .starts a:visible")
+     expect(links).to_have_count(3)
+     for i,fragment in enumerate(["#paths","#library","#study-studio"]):
+      expect(links.nth(i)).to_have_attribute("href",hub_url+fragment)
+    else:
+     expect(page.locator("#"+project+" .starts button:visible")).to_have_count(3)
     for button in page.locator("#"+project+" button[data-product]").all(): dialog_check(button,"Got it")
    page.go_back()
    expect(page.locator("#hub")).to_be_visible()
@@ -131,15 +145,41 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(plain.locator(".route-card:visible")).to_have_count(5)
    plain.goto(url)
    expect(plain.locator("#showcase .show-item:visible")).to_have_count(10)
-   expect(plain.locator("#showcase a")).to_have_count(0)
+   expect(plain.locator("#showcase a")).to_have_count(1)
+   expect(plain.locator("#showcase a")).to_have_attribute("href",hub_url)
+   expect(plain.locator("#showcase button[data-product]")).to_have_count(9)
    expect(plain.locator("#showcase .availability")).to_have_count(10)
    plain.close()
-   for route in ["products/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   # Verify real pointer and keyboard navigation without relying on a third party in CI.
+   free=b.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
+   outbound=[]
+   def record_hub(r):
+    outbound.append((r.request.url,r.request.headers.get("referer")))
+    r.fulfill(status=200,content_type="text/html",body="<title>Test destination</title>")
+   free.route(hub_url+"*",record_hub)
+   for route,selector in [("",".show-item[data-tone=hub] img"),("products/",".product[data-tone=hub] img"),("academy/","#hub .route-status"),("products/hub/",".detail .route-status")]:
+    free.goto(url+route)
+    link=free.locator(selector).first
+    if selector.endswith("img"):
+     link.scroll_into_view_if_needed()
+     box=link.bounding_box()
+     free.mouse.click(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
+    else:
+     link.focus()
+     free.keyboard.press("Enter")
+    expect(free).to_have_url(hub_url)
+    assert len(free.context.pages)==1
+   assert outbound==[(hub_url,None)]*4,outbound
+   free.close()
+   for route in ["products/","why-we-build/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     page.goto(url+route)
     if route=="ecosystem/":
      for row in page.locator(".map-list details").all():row.locator("summary").click()
     for button in page.locator('button[data-product]').all():dialog_check(button,"escape")
    page.goto(url+"products/")
+   expect(page.locator("#directory a")).to_have_count(1)
+   expect(page.locator("#directory a")).to_have_attribute("href",hub_url)
+   expect(page.locator("#directory button[data-product]")).to_have_count(9)
    page.get_by_role("button",name="List",exact=True).click()
    dialog_check(page.locator('#directory [data-product]').first,"Got it")
    page.get_by_role("button",name="Gallery",exact=True).click()
@@ -168,6 +208,13 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator(".name-card")).to_be_visible()
    expect(page.locator(".name-card h2")).to_contain_text("Mongwoiching")
    page.screenshot(path=str(evidence/"horizon-dark-mobile.png"),full_page=True)
+   page.set_viewport_size({"width":1440,"height":900})
+   page.locator("#main-nav").get_by_role("link",name="Why we build").click()
+   expect(page).to_have_url(url+"why-we-build/")
+   expect(page.locator("h1")).to_have_text("Why we build.")
+   expect(page.locator(".purpose-story a")).to_have_attribute("href",hub_url)
+   expect(page.locator(".purpose-examples [data-product]")).to_have_count(6)
+   page.set_viewport_size({"width":390,"height":900})
    page.goto(url+"ecosystem/")
    page.locator(".map-select").get_by_role("button",name="Security",exact=False).click()
    assert page.locator('details[data-field="Security"]').evaluate("e=>e.open")
@@ -179,6 +226,7 @@ with tempfile.TemporaryDirectory() as tmp:
    safe.route("**/assets/style.css*",lambda r:r.abort())
    safe.goto(url)
    expect(safe.locator("main h1")).to_be_visible()
+   expect(safe.locator("#showcase a")).to_have_attribute("href",hub_url)
    safe.locator("#showcase [data-product]").first.click()
    expect(safe.locator("dialog[open]")).to_contain_text("Coming soon")
    assert safe.url==url
