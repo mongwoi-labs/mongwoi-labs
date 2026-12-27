@@ -1,28 +1,49 @@
 import {products} from './products.mjs';
 
-// Routes point to public entry points on each independent application.
-// The portfolio never needs access to a learner's account or progress.
+// Store feature labels only. Previews have no application destinations.
 export const journeys = [
   {id:'origin', goal:'Explore ideas', title:'Think from first principles',
     text:'Start with a question. Work through a guided lesson, then see how it connects to another discipline.',
-    links:[['Choose a course','#academy'],['Explore knowledge','#knowledge'],['Origin Frontier','#frontier']]},
+    topics:["Choose a course", "Explore knowledge", "Origin Frontier"]},
   {id:'german', goal:'Learn German', title:'Practise a new language',
     text:'Choose your level, listen to a phrase and recall it aloud. Test yourself with a timed practice exam.',
-    links:[['Choose a level','courses/'],['Practise vocabulary','library/'],['Mock exams','certification/']]},
+    topics:["Choose a level", "Practise vocabulary", "Mock exams"]},
   {id:'praxis', goal:'Build skills', title:'Take on a work assignment',
     text:'Pick an apprenticeship track, follow a simulated brief and produce a piece of work you can review.',
-    links:[['Choose a track','#curriculum'],['Mission lab','#lab'],['Project Studio','src/projects.html']]},
+    topics:["Choose a track", "Mission lab", "Project Studio"]},
   {id:'lantern', goal:'Read books', title:'Read an open textbook',
     text:'Study a full edition online or keep its PDF. Save a reading position in your browser and return to it later.',
-    links:[['Browse books','explore/'],['Open Data Structures','reading/data-structures/'],['Study Desk','shelf/']]},
+    topics:["Browse books", "Open Data Structures", "Study Desk"]},
   {id:'hub', goal:'Plan study', title:'Design your study path',
     text:'Find a learning path, collect resources around one topic and start a focused session in the study studio.',
-    links:[['Choose a path','#paths'],['Resource library','#library'],['Study studio','#study-studio']]}
+    topics:["Choose a path", "Resource library", "Study studio"]}
 ];
 const byId = id=>products.find(p=>p.id===id);
 export const arrow = (diagonal=false)=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(diagonal?'M5 19 19 5M6 5h13v13':'M3 12h18m-7-7 7 7-7 7')+'"/></svg>';
+export const clock = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 export function showcase({u,esc}){
-  const preview = p=>`<span class="screen" style="--tint:${p.pale}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
+  // Declarative dialog commands also work without scripts in supporting browsers.
+  const status = '<span class="availability">'+clock+'Coming soon</span>';
+  const trigger = (p,body,cl='preview-button',label=p.name) =>
+    `<button type="button" class="${cl}" data-product="${p.id}" aria-label="${esc(label)} · Coming soon" aria-haspopup="dialog" commandfor="notice-${p.id}" command="show-modal">${body}</button>`;
+  function notices(body){
+    return products.filter(p=>body.includes('data-product="'+p.id+'"')).map(p=>
+      `<dialog class="notice" id="notice-${p.id}" aria-labelledby="title-${p.id}" aria-describedby="info-${p.id}">
+        <div class="notice-inner">
+          <div class="notice-sky">
+            <img src="${u('assets/logo-tm.svg')}" alt="" width="34" height="34">
+            <span>Mongwoi Labs</span>
+            <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
+          </div>
+          <div class="notice-copy">
+            <h2 id="title-${p.id}">${status}<span>${esc(p.name)}</span></h2>
+            <div id="info-${p.id}"><p>${esc(p.description)}</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
+            <form method="dialog"><button class="button" autofocus>Got it</button></form>
+          </div>
+        </div>
+      </dialog>`).join('');
+  }
+  const preview = p=>`<span class="screen" data-tone="${p.id}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
   const hero = `<section class="passage knowledge-horizon">
     <div class="vista" aria-hidden="true">
       <canvas aria-hidden="true"></canvas>
@@ -31,10 +52,10 @@ export function showcase({u,esc}){
       <div class="passage-copy">
         <p class="eyebrow">Human-centered innovation &amp; purposeful technology</p>
         <h1>Build for a world<br><em>without limits.</em></h1>
-        <p class="intro-line">Learn a language, explore science, and build practical skills through hands-on projects.</p>
+        <p class="intro-line">Learn a language, explore science or build practical skills with the tools we’re creating.</p>
         <div class="actions">
           <a class="button" href="${u('academy/')}">Explore Academy ${arrow()}</a>
-          <a class="button outline" href="${u('products/')}">All products ${arrow(true)}</a>
+          <a class="button outline" href="${u('products/')}">All products ${arrow()}</a>
         </div>
       </div>
     </div>
@@ -42,13 +63,11 @@ export function showcase({u,esc}){
   </section>`;
 
   function feature(p){
-    return `<article class="show-item" style="--tint:${p.pale};--tone:${p.color}">
-      <a class="project-view" href="${u('products/'+p.id+'/')}" aria-label="About ${esc(p.name)}">
+    return `<article class="show-item" data-tone="${p.id}">
+      <div class="project-view">
         <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
-      </a>
-      <div class="show-title">
-        <h3><a class="open-app" href="${p.url}" aria-label="Open ${esc(p.name)}">${esc(p.name)}&nbsp;${arrow(true)}</a></h3>
       </div>
+      <div class="show-title"><h3>${trigger(p,'<span class="product-name">'+esc(p.name)+'</span>'+status,'preview-button cover')}</h3></div>
       <p>${esc(p.description)}</p>
     </article>`;
   }
@@ -56,7 +75,7 @@ export function showcase({u,esc}){
   const ordered=[...order.map(byId),...products.filter(p=>!order.includes(p.id))];
   const featured = `<section class="wrap highlights" aria-labelledby="featured">
     <div class="show-head">
-      <h2 id="featured">Explore projects <sup>${products.length}</sup></h2>
+      <h2 id="featured">Product previews <sup>${products.length}</sup></h2>
       <div class="display-mode" role="group" aria-label="Project layout" hidden>
         <button type="button" data-layout="diamonds" aria-controls="showcase" aria-pressed="true" aria-label="Gallery view" title="Gallery view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1 5 5-5 5-5-5Zm0 12 5 5-5 5-5-5ZM6 7l5 5-5 5-5-5Zm12 0 5 5-5 5-5-5Z"/></svg>
@@ -70,7 +89,7 @@ export function showcase({u,esc}){
   </section>`;
   const start = p=>{
     const entry=journeys.find(item=>item.id===p.id);
-    return entry?`<div class="starts">${entry.links.map(([label,path])=>`<a href="${esc(new URL(path,p.url).href)}">${esc(label)} ${arrow(true)}</a>`).join('')}</div>`:'';
+    return entry?`<div class="starts">${entry.topics.map(topic=>trigger(p,esc(topic),'topic-button',p.name+' · '+topic)).join('')}</div>`:'';
   };
   const academy = `<section class="wrap school">
     <p class="eyebrow">Mongwoi Labs™ Academy</p>
@@ -83,12 +102,12 @@ export function showcase({u,esc}){
       return `<article class="route-card" id="${id}">
         <div><p class="kicker">${esc(p.name)}</p>
           <h2>${title}</h2><p>${text}</p>${start(p)}
-          <a href="${u('products/'+id+'/')}" class="more-info">About this project ${arrow()}</a>
+          ${trigger(p,status,"preview-button route-status")}
         </div>
-        <a href="${u('products/'+id+'/')}" aria-label="About ${esc(p.name)}">${preview(p)}</a>
+        ${trigger(p,preview(p),"preview-image",p.name+" preview")}
       </article>`;
     }).join('')}
-    <p class="study-note">Each project saves its own progress. Keep using the same browser to return to your work.</p>
+    <p class="study-note">These learning paths are previews. Each product will open here when it’s ready.</p>
   </section>`;
-  return {hero,featured,academy,start};
+  return {hero,featured,academy,start,status,trigger,notices};
 }
