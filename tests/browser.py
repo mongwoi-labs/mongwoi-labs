@@ -1,5 +1,6 @@
 import functools,os,tempfile,threading
 from pathlib import Path
+from time import monotonic
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
 base=os.environ.get("SITE_BASE","").rstrip("/")
@@ -40,7 +41,10 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(page.locator("main h1")).to_be_visible()
     for width in [320,390,600,768,1024,1265,1440,1920]:
      page.set_viewport_size({"width":width,"height":900})
-     page.wait_for_function("document.documentElement.scrollWidth<=innerWidth+1")
+     deadline=monotonic()+10
+     while not page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
+      assert monotonic()<deadline,("Horizontal overflow",route,width)
+      page.wait_for_timeout(40)
      if width<=700:
       menu=page.get_by_role("button",name="Menu")
       expect(menu).to_be_visible()
@@ -62,7 +66,12 @@ with tempfile.TemporaryDirectory() as tmp:
    canvas=page.locator(".vista canvas")
    before=canvas.evaluate("e=>e.toDataURL()")
    play.click()
-   page.wait_for_function("initial=>document.querySelector('.vista canvas').toDataURL()!==initial",arg=before)
+   # Poll the real frames from the driver. Older Playwright's wait_for_function
+   # uses string evaluation in the page, which the site's security policy blocks.
+   deadline=monotonic()+10
+   while canvas.evaluate("e=>e.toDataURL()")==before:
+    assert monotonic()<deadline,"The play button did not advance the animation"
+    page.wait_for_timeout(40)
    page.get_by_role("button",name="Pause animation").click()
    expect(play).to_be_visible()
    cards=page.locator("#showcase .show-item:visible")

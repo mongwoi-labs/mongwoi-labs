@@ -95,7 +95,7 @@
   "site/site.js": "a58ffbaa462c468a0ec80028c265b7895857caa1",
   "site/style.css": "0dbae1ce95b296f0a25af686306ba5d3c3efa297",
   "sitemap.xml": "843a4c51fe3e7984ef9e162d2d49c22225ba2486",
-  "tests/browser.py": "10264a9d3f3f7b8a9477e98b6ac87b4451588776",
+  "tests/browser.py": "190f5c69bf5874d4035f48eecfc670062cb16cdf",
   "tests/site.test.mjs": "076f024c1b35f94e4077f58edaeae2576a7896fe",
   "tools/check-design-lock.py": "97952f12c34ab9ea524ace1536ac61615470d7b6",
   "tools/profile.py": "e79f7f3dd78bcfb5b89f0e4b43a80d9ad3ffd8c0",
