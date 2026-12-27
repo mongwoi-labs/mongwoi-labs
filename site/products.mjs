@@ -22,7 +22,7 @@ const releaseDetails = {
   ],
   "lantern": [
     "Reading preview",
-    "Readers, students and independent researchers",
+    "Readers, students and independent learners",
     "Maintain verified editions and strengthen reading tools."
   ],
   "everhold": [
@@ -42,7 +42,7 @@ const releaseDetails = {
   ],
   "orbit": [
     "Editorial showcase",
-    "People researching product choices",
+    "People comparing products before they buy",
     "Improve evidence-backed comparisons and buyer clarity."
   ],
 };

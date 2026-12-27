@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert page.url==before and len(page.context.pages)==1
    page.on("pageerror",lambda e:errors.append(str(e)))
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
-   for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   for route in ["","academy/","products/","why-we-build/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     response=page.goto(url+route)
     assert response.status==200,route
     expect(page.locator("main h1")).to_be_visible()
@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
       expect(link).to_be_visible()
       assert link.evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1}"),(route,width,link.inner_text())
      if width<=700: menu.click()
-    if route in ["","academy/","products/","ecosystem/","about/","products/finalora/"]:
+    if route in ["","academy/","products/","why-we-build/","ecosystem/","about/","products/finalora/"]:
      for width in [390,1440]:
       page.set_viewport_size({"width":width,"height":900})
       filename=(route.replace("/","-").strip("-") or "home")+"-"+str(width)+".png"
@@ -171,7 +171,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(free.context.pages)==1
    assert outbound==[(hub_url,None)]*4,outbound
    free.close()
-   for route in ["products/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   for route in ["products/","why-we-build/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     page.goto(url+route)
     if route=="ecosystem/":
      for row in page.locator(".map-list details").all():row.locator("summary").click()
@@ -208,6 +208,13 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator(".name-card")).to_be_visible()
    expect(page.locator(".name-card h2")).to_contain_text("Mongwoiching")
    page.screenshot(path=str(evidence/"horizon-dark-mobile.png"),full_page=True)
+   page.set_viewport_size({"width":1440,"height":900})
+   page.locator("#main-nav").get_by_role("link",name="Why we build").click()
+   expect(page).to_have_url(url+"why-we-build/")
+   expect(page.locator("h1")).to_have_text("Why we build.")
+   expect(page.locator(".purpose-story a")).to_have_attribute("href",hub_url)
+   expect(page.locator(".purpose-examples [data-product]")).to_have_count(6)
+   page.set_viewport_size({"width":390,"height":900})
    page.goto(url+"ecosystem/")
    page.locator(".map-select").get_by_role("button",name="Security",exact=False).click()
    assert page.locator('details[data-field="Security"]').evaluate("e=>e.open")
