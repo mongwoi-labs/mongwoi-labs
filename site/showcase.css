@@ -241,7 +241,7 @@ html[data-theme=dark]{--bg:#071a2a;--surface:#10293e;--accent:#ffc979;--line:#29
  .highlights{padding-block:28px}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
- [data-layout=diamonds] .project-view:is(:hover,:focus-visible) .plinth{transform:perspective(600px) rotateX(var(--rx,5deg)) rotateY(var(--ry,-9deg)) translateY(-5px)}
+ [data-layout=diamonds] .show-item:is(:hover,:focus-within) .plinth{transform:perspective(600px) rotateX(var(--rx,5deg)) rotateY(var(--ry,-9deg)) translateY(-5px)}
 }
 
 .vista canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
@@ -272,7 +272,7 @@ html[data-theme=dark]{--bg:#071a2a;--surface:#10293e;--accent:#ffc979;--line:#29
  .display-mode button{width:32px;height:32px}
  .motion{bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){.show-grid .project-view:is(:hover,:focus-visible) .plinth img{transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.show-grid .show-item:is(:hover,:focus-within) .plinth img{transform:none;transition:none}}
 
 /* A shared sky behind every route, with an opaque reading surface on panels. */
 html[data-theme=dark]{--bg:#060f23;--surface:#0e2039;--ink:#f4f8ff;--muted:#c0cfe2;--line:#314660;--accent:#ffcf8d;--accent-soft:#263952}
@@ -297,7 +297,7 @@ body{isolation:isolate}
 .show-title{margin-top:10px}
 html[data-theme=dark] .open-app svg{color:var(--glow)}
 @media(prefers-reduced-motion:no-preference){
- [data-layout=diamonds] .project-view:is(:hover,:focus-visible) .plinth img{transform:perspective(500px) translateY(-8px) translateZ(20px)}
+ [data-layout=diamonds] .show-item:is(:hover,:focus-within) .plinth img{transform:perspective(500px) translateY(-8px) translateZ(20px)}
 }
 .grid:not([data-view=list]){grid-template-columns:repeat(auto-fit,minmax(min(100%,246px),1fr));gap:16px}
 .grid:not([data-view=list]) .product{max-width:330px;margin:auto}
@@ -360,3 +360,82 @@ html[data-theme=light] body:before{opacity:.065}
  html:not(:has(.motion:not([hidden]))) .knowledge-horizon .wrap{padding-bottom:22px}
 }
 .motion[aria-label="Pause animation"]::before{content:"";display:block;width:10px;height:11px;border-inline:3px solid currentColor;box-sizing:border-box;margin:auto}
+
+/* Product previews. One focusable target covers the screen, title and status. */
+.mast .theme { width:40px;height:40px }
+.show-grid[data-layout=diamonds] { row-gap:18px }
+.show-head h2 { letter-spacing:-.04em }
+.show-head sup { font:700 12px/1 var(--sans);letter-spacing:.02em;vertical-align:middle }
+.preview-button,.preview-image,.topic-button,.dismiss {
+  appearance:none;border:0;background:transparent;font:inherit;color:inherit;
+  padding:0;cursor:pointer;text-align:inherit
+}
+.preview-image { display:block;width:100%;border-radius:var(--radius);min-width:0 }
+.show-item,.product { position:relative;isolation:isolate }
+.preview-button.cover { position:static;display:block;width:100% }
+.preview-button.cover::after { position:absolute;content:"";inset:0;z-index:3;border-radius:14px }
+.preview-button.cover:focus-visible { outline:none }
+.preview-button.cover:focus-visible::after { outline:3px solid var(--accent);outline-offset:3px }
+.preview-button.cover:hover,.related-status:hover,.topic-button:hover { color:var(--accent) }
+.product-name { display:block;text-wrap:balance }
+.availability { display:inline-flex;align-items:center;justify-content:center;gap:.4em;color:var(--accent);font:700 12px/1.3 var(--sans);letter-spacing:.015em;white-space:nowrap }
+.availability svg { flex:none;vertical-align:middle }
+.show-title { margin-top:12px }
+.show-title .availability { margin-top:7px;font-size:11px }
+.show-title h3 { line-height:1.3 }
+.show-item .availability { color:var(--muted) }
+html[data-theme=dark] .show-item .availability svg { color:var(--glow) }
+[data-layout=diamonds] .show-item { padding:9px 0 10px;border-radius:16px }
+[data-layout=diamonds] .show-title h3 { width:100% }
+[data-layout=diamonds] .show-item::before { position:absolute;z-index:-1;content:"";inset:0 4px;border-radius:16px;background:linear-gradient(175deg,color-mix(in srgb,var(--glow) 6%,transparent),transparent 85%);border:1px solid color-mix(in srgb,var(--line) 43%,transparent) }
+[data-layout=diamonds] .show-item:is(:hover,:focus-within)::before { border-color:color-mix(in srgb,var(--glow) 60%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--glow) 14%,transparent),transparent) }
+[data-layout=rows] .show-title .availability { margin:4px 0 }
+[data-layout=rows] .show-item p { margin:4px 0 0 }
+[data-layout=rows] .preview-button.cover { text-align:left }
+html[data-theme=light] [data-layout=diamonds] .show-item::before { background:#fffaf2c9;border-color:#bfb5a982 }
+html[data-theme=light] .show-item .availability { color:#705332 }
+html[data-theme=light] .show-item:hover::before { border-color:var(--tone) }
+.knowledge-horizon .intro-line { max-width:33em }
+.knowledge-horizon .button,.notice .button { min-height:42px }
+.knowledge-horizon .eyebrow { letter-spacing:.17em }
+.product .copy { gap:2px }
+.tile-foot { display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);margin-top:auto }
+.tile-foot>span+span { color:var(--muted);font-size:12px }
+.starts { display:flex;gap:7px;flex-wrap:wrap }
+.starts .topic-button { display:inline-flex;font-size:13px;line-height:1.4;padding:10px 14px;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;font-weight:650 }
+.topic-button:hover,.route-status:hover { border-color:var(--accent) }
+.preview-button.route-status { background:var(--accent-soft);border:1px solid var(--line);border-radius:24px;min-height:44px;padding:10px 19px;display:inline-flex;align-items:center }
+.route-status .availability { font-size:14px }
+.preview-button.related-status { display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;font:700 15px/1.4 var(--sans);min-height:44px;padding-block:6px }
+.related-status .availability { font-size:12px }
+.notice { width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 44px);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 100px #0208188c;background:var(--surface);color:var(--ink);margin:auto }
+.notice::backdrop { background:#03091ac4;backdrop-filter:blur(7px) }
+.notice-sky { display:flex;align-items:center;gap:10px;padding:19px 22px 58px;color:#fffcf5;background:#0a2234 url(valley.svg) 82% 70% / cover;font:750 16px/1 var(--sans);letter-spacing:-.03em }
+.notice-sky img { border-radius:8px }
+.notice-sky form { margin-left:auto }
+.dismiss { height:42px;width:42px;display:grid;place-items:center;border-radius:50%;background:#07142791;border:1px solid #fff4 }
+.dismiss:hover { background:#203952 }
+.notice-copy { padding:26px clamp(20px,6vw,34px) 30px }
+.notice-copy h2 { display:grid;gap:14px;font:500 clamp(32px,7vw,40px)/1.06 var(--serif);letter-spacing:-.04em;margin:0 0 14px;text-wrap:balance }
+.notice-copy .availability { justify-self:start;font-size:14px;gap:7px }
+.notice-copy .availability svg { width:17px;height:17px }
+.notice-copy p { color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 12px }
+.notice .button { margin-top:10px;width:100%;justify-content:center;min-height:46px }
+html:has(.notice[open]) { overflow:hidden }
+@media (max-width:700px) {
+ .knowledge-horizon .intro-line { max-width:28em }
+ .knowledge-horizon .eyebrow { letter-spacing:.11em }
+ .show-head { margin-bottom:12px }
+ .show-grid[data-layout=diamonds] { row-gap:8px;margin-inline:-5px }
+ [data-layout=diamonds] .show-item { padding:12px 4px 10px }
+ [data-layout=diamonds] .product-name { display:grid;align-items:center;min-height:2.6em;padding-inline:4px }
+ .show-title .availability { margin-top:5px }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .notice[open] { animation:notice-appear .18s ease-out both }
+ .show-item::before { transition:border-color .2s }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .product:hover .product-art img { transform:scale(1.035) }
+}
+@keyframes notice-appear { from {opacity:0;transform:translateY(8px) scale(.986)} to {opacity:1;transform:none} }

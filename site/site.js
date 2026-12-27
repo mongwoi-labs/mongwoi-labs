@@ -88,7 +88,7 @@ if(goals){
 }
 
 // Tilt each display about its centre without moving the pointer target.
-for (const link of document.querySelectorAll('.project-view')) {
+for (const link of document.querySelectorAll('.show-item')) {
   link.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
     const box = link.getBoundingClientRect();
@@ -99,3 +99,31 @@ for (const link of document.querySelectorAll('.project-view')) {
 
 // Discourage ordinary copying; preserve editable controls and keyboard navigation.
 (()=>{const editable=e=>e.target instanceof Element&&!!e.target.closest('input,textarea,[contenteditable=true]');for(const type of ['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(type,e=>{if(!editable(e))e.preventDefault()});document.addEventListener('keydown',e=>{if(!editable(e)&&(e.ctrlKey||e.metaKey)&&['a','c','x'].includes(e.key.toLowerCase()))e.preventDefault()});})();
+
+// Product controls have no destinations. Keep the visitor on this exact page.
+(() => {
+  const focus = new WeakMap();
+  document.addEventListener('click', event => {
+    const target = event.target.closest('button[data-product]');
+    if (!target) return;
+    event.preventDefault();
+    const notice = document.getElementById(target.getAttribute('commandfor'));
+    if (!notice || typeof notice.showModal !== 'function') {
+      window.alert(target.getAttribute('aria-label'));
+      return;
+    }
+    if (notice.open) return;
+    focus.set(notice, target);
+    notice.showModal();
+  });
+  for (const notice of document.querySelectorAll('dialog.notice')) {
+    notice.addEventListener('click', event => {
+      if (event.target === notice) notice.close();
+    });
+    notice.addEventListener('close', () => {
+      const button = focus.get(notice);
+      if (button?.isConnected) button.focus({preventScroll:true});
+      focus.delete(notice);
+    });
+  }
+})();

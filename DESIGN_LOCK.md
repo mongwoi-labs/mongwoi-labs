@@ -1,5 +1,21 @@
 # Mongwoi Labs Design Lock
 
-Baseline: d5d69c30aa3ffcda538c79419be3ed7df7c1fcba
+Preserve the approved layout, typography, colors, responsive behavior, navigation, artwork, animation and functionality. No redesign, product launch link or baseline refresh without explicit founder approval. Work on a development branch and submit a pull request. Never bypass a deployment check.
 
-Preserve layout, typography, colors, responsive behavior, navigation, artwork, animation and functionality. No redesign or baseline refresh without explicit founder approval. Work on a development branch and submit a pull request. Verify links, SEO, browser behavior and responsive layouts before release. Never bypass the deployment gate. For approved changes, review the diff and update only affected baseline entries. Keep prior stable commits for rollback.
+## What is protected
+
+- The approved site shows a **Coming soon** dialog for every product. Keep product destinations out of page content, scripts, metadata and launch controls. A previously bookmarked product page must be safe to open.
+- The custom Pages workflow validates the source, tests, generated files, artwork, fonts, domain, publisher configuration and workflow against `design-lock.json`. New tracked files also require review, except for the documentation excluded in `tools/check-design-lock.py`.
+- The root HTML, assets and metadata are a static copy of the approved production export. The branch publisher must use this copy if enabled. Keep `_config.yml` and the root `index.html` in place. Do not hand-edit generated files.
+- The custom workflow checks the exact output before deployment. The separate branch publisher cannot enforce that workflow. Prefer GitHub Actions as the sole Pages source and require the `validate` check on pull requests to main in repository settings.
+
+## Review and release
+
+1. Review the intended source changes. Check the diff against the current release. Confirm founder approval before changing the baseline.
+2. Run `npm run build`. Inspect the production export and use `node tools/snapshot.mjs --write` only to refresh an approved release. Review every changed file. Stage the intended files and update only affected manifest entries using `git hash-object -- path`.
+3. Run `python3 tools/check-design-lock.py`. Check both paths with `SITE_BASE=/mongwoi-labs npm run build && SITE_BASE=/mongwoi-labs npm test`, then `npm run build && npm test`. Run `python3 tests/browser.py` with Playwright Chromium installed. Review the responsive screenshots, network destinations, product notices and search metadata.
+4. Merge only after validation succeeds. Confirm the revision in `/release.txt` matches main, then check the actual pages, stylesheet, scripts and notices on mongwoilabs.me.
+
+## Recovery
+
+Keep prior stable commits. For unexpected changes, restore the last verified preview-only release on a recovery branch, validate it and merge by pull request. Restoring a release from before the December 27 preview change would reintroduce product links. If a second publisher appears, check the Pages source and compare both exports before editing the design.

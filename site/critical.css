@@ -1,0 +1,26 @@
+/* A low-priority reading layout remains usable if the full sheet is missing. */
+@layer fallback {
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.55 system-ui,sans-serif; background:#071327; color:#edf5ff }
+  a { color:inherit }
+  button { font:inherit; color:inherit; border:1px solid #486078; border-radius:12px; background:#132442; padding:.45rem; cursor:pointer }
+  .mast,.wrap { margin-inline:auto; padding-inline:5vw }
+  .mast,.mast nav,.actions,.show-head,.goals,.starts { display:flex;align-items:center;flex-wrap:wrap;gap:.65rem }
+  .brand,.availability { display:inline-flex;align-items:center;gap:.45rem }
+  .mast,.show-head { justify-content:space-between }
+  .passage { position:relative; background:linear-gradient(120deg,#061328,#163e4a) }
+  h1,h2,h3 { line-height:1.1; overflow-wrap:anywhere }
+  h1 { font:clamp(2.3rem,5vw,4rem)/1 Georgia,serif }
+  .availability,h1 em { color:#ffce89 }
+  .grid,.show-grid,.panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)) }
+  .show-item,.product { position:relative; min-width:0 }
+  .cover:after { position:absolute; inset:0; content:"" }
+  img { max-width:100%; height:auto }
+  .vista { position:absolute;inset:0;pointer-events:none;overflow:hidden }
+  .vista canvas { max-width:100%;max-height:100% }
+  .passage-copy { position:relative }
+  .lab-mark { max-width:36px }
+  dialog { width:min(90vw,28rem); background:#0c2036; color:#fff; border-radius:18px; border:1px solid #677686 }
+  dialog::backdrop { background:#020819bd }
+  [hidden],dialog:not([open]) { display:none!important }
+}

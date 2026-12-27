@@ -1,0 +1,23 @@
+# GitHub's branch publisher must serve the approved export, never the repository README.
+# The home page and other HTML files are plain static copies without front matter.
+url: https://mongwoilabs.me
+baseurl: ""
+exclude:
+  - README.md
+  - AGENTS.md
+  - PROJECT_STATUS.md
+  - DESIGN_LOCK.md
+  - design-lock.json
+  - package.json
+  - notes
+  - tools
+  - site
+  - tests
+  - assets/profile
+  - assets/selected-work
+  - assets/my-journey-link.svg
+  - assets/technology-inventory-link.svg
+  - assets/profile-refinement-banner.svg
+  - node_modules
+  - dist
+  - evidence

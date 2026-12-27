@@ -18,6 +18,20 @@ with tempfile.TemporaryDirectory() as tmp:
    b=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
    page=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
    errors=[]
+   page.on("console",lambda m: errors.append(m.text[:200]) if m.type=="error" else None)
+   def dialog_check(button,how="Close"):
+    before=page.url
+    button.click()
+    active=page.locator("dialog[open]")
+    expect(active).to_be_visible(timeout=3500)
+    expect(active).to_contain_text("Coming soon")
+    assert active.get_attribute("id")==button.get_attribute("commandfor")
+    if how=="escape":page.keyboard.press("Escape")
+    elif how=="outside":page.mouse.click(4,4)
+    else:active.get_by_role("button",name=how,exact=False).click()
+    expect(active).to_have_count(0,timeout=3000)
+    expect(button).to_be_focused()
+    assert page.url==before and len(page.context.pages)==1
    page.on("pageerror",lambda e:errors.append(str(e)))
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
    for route in ["","academy/","products/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
@@ -72,8 +86,21 @@ with tempfile.TemporaryDirectory() as tmp:
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    page.get_by_role("button",name="Gallery view").click()
    expect(page.locator(".show-item p:visible")).to_have_count(0)
-   page.get_by_role("link",name="About German Pocket Teacher",exact=True).locator("img").click()
-   expect(page).to_have_url(url+"products/german/")
+   # Test a real pointer on the preview image, then keyboard and dialog dismissal.
+   for width in [390,1440]:
+    page.set_viewport_size({"width":width,"height":880})
+    for i,button in enumerate(page.locator("#showcase button[data-product]").all()):
+     dialog_check(button,["Close","escape","outside","Got it"][i%4])
+    image=page.locator('[data-tone="german"] .plinth img').first
+    image.scroll_into_view_if_needed()
+    box=image.bounding_box()
+    page.mouse.click(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
+    expect(page.locator("#notice-german")).to_be_visible()
+    page.keyboard.press("Escape")
+    assert page.url==url
+   page.get_by_role("button",name="List view with descriptions").click()
+   dialog_check(page.locator("#showcase button[data-product]").first,"Got it")
+   page.get_by_role("button",name="Gallery view").click()
    page.goto(url)
    page.set_viewport_size({"width":390,"height":900})
    page.get_by_role("link",name="Explore Academy").click()
@@ -84,7 +111,8 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(goal).to_have_attribute("aria-pressed","true")
     expect(page).to_have_url(url+"academy/#"+project)
     expect(page.locator(".route-card:visible")).to_have_count(1)
-    expect(page.locator("#"+project+" .starts a:visible")).to_have_count(3)
+    expect(page.locator("#"+project+" .starts button:visible")).to_have_count(3)
+    for button in page.locator("#"+project+" button[data-product]").all(): dialog_check(button,"Got it")
    page.go_back()
    expect(page.locator("#hub")).to_be_visible()
    page.reload()
@@ -94,7 +122,18 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(plain.locator(".route-card:visible")).to_have_count(5)
    plain.goto(url)
    expect(plain.locator("#showcase .show-item:visible")).to_have_count(10)
+   expect(plain.locator("#showcase a")).to_have_count(0)
+   expect(plain.locator("#showcase .availability")).to_have_count(10)
    plain.close()
+   for route in ["products/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+    page.goto(url+route)
+    if route=="ecosystem/":
+     for row in page.locator(".map-list details").all():row.locator("summary").click()
+    for button in page.locator('button[data-product]').all():dialog_check(button,"escape")
+   page.goto(url+"products/")
+   page.get_by_role("button",name="List",exact=True).click()
+   dialog_check(page.locator('#directory [data-product]').first,"Got it")
+   page.get_by_role("button",name="Gallery",exact=True).click()
    page.goto(url+"products/?field=Learning")
    expect(page.locator("#count")).to_have_text("4 projects")
    page.get_by_role("button",name="All projects").click()
@@ -126,6 +165,15 @@ with tempfile.TemporaryDirectory() as tmp:
    page.get_by_role("button",name="Menu").click()
    page.keyboard.press("Escape")
    expect(page.locator("nav")).to_be_hidden()
-   assert not errors,errors
+   # A lost stylesheet must leave navigation and the release notice functional.
+   safe=b.new_page(viewport={"width":390,"height":844})
+   safe.route("**/assets/style.css*",lambda r:r.abort())
+   safe.goto(url)
+   expect(safe.locator("main h1")).to_be_visible()
+   safe.locator("#showcase [data-product]").first.click()
+   expect(safe.locator("dialog[open]")).to_contain_text("Coming soon")
+   assert safe.url==url
+   safe.close()
+   assert not errors,errors[:4]
    b.close()
  finally: server.shutdown()
