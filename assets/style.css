@@ -470,6 +470,25 @@ html:has(.notice[open]) { overflow:hidden }
 }
 @keyframes notice-appear { from {opacity:0;transform:translateY(8px) scale(.986)} to {opacity:1;transform:none} }
 
+/* The free academy is the only product with an external destination. */
+.hub-link { text-decoration:none }
+.availability.available { color:#6bf3d2;gap:4px }
+.availability.available svg { width:15px;height:15px;color:inherit }
+html[data-theme=dark] .show-item .availability.available svg { color:inherit }
+html[data-theme=light] .availability.available { color:#096651 }
+html[data-theme=light] .show-item .availability.available { color:#096651 }
+.hub-link.route-status { background:#7ce9ce;border-color:transparent }
+.hub-link.route-status .available,html[data-theme=light] .hub-link.route-status .available { color:#092e2a }
+.hub-link.route-status:hover { background:#aaf6e4 }
+[data-layout=diamonds] .show-item[data-tone=hub]::before { border-color:#56d9bf80;background:linear-gradient(165deg,#55e6bf16,transparent) }
+[data-layout=diamonds] .hub-link .product-name { max-width:18ch;margin-inline:auto }
+@media(max-width:700px) {
+  .school .route-card { padding:22px clamp(14px,5vw,24px) }
+  .school .route-card .starts { gap:6px }
+  .school .route-card .topic-button { padding-inline:11px }
+}
+
+[data-tone="hub"]{--pale:#dcdff3;--tint:#dcdff3;--tone:#56618d}
 [data-tone="origin"]{--pale:#dce8f5;--tint:#dce8f5;--tone:#355e91}
 [data-tone="german"]{--pale:#f4e1cd;--tint:#f4e1cd;--tone:#ae603b}
 [data-tone="praxis"]{--pale:#eee3cf;--tint:#eee3cf;--tone:#856a42}
@@ -479,4 +498,3 @@ html:has(.notice[open]) { overflow:hidden }
 [data-tone="aetheris"]{--pale:#daeaf6;--tint:#daeaf6;--tone:#416e9d}
 [data-tone="aevum"]{--pale:#e1e5ef;--tint:#e1e5ef;--tone:#596780}
 [data-tone="orbit"]{--pale:#d9e9ec;--tint:#d9e9ec;--tone:#46727d}
-[data-tone="hub"]{--pale:#dcdff3;--tint:#dcdff3;--tone:#56618d}

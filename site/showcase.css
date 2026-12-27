@@ -439,3 +439,21 @@ html:has(.notice[open]) { overflow:hidden }
  .product:hover .product-art img { transform:scale(1.035) }
 }
 @keyframes notice-appear { from {opacity:0;transform:translateY(8px) scale(.986)} to {opacity:1;transform:none} }
+
+/* The free academy is the only product with an external destination. */
+.hub-link { text-decoration:none }
+.availability.available { color:#6bf3d2;gap:4px }
+.availability.available svg { width:15px;height:15px;color:inherit }
+html[data-theme=dark] .show-item .availability.available svg { color:inherit }
+html[data-theme=light] .availability.available { color:#096651 }
+html[data-theme=light] .show-item .availability.available { color:#096651 }
+.hub-link.route-status { background:#7ce9ce;border-color:transparent }
+.hub-link.route-status .available,html[data-theme=light] .hub-link.route-status .available { color:#092e2a }
+.hub-link.route-status:hover { background:#aaf6e4 }
+[data-layout=diamonds] .show-item[data-tone=hub]::before { border-color:#56d9bf80;background:linear-gradient(165deg,#55e6bf16,transparent) }
+[data-layout=diamonds] .hub-link .product-name { max-width:18ch;margin-inline:auto }
+@media(max-width:700px) {
+  .school .route-card { padding:22px clamp(14px,5vw,24px) }
+  .school .route-card .starts { gap:6px }
+  .school .route-card .topic-button { padding-inline:11px }
+}

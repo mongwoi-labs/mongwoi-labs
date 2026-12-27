@@ -1,7 +1,12 @@
 import {products} from './products.mjs';
 
-// Store feature labels only. Previews have no application destinations.
+// Only the free academy is published. Product records cannot supply destinations.
+const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
+const hubSections=['#paths','#library','#study-studio'];
 export const journeys = [
+  {id:'hub',goal:'Free academy',title:'Learn at your own pace',
+    text:'Choose a subject, find a free course or book, then set aside time to study. TOHKHHUI Learning Hub brings all three steps together.',
+    topics:['Choose a path','Resource library','Study studio']},
   {id:'origin', goal:'Explore ideas', title:'Think from first principles',
     text:'Start with a question. Work through a guided lesson, then see how it connects to another discipline.',
     topics:["Choose a course", "Explore knowledge", "Origin Frontier"]},
@@ -13,19 +18,25 @@ export const journeys = [
     topics:["Choose a track", "Mission lab", "Project Studio"]},
   {id:'lantern', goal:'Read books', title:'Read an open textbook',
     text:'Study a full edition online or keep its PDF. Save a reading position in your browser and return to it later.',
-    topics:["Browse books", "Open Data Structures", "Study Desk"]},
-  {id:'hub', goal:'Plan study', title:'Design your study path',
-    text:'Find a learning path, collect resources around one topic and start a focused session in the study studio.',
-    topics:["Choose a path", "Resource library", "Study studio"]}
+    topics:["Browse books", "Open Data Structures", "Study Desk"]}
 ];
 const byId = id=>products.find(p=>p.id===id);
 export const arrow = (diagonal=false)=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(diagonal?'M5 19 19 5M6 5h13v13':'M3 12h18m-7-7 7 7-7 7')+'"/></svg>';
 export const clock = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 export function showcase({u,esc}){
   // Declarative dialog commands also work without scripts in supporting browsers.
-  const status = '<span class="availability">'+clock+'Coming soon</span>';
-  const trigger = (p,body,cl='preview-button',label=p.name) =>
-    `<button type="button" class="${cl}" data-product="${p.id}" aria-label="${esc(label)} · Coming soon" aria-haspopup="dialog" commandfor="notice-${p.id}" command="show-modal">${body}</button>`;
+  const soon = '<span class="availability">'+clock+'Coming soon</span>';
+  const status = (p,action=false) => p.id==='hub'
+    ? '<span class="availability available">'+(action?'Open free academy':'Free academy')+arrow(true)+'</span>'
+    : soon;
+  const trigger = (p,body,cl='preview-button',label=p.name,topicIndex=null) => {
+    if(p.id==='hub'){
+      const section=topicIndex===null?'':hubSections[topicIndex];
+      if(section===undefined)throw Error('Unrecognized academy section');
+      return `<a href="${hubUrl}${section}" class="${cl} hub-link" rel="noopener noreferrer" aria-label="${esc(label)} · Open free academy">${body}</a>`;
+    }
+    return `<button type="button" class="${cl}" data-product="${p.id}" aria-label="${esc(label)} · Coming soon" aria-haspopup="dialog" commandfor="notice-${p.id}" command="show-modal">${body}</button>`;
+  };
   function notices(body){
     return products.filter(p=>body.includes('data-product="'+p.id+'"')).map(p=>
       `<dialog class="notice" id="notice-${p.id}" aria-labelledby="title-${p.id}" aria-describedby="info-${p.id}">
@@ -36,7 +47,7 @@ export function showcase({u,esc}){
             <form method="dialog"><button type="submit" aria-label="Close" class="dismiss"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form>
           </div>
           <div class="notice-copy">
-            <h2 id="title-${p.id}">${status}<span>${esc(p.name)}</span></h2>
+            <h2 id="title-${p.id}">${soon}<span>${esc(p.name)}</span></h2>
             <div id="info-${p.id}"><p>${esc(p.description)}</p><p>We’re preparing this product for release. Updates will appear here.</p></div>
             <form method="dialog"><button class="button" autofocus>Got it</button></form>
           </div>
@@ -67,15 +78,15 @@ export function showcase({u,esc}){
       <div class="project-view">
         <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </div>
-      <div class="show-title"><h3>${trigger(p,'<span class="product-name">'+esc(p.name)+'</span>'+status,'preview-button cover')}</h3></div>
+      <div class="show-title"><h3>${trigger(p,'<span class="product-name">'+esc(p.name)+'</span>'+status(p),'preview-button cover')}</h3></div>
       <p>${esc(p.description)}</p>
     </article>`;
   }
-  const order=['origin','german','praxis','lantern','hub','finalora'];
+  const order=['hub','origin','german','praxis','lantern','finalora'];
   const ordered=[...order.map(byId),...products.filter(p=>!order.includes(p.id))];
   const featured = `<section class="wrap highlights" aria-labelledby="featured">
     <div class="show-head">
-      <h2 id="featured">Product previews <sup>${products.length}</sup></h2>
+      <h2 id="featured">Our products <sup>${products.length}</sup></h2>
       <div class="display-mode" role="group" aria-label="Project layout" hidden>
         <button type="button" data-layout="diamonds" aria-controls="showcase" aria-pressed="true" aria-label="Gallery view" title="Gallery view">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1 5 5-5 5-5-5Zm0 12 5 5-5 5-5-5ZM6 7l5 5-5 5-5-5Zm12 0 5 5-5 5-5-5Z"/></svg>
@@ -89,7 +100,7 @@ export function showcase({u,esc}){
   </section>`;
   const start = p=>{
     const entry=journeys.find(item=>item.id===p.id);
-    return entry?`<div class="starts">${entry.topics.map(topic=>trigger(p,esc(topic),'topic-button',p.name+' · '+topic)).join('')}</div>`:'';
+    return entry?`<div class="starts">${entry.topics.map((topic,i)=>trigger(p,esc(topic),'topic-button',p.name+' · '+topic,i)).join('')}</div>`:'';
   };
   const academy = `<section class="wrap school">
     <p class="eyebrow">Mongwoi Labs™ Academy</p>
@@ -102,12 +113,12 @@ export function showcase({u,esc}){
       return `<article class="route-card" id="${id}">
         <div><p class="kicker">${esc(p.name)}</p>
           <h2>${title}</h2><p>${text}</p>${start(p)}
-          ${trigger(p,status,"preview-button route-status")}
+          ${trigger(p,status(p,true),"preview-button route-status")}
         </div>
         ${trigger(p,preview(p),"preview-image",p.name+" preview")}
       </article>`;
     }).join('')}
-    <p class="study-note">These learning paths are previews. Each product will open here when it’s ready.</p>
+    <p class="study-note">TOHKHHUI Learning Hub is free to use. The other learning tools are coming soon.</p>
   </section>`;
   return {hero,featured,academy,start,status,trigger,notices};
 }

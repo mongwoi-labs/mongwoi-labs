@@ -48,6 +48,18 @@ const releaseDetails = {
 };
 export const products = [
   {
+    "id": "hub",
+    "name": "TOHKHHUI Learning Hub",
+    "field": "Learning",
+    "line": "Plan a path through a new subject.",
+    "description": "Explore free courses and books, choose a learning path and plan your study sessions.",
+    "capabilities": "Topic pathways, a resource directory and a focused study studio.",
+    "limits": "External resources have their own terms and availability.",
+    "color": "#56618d",
+    "pale": "#dcdff3",
+    "art": "library"
+  },
+  {
     "id": "origin",
     "name": "Origin Thinkers Academy",
     "field": "Learning",
@@ -154,17 +166,5 @@ export const products = [
     "color": "#46727d",
     "pale": "#d9e9ec",
     "art": "orbit"
-  },
-  {
-    "id": "hub",
-    "name": "TOHKHHUI Learning Hub",
-    "field": "Learning",
-    "line": "Plan a path through a new subject.",
-    "description": "Turn a collection of resources into a personal study plan.",
-    "capabilities": "Topic pathways, a resource directory and a focused study studio.",
-    "limits": "External resources have their own terms and availability.",
-    "color": "#56618d",
-    "pale": "#dcdff3",
-    "art": "library"
   }
 ].map(p => ({ ...p, stage: releaseDetails[p.id][0], audience: releaseDetails[p.id][1], direction: releaseDetails[p.id][2] }));

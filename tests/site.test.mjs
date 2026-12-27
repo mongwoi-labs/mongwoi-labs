@@ -1,6 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import {products} from '../site/products.mjs';
 const base=(process.env.SITE_BASE??'').replace(/\/$/,'');
 import {journeys} from '../site/showcase.mjs';
+const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
+const sections=['#paths','#library','#study-studio'];
+const hubLinks=new Set([hubUrl,...sections.map(fragment=>hubUrl+fragment)]);
 const routes=['','academy/','products/','research/','ecosystem/','about/','collaborate/','privacy/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
   assert.equal(products.length,10);
@@ -19,7 +22,7 @@ test('catalogue controls have labels and progressive enhancement',async()=>{cons
 
 test('Founder cards use the new identity without a raster backdrop',async()=>{const home=await fs.readFile('dist/index.html','utf8'),about=await fs.readFile('dist/about/index.html','utf8'),fields=await fs.readFile('dist/ecosystem/index.html','utf8');assert.match(home,/Build for a world/);for(const page of [home,about]){assert.match(page,/class="name-card"/);assert.match(page,/The opportunity to learn should never depend on where we are born/);assert.doesNotMatch(page,/knowledge-horizon\.webp/);assert.doesNotMatch(page,/neural|knowledge network/i)}assert.match(fields,/Field directory/);assert.doesNotMatch(fields,/assets\/map\.svg|Thematic network/);await assert.rejects(fs.access('dist/assets/map.svg'));for(const file of ['hero.svg','horizon.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/<svg/);assert.doesNotMatch(svg,/neural|knowledge network/i)}});
 
-test('all fifteen Academy choices stay inside the preview',async()=>{
+test('only the three free academy choices link to the verified Hub sections',async()=>{
   const academy=await fs.readFile('dist/academy/index.html','utf8');
   assert.equal(new Set(journeys.map(j=>j.id)).size,5);
   let count=0;
@@ -27,8 +30,15 @@ test('all fifteen Academy choices stay inside the preview',async()=>{
     const detail=await fs.readFile('dist/products/'+id+'/index.html','utf8');
     assert.ok(academy.includes('aria-controls="'+id+'"'));
     assert.equal(topics.length,3);
-    for(const topic of topics){
-      for(const page of [academy,detail]) assert.ok(page.includes('commandfor="notice-'+id+'" command="show-modal">'+topic+'</button>'));
+    for(const [i,topic] of topics.entries()){
+      for(const page of [academy,detail]){
+        if(id==='hub'){
+          const links=[...page.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+          assert.deepEqual(links.filter(m=>m[2]===topic).map(m=>m[1]),[hubUrl+sections[i]]);
+        }else{
+          assert.ok(page.includes('commandfor="notice-'+id+'" command="show-modal">'+topic+'</button>'));
+        }
+      }
       count++;
     }
   }
@@ -46,36 +56,64 @@ test('portfolio previews and social card resolve in the export',async()=>{
   }
 });
 
-test('product screens and names share a local dialog, including bookmarked routes',async()=>{
+test('the Hub opens directly and all nine previews keep local dialogs, including bookmarks',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
   const directory=await fs.readFile('dist/products/index.html','utf8');
   const academy=await fs.readFile('dist/academy/index.html','utf8');
   const cards=home.match(/<article class="show-item".*?<\/article>/gs);
   assert.equal(cards.length,products.length);
+  assert.ok(cards[0].includes('data-tone="hub"'));
+  for(const html of [home,directory]){
+    assert.equal((html.match(/<dialog /g)||[]).length,9);
+    assert.equal((html.match(/class="availability available"/g)||[]).length,1);
+    assert.equal(html.split('href="'+hubUrl+'"').length,2);
+    assert.doesNotMatch(html,/All products are coming soon/i);
+  }
   for(const p of products){
     const card=cards.find(c=>c.includes('src="'+base+'/assets/previews/'+p.id+'.webp"'));
     assert.ok(card,p.name);
-    assert.doesNotMatch(card,/<a\s/);
+    if(p.id==='hub'){
+      assert.ok(card.includes('href="'+hubUrl+'"'));
+      assert.match(card,/Free academy/);
+      assert.doesNotMatch(card,/Coming soon|commandfor/);
+    }else{
+      assert.doesNotMatch(card,/<a\s/);
+      assert.ok(card.includes('commandfor="notice-'+p.id+'"'));
+    }
     const detail=await fs.readFile('dist/products/'+p.id+'/index.html','utf8');
     assert.match(detail,/content="noindex, follow"/);
     const pages=[home,directory,detail];
     if(journeys.some(j=>j.id===p.id)) pages.push(academy);
     for(const page of pages){
-      assert.ok(page.includes('commandfor="notice-'+p.id+'"'),p.name);
-      assert.ok(page.includes('id="notice-'+p.id+'"'),p.name);
-      assert.ok(page.includes('Coming soon'),p.name);
+      if(p.id==='hub'){
+        assert.ok(page.includes('href="'+hubUrl+'"'));
+        assert.doesNotMatch(page,/notice-hub|data-product="hub"/);
+        assert.match(page,/Free academy|Open free academy/);
+      }else{
+        assert.ok(page.includes('commandfor="notice-'+p.id+'"'),p.name);
+        assert.ok(page.includes('id="notice-'+p.id+'"'),p.name);
+        assert.ok(page.includes('Coming soon'),p.name);
+      }
       assert.doesNotMatch(page,/<figure><a /);
     }
   }
 });
 
-test('only the approved internal routes and professional contact may be linked',async()=>{
+test('only approved internal routes, the free Hub and professional contact may be linked',async()=>{
   const allowed=new Set(['','products/','academy/','research/','ecosystem/','about/','collaborate/','privacy/'].map(r=>base+'/'+r));
   for(const route of [...routes,'404/']){
     const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
-    assert.doesNotMatch(h,/<(?:iframe|embed|object|base)\b|http-equiv="refresh"|(?:formaction|action|data-url|onclick|target|download)=|github\.com|(?:tahdaikhhui|mongwoi-labs)\.github\.io\/(?!mongwoi-labs\/)/i);
+    const withoutHubLinks=h.replace(/<a href="([^"]+)"[^>]*>/g,(tag,dest)=>{
+      if(!hubLinks.has(dest))return tag;
+      assert.match(tag,/class="[^"]*hub-link"/);
+      assert.match(tag,/rel="noopener noreferrer"/);
+      assert.match(tag,/aria-label="TOHKHHUI Learning Hub[^"]*Open free academy"/);
+      return '';
+    });
+    assert.doesNotMatch(h,/notice-hub|data-product="hub"|undefined|\[object Object\]/);
+    assert.doesNotMatch(withoutHubLinks,/<(?:iframe|embed|object|base)\b|http-equiv="refresh"|(?:formaction|action|data-url|onclick|target|download)=|github\.com|(?:tahdaikhhui|mongwoi-labs)\.github\.io\/(?!mongwoi-labs\/)/i);
     for(const [,dest] of h.matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)){
-      if(dest==='#main'||(route==='collaborate/'&&dest==='https://bd.linkedin.com/in/m0ng'))continue;
+      if(hubLinks.has(dest)||dest==='#main'||(route==='collaborate/'&&dest==='https://bd.linkedin.com/in/m0ng'))continue;
       assert.ok(allowed.has(dest.split('?')[0]),route+' unexpected navigation '+dest);
     }
     assert.equal((h.match(/<a\s/g)||[]).length,(h.match(/<a\b[^>]*\shref="/gi)||[]).length);
@@ -84,6 +122,7 @@ test('only the approved internal routes and professional contact may be linked',
     assert.match(h,/name="referrer" content="no-referrer"/);
     assert.equal((h.match(/integrity="sha384-/g)||[]).length,2);
   }
+  assert.deepEqual(await fs.readFile('dist/404/index.html'),await fs.readFile('dist/404.html'));
   assert.doesNotMatch(await fs.readFile('dist/assets/site.js','utf8'),/window\.open\(|location\.(?:assign|replace)\(|(?:location|location\.href)\s*=(?!=)|https?:\/\/|github\.io/i);
   const map=await fs.readFile('dist/sitemap.xml','utf8');
   assert.doesNotMatch(map,/\/products\/[a-z]/);
