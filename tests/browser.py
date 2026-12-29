@@ -64,6 +64,10 @@ with tempfile.TemporaryDirectory() as tmp:
    page.locator(".plinth img").evaluate_all("imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}))")
    play=page.get_by_role("button",name="Play animation")
    expect(play).to_be_visible()
+   # The mountain backdrop stays dark in both themes.
+   for theme in ["light","dark"]:
+    page.get_by_role("button",name="Switch to "+theme+" theme").click()
+    expect(page.locator(".knowledge-horizon .button.outline")).to_have_css("color","rgb(247, 251, 255)")
    canvas=page.locator(".vista .sky")
    before=canvas.evaluate("e=>e.toDataURL()")
    play.click()
@@ -81,16 +85,16 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator("#showcase a")).to_have_attribute("href",hub_url)
    expect(page.locator("#showcase button[data-product]")).to_have_count(9)
    expect(cards.first).to_contain_text("Free academy")
-   for width,columns in [(320,2),(390,2),(600,2),(768,3),(1024,4),(1440,5),(1920,5)]:
+   for width,columns in [(320,2),(390,2),(600,3),(768,4),(1024,6),(1440,6),(1920,6)]:
     page.set_viewport_size({"width":width,"height":900})
     sizes=cards.evaluate_all("cards=>cards.map(card=>card.getBoundingClientRect().top)")
     assert sizes.count(sizes[0])==columns,(width,sizes)
     assert len(set(sizes))==(len(sizes)+columns-1)//columns
     hero=page.locator(".passage").bounding_box()
-    assert 530 <= hero["height"] <= (1050 if width<=700 else 920),(width,hero)
+    assert 210 <= hero["height"] <= (440 if width<=700 else 370),(width,hero)
     assert abs(page.locator(".vista").bounding_box()["width"]-width)<=2
     assert page.locator(".vista .sky").evaluate("el=>el.width>0 && el.height>0")
-    assert page.locator(".plinth img").first.bounding_box()["width"] <= width/columns and 1.58 < page.locator(".plinth img").first.bounding_box()["width"]/page.locator(".plinth img").first.bounding_box()["height"] < 1.62
+    assert page.locator(".plinth img").first.bounding_box()["width"] < min(175, width/columns)
    expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("button",name="List view with descriptions").click()
    expect(page.locator(".show-item p:visible")).to_have_count(10)
@@ -208,6 +212,10 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator(".name-card")).to_be_visible()
    expect(page.locator(".name-card h2")).to_contain_text("Mongwoiching")
    page.screenshot(path=str(evidence/"horizon-dark-mobile.png"),full_page=True)
+   page.get_by_role("link",name="Discover my story").click()
+   expect(page.locator("#story .journey h2")).to_be_in_viewport()
+   expect(page.locator("#story .journey h2")).to_have_text("My story")
+   page.goto(url)
    page.set_viewport_size({"width":1440,"height":900})
    page.locator("#main-nav").get_by_role("link",name="Why we build").click()
    expect(page).to_have_url(url+"why-we-build/")

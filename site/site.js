@@ -7,7 +7,7 @@ if(theme){
   const sync=()=>{
     const dark=root.dataset.theme==='dark';
     theme.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
-    document.querySelector('meta[name=theme-color]').content=dark?'#080f15':'#f6f3ec';
+    document.querySelector('meta[name=theme-color]').content=dark?'#060e21':'#faf9f6';
     const icon=dark
       ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'
       : '<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>';
@@ -94,10 +94,10 @@ if(goals){
 // Tilt each display about its centre without moving the pointer target.
 for (const link of document.querySelectorAll('.show-item')) {
   link.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = link.getBoundingClientRect();
-    link.style.setProperty('--rx', (0.5 - (event.clientY-box.top)/box.height)*24+'deg');
-    link.style.setProperty('--ry', ((event.clientX-box.left)/box.width-0.5)*32+'deg');
+    link.style.setProperty('--rx', (0.5 - (event.clientY-box.top)/box.height)*12+'deg');
+    link.style.setProperty('--ry', ((event.clientX-box.left)/box.width-0.5)*16+'deg');
   });
 }
 

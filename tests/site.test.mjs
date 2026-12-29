@@ -41,7 +41,7 @@ test('product repositories are not linked; limitations are explicit',async()=>{f
 test('accessibility and motion safeguards',async()=>{const css=await fs.readFile('dist/assets/style.css','utf8');assert.match(css,/prefers-reduced-motion/);assert.match(css,/focus-visible/);assert.match(await fs.readFile('dist/index.html','utf8'),/Skip to content/)});
 test('catalogue controls have labels and progressive enhancement',async()=>{const h=await fs.readFile('dist/products/index.html','utf8');assert.match(h,/label for="product-search"/);assert.match(h,/data-view="list"/);assert.match(h,/class="empty-state" hidden/);assert.match(h,/data-search=/);assert.match(h,/aria-controls="main-nav"/)});
 
-test('Founder cards use the new identity without a raster backdrop',async()=>{const home=await fs.readFile('dist/index.html','utf8'),about=await fs.readFile('dist/about/index.html','utf8'),fields=await fs.readFile('dist/ecosystem/index.html','utf8');assert.match(home,/Tools for people/);for(const page of [home,about]){assert.match(page,/class="name-card"/);assert.match(page,/The opportunity to learn should never depend on where we are born/);assert.doesNotMatch(page,/knowledge-horizon\.webp/);assert.doesNotMatch(page,/neural|knowledge network/i)}assert.match(fields,/Field directory/);assert.doesNotMatch(fields,/assets\/map\.svg|Thematic network/);await assert.rejects(fs.access('dist/assets/map.svg'));for(const file of ['hero.svg','horizon.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/<svg/);assert.doesNotMatch(svg,/neural|knowledge network/i)}});
+test('Founder cards use the new identity without a raster backdrop',async()=>{const home=await fs.readFile('dist/index.html','utf8'),about=await fs.readFile('dist/about/index.html','utf8'),fields=await fs.readFile('dist/ecosystem/index.html','utf8');assert.match(home,/Build for a world/);for(const page of [home,about]){assert.match(page,/class="name-card"/);assert.match(page,/The opportunity to learn should never depend on where we are born/);assert.doesNotMatch(page,/knowledge-horizon\.webp/);assert.doesNotMatch(page,/neural|knowledge network/i)}assert.match(fields,/Field directory/);assert.doesNotMatch(fields,/assets\/map\.svg|Thematic network/);await assert.rejects(fs.access('dist/assets/map.svg'));for(const file of ['hero.svg','horizon.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/<svg/);assert.doesNotMatch(svg,/neural|knowledge network/i)}});
 
 test('only the three free academy choices link to the verified Hub sections',async()=>{
   const academy=await fs.readFile('dist/academy/index.html','utf8');
@@ -69,7 +69,7 @@ test('portfolio previews and social card resolve in the export',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
   assert.ok(home.includes(base+'/assets/summit.webp'));
   assert.match(home,/class="passage knowledge-horizon"/);
-  assert.match(home,/class="vista"[^>]*>\s*<div class="terrain">\s*<img[^>]*>\s*<canvas/);
+  assert.match(home,/class="vista"[^>]*>\s*<canvas/);
   assert.doesNotMatch(await fs.readFile('dist/assets/style.css','utf8'),/knowledge-horizon[.]webp/);
   for (const file of ['passage.webp','profile-card.jpg','summit.webp','hills.webp',...products.map(p=>'previews/'+p.id+'.webp')]){
     const data=await fs.stat('dist/assets/'+file);
@@ -87,7 +87,7 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
   for(const html of [home,directory]){
     assert.equal((html.match(/<dialog /g)||[]).length,9);
     assert.equal((html.match(/class="availability available"/g)||[]).length,1);
-    assert.equal(html.split('href="'+hubUrl+'"').length-1,html===home?4:1);
+    assert.equal(html.split('href="'+hubUrl+'"').length-1,html===home?2:1);
     assert.doesNotMatch(html,/All products are coming soon/i);
   }
   for(const p of products){
@@ -121,7 +121,7 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
 });
 
 test('only approved internal routes, the free Hub and professional contact may be linked',async()=>{
-  const allowed=new Set(['','products/','academy/','why-we-build/','ecosystem/','about/','collaborate/','privacy/'].map(r=>base+'/'+r));
+  const allowed=new Set(['','products/','academy/','why-we-build/','ecosystem/','about/','about/#story','collaborate/','privacy/'].map(r=>base+'/'+r));
   for(const route of [...routes,'404/']){
     const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
     const withoutHubLinks=h.replace(/<a href="([^"]+)"[^>]*>/g,(tag,dest)=>{
@@ -167,7 +167,7 @@ test('all routes share the archived trademark and procedural landscape',async()=
   assert.match(await fs.readFile('dist/assets/valley.svg','utf8'),/<path /);
 });
 
-test('brand and search metadata with standard text selection',async()=>{const h=await fs.readFile('dist/index.html','utf8');assert.match(h,/Independent technology studio/);assert.match(h,/application\/ld\+json/);assert.match(h,/twitter:card/);assert.doesNotMatch(await fs.readFile('dist/assets/style.css','utf8'),/user-select:\s*none/);assert.doesNotMatch(await fs.readFile('dist/assets/site.js','utf8'),/selectstart|contextmenu/)});
+test('brand and search metadata with standard text selection',async()=>{const h=await fs.readFile('dist/index.html','utf8');assert.match(h,/Human-centered innovation &amp; purposeful technology/);assert.match(h,/application\/ld\+json/);assert.match(h,/twitter:card/);assert.doesNotMatch(await fs.readFile('dist/assets/style.css','utf8'),/user-select:\s*none/);assert.doesNotMatch(await fs.readFile('dist/assets/site.js','utf8'),/selectstart|contextmenu/)});
 
 test('resource integrity matches the compiled code and fallback stylesheet',async()=>{
   const {createHash}=await import('node:crypto');
@@ -214,14 +214,19 @@ test('each export matches the regenerated branch assets',async()=>{
   }
 });
 
-test('First Light keeps one launch destination, static terrain and an accessible directory',async()=>{
+test('Valley keeps one launch destination, procedural artwork and an accessible directory',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
-  assert.match(home,/<h1>Tools for people<br>who teach<br><em>themselves\.<\/em><\/h1>/);
-  assert.match(home,/Build for a world without limits\./);
+  assert.match(home,/<h1>Build for a world<br><em>without limits\.<\/em><\/h1>/);
+  assert.ok(home.indexOf('id="showcase"')<home.indexOf('class="wrap spotlight"'));
   const opening=home.split('<main')[1].split('</section>')[0];
   assert.ok(opening.includes('href="'+hubUrl+'"'));
   assert.ok(opening.includes('href="'+base+'/products/"'));
-  assert.match(opening,/fetchpriority="high"[^>]+hills\.webp[^>]+summit\.webp/);
+  assert.match(opening,/<canvas class="sky"/);
+  assert.doesNotMatch(home.split('<body>')[1],/summit\.webp|hills\.webp/);
+  const about=await fs.readFile('dist/about/index.html','utf8');
+  assert.match(about,/class="architect-card"/);
+  assert.match(about,/When you’re learning on your own, how do you know what to try next/);
+  assert.match(about,/assets\/profile\.jpg/);
   for(const path of sections)assert.equal(home.split('href="'+hubUrl+path+'"').length,2);
   const fields=await fs.readFile('dist/ecosystem/index.html','utf8');
   for(const group of new Set(products.map(p=>p.field))){
