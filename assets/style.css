@@ -250,7 +250,8 @@ h2{font-weight:480}
 html[data-theme=dark]{--bg:#071a2a;--surface:#10293e;--accent:#ffc979;--line:#294154}
 .mast .brand svg,.mast .brand-name span{color:var(--accent)}
 .knowledge-horizon .button:not(.outline){background:linear-gradient(115deg,#ffe1ab,#ffbd62);border-color:#ffd896;box-shadow:0 5px 24px #fba73829;color:#091d2f}
-.knowledge-horizon .button.outline{background:#061d31ab;backdrop-filter:blur(10px);border-color:#ffffff9e}
+.knowledge-horizon .button.outline{color:#f7fbff;background:#061d31ab;backdrop-filter:blur(10px);border-color:#ffffff9e}
+.passage.knowledge-horizon .button.outline:is(:hover,:focus-visible){background:#163753;color:#fff;border-color:#fff}
 .knowledge-horizon .button:hover{background:white;color:#071e32}
 .highlights{padding-block:42px 55px}
 .show-head{margin-bottom:32px}

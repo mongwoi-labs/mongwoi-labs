@@ -64,6 +64,10 @@ with tempfile.TemporaryDirectory() as tmp:
    page.locator(".plinth img").evaluate_all("imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}))")
    play=page.get_by_role("button",name="Play animation")
    expect(play).to_be_visible()
+   # The mountain backdrop stays dark in both themes.
+   for theme in ["light","dark"]:
+    page.get_by_role("button",name="Switch to "+theme+" theme").click()
+    expect(page.locator(".knowledge-horizon .button.outline")).to_have_css("color","rgb(247, 251, 255)")
    canvas=page.locator(".vista .sky")
    before=canvas.evaluate("e=>e.toDataURL()")
    play.click()
