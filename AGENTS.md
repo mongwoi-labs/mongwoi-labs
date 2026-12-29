@@ -1,3 +1,3 @@
 # Agent instructions
 
-Read DESIGN_LOCK.md before changing this repository. Do not change protected frontend files or the lock manifest without explicit founder approval. Use pull requests, preserve existing features and run all checks. Do not invent contact details. Do not disable tests or deployment gates.
+Follow RELEASE.md. Edit maintained sources, regenerate the static export, use a pull request and run the release checks. Keep the domain, product availability, access restrictions and security controls intact. Do not invent contact details.

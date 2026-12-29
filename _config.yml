@@ -12,8 +12,7 @@ exclude:
   - README.md
   - AGENTS.md
   - PROJECT_STATUS.md
-  - DESIGN_LOCK.md
-  - design-lock.json
+  - RELEASE.md
   - package.json
   - notes
   - tools

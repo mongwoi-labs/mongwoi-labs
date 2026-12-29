@@ -147,7 +147,7 @@ export const products = [
     "id": "aevum",
     "name": "Aevum Cipher",
     "field": "Security",
-    "line": "Privacy beyond time.",
+    "line": "Experimental practice with test data.",
     "description": "Browser-local experimental practice with hybrid post-quantum cryptography.",
     "capabilities": "Experimental text and file encryption with documented design.",
     "limits": "Not independently audited; use test data only.",

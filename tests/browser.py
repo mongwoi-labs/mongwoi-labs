@@ -36,11 +36,11 @@ with tempfile.TemporaryDirectory() as tmp:
     assert page.url==before and len(page.context.pages)==1
    page.on("pageerror",lambda e:errors.append(str(e)))
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
-   for route in ["","academy/","products/","why-we-build/","research/","ecosystem/","about/","collaborate/","privacy/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   for route in ["","academy/","products/","why-we-build/","research/","ecosystem/","about/","collaborate/","privacy/","404/","404.html"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     response=page.goto(url+route)
     assert response.status==200,route
     expect(page.locator("main h1")).to_be_visible()
-    for width in [320,390,600,768,1024,1265,1440,1920]:
+    for width in [320,390,430,600,768,1024,1265,1440,1920]:
      page.set_viewport_size({"width":width,"height":900})
      deadline=monotonic()+10
      while not page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp:
    page.locator(".plinth img").evaluate_all("imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}))")
    play=page.get_by_role("button",name="Play animation")
    expect(play).to_be_visible()
-   canvas=page.locator(".vista canvas")
+   canvas=page.locator(".vista .sky")
    before=canvas.evaluate("e=>e.toDataURL()")
    play.click()
    # Poll the real frames from the driver. Older Playwright's wait_for_function
@@ -81,16 +81,16 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator("#showcase a")).to_have_attribute("href",hub_url)
    expect(page.locator("#showcase button[data-product]")).to_have_count(9)
    expect(cards.first).to_contain_text("Free academy")
-   for width,columns in [(320,2),(390,2),(600,3),(768,4),(1024,6),(1440,6),(1920,6)]:
+   for width,columns in [(320,2),(390,2),(600,2),(768,3),(1024,4),(1440,5),(1920,5)]:
     page.set_viewport_size({"width":width,"height":900})
     sizes=cards.evaluate_all("cards=>cards.map(card=>card.getBoundingClientRect().top)")
     assert sizes.count(sizes[0])==columns,(width,sizes)
     assert len(set(sizes))==(len(sizes)+columns-1)//columns
     hero=page.locator(".passage").bounding_box()
-    assert 210 <= hero["height"] <= (440 if width<=700 else 350),(width,hero)
+    assert 530 <= hero["height"] <= (1050 if width<=700 else 920),(width,hero)
     assert abs(page.locator(".vista").bounding_box()["width"]-width)<=2
-    assert page.locator(".vista canvas").evaluate("el=>el.width>0 && el.height>0")
-    assert page.locator(".plinth img").first.bounding_box()["width"]<175
+    assert page.locator(".vista .sky").evaluate("el=>el.width>0 && el.height>0")
+    assert page.locator(".plinth img").first.bounding_box()["width"] <= width/columns and 1.58 < page.locator(".plinth img").first.bounding_box()["width"]/page.locator(".plinth img").first.bounding_box()["height"] < 1.62
    expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("button",name="List view with descriptions").click()
    expect(page.locator(".show-item p:visible")).to_have_count(10)
@@ -157,7 +157,7 @@ with tempfile.TemporaryDirectory() as tmp:
     outbound.append((r.request.url,r.request.headers.get("referer")))
     r.fulfill(status=200,content_type="text/html",body="<title>Test destination</title>")
    free.route(hub_url+"*",record_hub)
-   for route,selector in [("",".show-item[data-tone=hub] img"),("products/",".product[data-tone=hub] img"),("academy/","#hub .route-status"),("products/hub/",".detail .route-status")]:
+   for route,selector in [("",".passage a.hub-link"),("",".show-item[data-tone=hub] img"),("products/",".product[data-tone=hub] img"),("academy/","#hub .route-status"),("products/hub/",".detail .route-status")]:
     free.goto(url+route)
     link=free.locator(selector).first
     if selector.endswith("img"):
@@ -169,7 +169,7 @@ with tempfile.TemporaryDirectory() as tmp:
      free.keyboard.press("Enter")
     expect(free).to_have_url(hub_url)
     assert len(free.context.pages)==1
-   assert outbound==[(hub_url,None)]*4,outbound
+   assert outbound==[(hub_url,None)]*5,outbound
    free.close()
    for route in ["products/","why-we-build/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
     page.goto(url+route)
