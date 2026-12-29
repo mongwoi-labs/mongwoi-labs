@@ -68,7 +68,7 @@ jobs:
           for i in $(seq 1 12); do
             if test "$(curl -fsSL "${SITE_URL%/}/release.txt?revision=$GITHUB_SHA" || true)" = "$GITHUB_SHA"; then
               curl -fsSL "${SITE_URL%/}/" -o /tmp/mongwoi-home.html
-              grep -q 'Tools for people' /tmp/mongwoi-home.html
+              grep -q '<h1>Build for a world' /tmp/mongwoi-home.html
               grep -q 'href="/assets/style.css?' /tmp/mongwoi-home.html
               grep -q 'src="/assets/site.js?' /tmp/mongwoi-home.html
               curl -fsSL "${SITE_URL%/}/assets/style.css?revision=$GITHUB_SHA" -o /tmp/mongwoi-style.css
