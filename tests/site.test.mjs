@@ -149,7 +149,7 @@ test('only approved internal routes, the free Hub and professional contact may b
   assert.doesNotMatch(map,/\/products\/[a-z]/);
   assert.equal((map.match(/<loc>/g)||[]).length,8);
 });
-test('trademark branding is consistent across pages and assets',async()=>{for(const route of routes){const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');assert.match(h,/class="brand-tm">™<\/sup>/);assert.match(h,/<title>[^<]*Mongwoi Labs™<\/title>/);assert.doesNotMatch(h,/Mongwoi Labs®/)}for(const file of ['logo-tm.svg','banner-tm.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/™/);assert.doesNotMatch(svg,/®/)}});
+test('trademark branding is consistent across pages and assets',async()=>{for(const route of routes){const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');assert.match(h,/class="brand-tm">™<\/sup>/);assert.match(h,route?/<title>[^<]+ · Mongwoi Labs™<\/title>/:/<title>Mongwoi Labs™ \| [^<]+<\/title>/);assert.doesNotMatch(h,/Mongwoi Labs®/)}for(const file of ['logo-tm.svg','banner-tm.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/™/);assert.doesNotMatch(svg,/®/)}});
 
 test('About uses broad academic background and current founder identity',async()=>{const about=await fs.readFile('dist/about/index.html','utf8');assert.match(about,/arts and humanities/);assert.match(about,/Bachelor of Arts/);assert.match(about,/Founder &amp; Chief Product Architect/);assert.match(about,/first university graduate in both my family and my village/);assert.doesNotMatch(about,/Pali language|University of Chittagong/i)});
 
@@ -239,6 +239,74 @@ test('every export retains the restrictive browser policy',async()=>{
     const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
     const policy=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
     assert.ok(policy,route);
-    assert.match(policy[1],/^default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'sha384-[A-Za-z0-9+/]{64}'; script-src 'self'; connect-src 'none'$/,route);
+    const [sources,connections]=policy[1].split('; connect-src ');
+    assert.equal(connections,base?"'none'":'https://mongwoilabs.me/robots.txt');
+    assert.equal(policy[1],sources+'; connect-src '+connections);
+    assert.match(sources,/^default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'sha384-[A-Za-z0-9+/]{64}'; script-src 'self'$/,route);
+  }
+});
+
+test('the sitemap, crawl rules and canonical public URLs agree',async()=>{
+  const origin=(base==='/mongwoi-labs'?'https://mongwoi-labs.github.io':'https://mongwoilabs.me')+base+'/';
+  const pages=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/'];
+  const robots=await fs.readFile('dist/robots.txt','utf8');
+  assert.equal(robots.trim(),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml');
+  const map=await fs.readFile('dist/sitemap.xml','utf8');
+  assert.deepEqual([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort(),pages.map(r=>origin+r).sort());
+  const titles=new Set(), descriptions=new Set();
+  for(const route of [...routes,'404/']){
+    const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
+    const meta=key=>{
+      const tags=[...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)">/g)].filter(m=>m[1]===key);
+      assert.equal(tags.length,1,route+key);
+      return tags[0][2];
+    };
+    const canonical=origin+(route==='research/'?'why-we-build/':route);
+    assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1],canonical);
+    assert.equal(meta('og:url'),canonical);
+    assert.equal(meta('robots'),pages.includes(route)?'index, follow, max-image-preview:large':'noindex, follow');
+    const title=html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.equal(meta('og:title'),title);
+    assert.equal(meta('twitter:title'),title);
+    assert.equal(meta('og:description'),meta('description'));
+    assert.equal(meta('twitter:description'),meta('description'));
+    assert.equal(meta('og:image:alt'),meta('twitter:image:alt'));
+    assert.ok(meta('og:image').startsWith(origin+'assets/'));
+    await fs.access(path.join('dist',meta('og:image').slice(origin.length)));
+    if(pages.includes(route)){
+      titles.add(title);
+      descriptions.add(meta('description'));
+    }
+  }
+  assert.equal(titles.size,pages.length);
+  assert.equal(descriptions.size,pages.length);
+});
+
+test('structured data describes the visible organization, navigation and learning directory',async()=>{
+  for(const route of routes){
+    const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
+    const canonical=html.match(/rel="canonical" href="([^"]+)"/)[1];
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+    const find=type=>graph.find(n=>n['@type']===type);
+    const site=find('WebSite'),org=find('Organization'),founder=find('Person');
+    assert.equal(site.name,'Mongwoi Labs');
+    assert.equal(org.name,site.name);
+    assert.equal(org.url,site.url);
+    assert.equal(site.publisher['@id'],org['@id']);
+    assert.equal(org.founder['@id'],founder['@id']);
+    assert.equal(founder.name,'Mongwoiching Marma');
+    const page=graph.find(n=>n['@id']===canonical+'#webpage');
+    assert.equal(page.url,canonical);
+    assert.equal(page.isPartOf['@id'],site['@id']);
+    if(route && !route.startsWith('products/')) {
+      const crumbs=find('BreadcrumbList');
+      assert.equal(crumbs['@id'],page.breadcrumb['@id']);
+      assert.deepEqual(crumbs.itemListElement.map(n=>n.item),[site.url,canonical]);
+    }
+    if(route==='products/')assert.deepEqual(page.mainEntity.itemListElement.map(n=>n.name),products.map(p=>p.name));
+    if(route==='academy/'){
+      assert.equal(page.about.name,'TOHKHHUI Learning Hub');
+      assert.equal(page.about.isAccessibleForFree,true);
+    }
   }
 });
