@@ -55,21 +55,22 @@ export function showcase({u,esc}){
       </dialog>`).join('');
   }
   const preview = p=>`<span class="screen" data-tone="${p.id}"><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" loading="lazy" width="1040" height="641"></span>`;
+  const hub=byId('hub');
+  const launch=trigger(hub,'Open the free academy '+arrow(true),'button','TOHKHHUI Learning Hub · Open the free academy');
   const hero = `<section class="passage knowledge-horizon">
     <div class="vista" aria-hidden="true">
-      <canvas aria-hidden="true"></canvas>
-    </div>
-    <div class="wrap">
-      <div class="passage-copy">
-        <p class="eyebrow">Human-centered innovation &amp; purposeful technology</p>
-        <h1>Build for a world<br><em>without limits.</em></h1>
-        <p class="intro-line">Learn a language, explore science or build practical skills with the tools we’re creating.</p>
-        <div class="actions">
-          <a class="button" href="${u('academy/')}">Explore Academy ${arrow()}</a>
-          <a class="button outline" href="${u('products/')}">All products ${arrow()}</a>
-        </div>
+      <div class="terrain">
+        <img width="1536" height="1024" fetchpriority="high" alt="" srcset="${u('assets/hills.webp')} 840w, ${u('assets/summit.webp')} 1536w" sizes="(max-width:700px) 95vw, 84vw" src="${u('assets/summit.webp')}">
+        <canvas class="relief"></canvas>
       </div>
+      <canvas class="sky"></canvas>
     </div>
+    <div class="wrap"><div class="passage-copy">
+      <p class="eyebrow"><svg viewBox="0 0 36 22" width="36" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1 17h34M8 21h20M9 17a9 9 0 1 1 18 0M18 1v3M7 5l2 2M29 5l-2 2M1 12l3 1m28 0 3-1"/></svg>Independent technology studio</p>
+      <h1>Tools for people<br>who teach<br><em>themselves.</em></h1>
+      <p class="intro-line">Mongwoi Labs builds software for independent learning and creative work. Start with our free academy, choose a path and build something of your own.</p>
+      <div class="actions">${launch}<a class="button outline" href="${u('products/')}">Explore our products ${arrow()}</a></div>
+    </div></div>
     <button class="motion" hidden type="button" aria-label="Pause animation"></button>
   </section>`;
 
@@ -78,7 +79,7 @@ export function showcase({u,esc}){
       <div class="project-view">
         <span class="plinth"><span class="deck" aria-hidden="true"></span><img src="${u('assets/previews/'+p.id+'.webp')}" alt="" width="520" height="321" loading="lazy"></span>
       </div>
-      <div class="show-title"><h3>${trigger(p,'<span class="product-name">'+esc(p.name)+'</span>'+status(p),'preview-button cover')}</h3></div>
+      <div class="show-title"><h3>${trigger(p,'<span class="product-name">'+esc(p.name)+'</span> '+status(p),'preview-button cover',p.name+(p.id==='hub'?' Free academy':''))}</h3></div>
       <p>${esc(p.description)}</p>
     </article>`;
   }
@@ -102,9 +103,19 @@ export function showcase({u,esc}){
     const entry=journeys.find(item=>item.id===p.id);
     return entry?`<div class="starts">${entry.topics.map((topic,i)=>trigger(p,esc(topic),'topic-button',p.name+' · '+topic,i)).join('')}</div>`:'';
   };
+  const spotlight=`<section class="wrap spotlight">
+    <div><p class="kicker">Free academy</p><h2>TOHKHHUI<br><em>Learning Hub</em></h2>
+      <p>Education Without Boundaries.</p>
+      <p>Choose a subject, find a free book or course, then plan your next study session.</p>
+      ${start(hub)}<a class="text-link" href="${u('academy/')}">Explore Academy ${arrow()}</a>
+    </div>
+    ${trigger(hub,'<img width="1140" height="760" src="'+u('assets/previews/hub.webp')+'" alt="TOHKHHUI Learning Hub with the geometric wolf and learning path controls">','exhibit')}
+  </section>`;
+  const invitation=`<section class="wrap invite"><p class="kicker">Build for a world without limits.</p><h2>What would you like to <em>learn?</em></h2><div class="actions">${launch}<a href="${u('collaborate/')}" class="button outline">Collaborate ${arrow()}</a></div></section>`;
   const academy = `<section class="wrap school">
     <p class="eyebrow">Mongwoi Labs™ Academy</p>
     <h1>What will you <em>learn?</em></h1>
+    <p class="lede">Choose a goal to see what you can use today and what’s coming soon.</p>
     <div class="goals" role="group" aria-label="Learning goal" hidden>
       ${journeys.map(({id,goal})=>`<button type="button" data-goal="${id}" aria-controls="${id}">${goal}</button>`).join('')}
     </div>
@@ -120,5 +131,5 @@ export function showcase({u,esc}){
     }).join('')}
     <p class="study-note">TOHKHHUI Learning Hub is free to use. The other learning tools are coming soon.</p>
   </section>`;
-  return {hero,featured,academy,start,status,trigger,notices};
+  return {hero,spotlight,invitation,featured,academy,start,status,trigger,notices};
 }

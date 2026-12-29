@@ -7,6 +7,7 @@ if(theme){
   const sync=()=>{
     const dark=root.dataset.theme==='dark';
     theme.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
+    document.querySelector('meta[name=theme-color]').content=dark?'#080f15':'#f6f3ec';
     const icon=dark
       ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'
       : '<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>';
@@ -17,6 +18,7 @@ if(theme){
 }
 const menu=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
 if(menu&&nav){
+  document.querySelector('.menu-fallback')?.remove();
   const mq=matchMedia('(max-width:700px)');
   const setOpen=open=>{nav.hidden=mq.matches&&!open;menu.setAttribute('aria-expanded',String(open));menu.querySelector('span').textContent=open?'−':'+'};
   const sync=()=>{menu.hidden=!mq.matches;setOpen(!mq.matches)};
@@ -30,20 +32,22 @@ if(filters&&tools){
   filters.hidden=false;tools.hidden=false;
   const directory=document.getElementById('directory'),cards=[...directory.querySelectorAll('[data-group]')],count=document.getElementById('count'),search=document.getElementById('product-search'),reset=document.querySelector('.reset-filters'),empty=document.querySelector('.empty-state'),buttons=[...filters.querySelectorAll('[data-filter]')];
   let field='all';
-  const params=new URLSearchParams(location.search);
+  const restore=()=>{
+  const params=new URLSearchParams(location.search);field='all';
   if(buttons.some(b=>b.dataset.filter===params.get('field')))field=params.get('field');
-  search.value=params.get('q')||'';
-  const render=()=>{
+  search.value=params.get('q')||'';};restore();
+  const render=(push=false)=>{
     const query=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.filter===field));
     let n=0;
     for(const c of cards){c.hidden=!(field==='all'||c.dataset.group===field)||!query.every(q=>c.dataset.search.includes(q));if(!c.hidden)n++}
     count.textContent=n+' project'+(n===1?'':'s');empty.hidden=n!==0;reset.hidden=field==='all'&&!query.length;
-    try{const url=new URL(location.href);if(field==='all')url.searchParams.delete('field');else url.searchParams.set('field',field);if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');history.replaceState(null,'',url)}catch{}
+    try{const url=new URL(location.href);if(field==='all')url.searchParams.delete('field');else url.searchParams.set('field',field);if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');if(url.href!==location.href)history[push?'pushState':'replaceState'](null,'',url)}catch{}
   };
-  filters.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){field=b.dataset.filter;render()}});
-  search.addEventListener('input',render);
-  const clear=()=>{field='all';search.value='';render();search.focus()};
+  filters.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){field=b.dataset.filter;render(true)}});
+  search.addEventListener('input',()=>render());
+  addEventListener('popstate',()=>{restore();render()});
+  const clear=()=>{field='all';search.value='';render(true);search.focus()};
   reset.addEventListener('click',clear);document.querySelector('.reset-empty').addEventListener('click',clear);
   const views=[...tools.querySelectorAll('[data-view]')];let mode='grid';try{if(localStorage.getItem('mongwoi:catalog:v2')==='list')mode='list'}catch{}
   const view=m=>{directory.dataset.view=m;for(const b of views)b.setAttribute('aria-pressed',String(b.dataset.view===m));try{localStorage.setItem('mongwoi:catalog:v2',m)}catch{}};
@@ -96,9 +100,6 @@ for (const link of document.querySelectorAll('.show-item')) {
     link.style.setProperty('--ry', ((event.clientX-box.left)/box.width-0.5)*32+'deg');
   });
 }
-
-// Discourage ordinary copying; preserve editable controls and keyboard navigation.
-(()=>{const editable=e=>e.target instanceof Element&&!!e.target.closest('input,textarea,[contenteditable=true]');for(const type of ['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(type,e=>{if(!editable(e))e.preventDefault()});document.addEventListener('keydown',e=>{if(!editable(e)&&(e.ctrlKey||e.metaKey)&&['a','c','x'].includes(e.key.toLowerCase()))e.preventDefault()});})();
 
 // Product controls have no destinations. Keep the visitor on this exact page.
 (() => {
