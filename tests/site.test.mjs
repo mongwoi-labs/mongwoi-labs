@@ -182,7 +182,7 @@ test('resource integrity matches the compiled code and fallback stylesheet',asyn
     assert.ok(page.includes('integrity="'+js+'"'),route);
   }
 });
-test('each export matches the approved branch assets',async()=>{
+test('each export matches the regenerated branch assets',async()=>{
   if(base){
     for(const file of ['assets/style.css','assets/site.js','assets/valley.svg']){
       assert.ok((await fs.readFile('dist/'+file)).equals(await fs.readFile(file)),file);
@@ -200,7 +200,7 @@ test('each export matches the approved branch assets',async()=>{
   };
   const excluded=list('exclude');
   const included=new Set(list('include'));
-  for(const item of ['README.md','notes','site','tests','tools','design-lock.json','assets/profile']){
+  for(const item of ['README.md','notes','site','tests','tools','RELEASE.md','AGENTS.md','assets/profile']){
     assert.ok(excluded.includes(item) && !included.has(item),'Must exclude '+item);
   }
   // GitHub Pages' Jekyll 3 matcher treats "site" as a prefix of "sitemap.xml".
@@ -231,5 +231,14 @@ test('First Light keeps one launch destination, static terrain and an accessible
   for (const page of ['404.html','404/index.html']){
     const html=await fs.readFile('dist/'+page,'utf8');
     for(const route of ['','academy/','products/'])assert.ok(html.split('<main')[1].split('</main>')[0].includes('href="'+base+'/'+route+'"'));
+  }
+});
+
+test('every export retains the restrictive browser policy',async()=>{
+  for(const route of [...routes,'404/']){
+    const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
+    const policy=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+    assert.ok(policy,route);
+    assert.match(policy[1],/^default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'sha384-[A-Za-z0-9+/]{64}'; script-src 'self'; connect-src 'none'$/,route);
   }
 });
