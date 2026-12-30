@@ -1,6 +1,6 @@
 import {products} from './products.mjs';
 
-// Only the free academy is published. Product records cannot supply destinations.
+// The free academy and AGORA are published. Product records cannot supply destinations.
 const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
 const hubSections=['#paths','#library','#study-studio'];
 export const journeys = [
@@ -28,8 +28,9 @@ export function showcase({u,esc}){
   const soon = '<span class="availability">'+clock+'Coming soon</span>';
   const status = (p,action=false) => p.id==='hub'
     ? '<span class="availability available">'+(action?'Open free academy':'Free academy')+arrow(true)+'</span>'
-    : soon;
+    : p.id==='agora' ? '<span class="availability available">Get 2.0 '+arrow()+'</span>' : soon;
   const trigger = (p,body,cl='preview-button',label=p.name,topicIndex=null) => {
+    if(p.id==='agora') return `<a href="${u('products/agora/')}" class="${cl} agora-link" aria-label="AGORA Get 2.0 · Open workspace and downloads">${body}</a>`;
     if(p.id==='hub'){
       const section=topicIndex===null?'':hubSections[topicIndex];
       if(section===undefined)throw Error('Unrecognized academy section');
@@ -84,7 +85,7 @@ export function showcase({u,esc}){
       <p>${esc(p.description)}</p>
     </article>`;
   }
-  const order=['hub','origin','german','praxis','lantern','finalora'];
+  const order=['hub','agora','origin','german','praxis','lantern','finalora'];
   const ordered=[...order.map(byId),...products.filter(p=>!order.includes(p.id))];
   const featured = `<section class="wrap highlights" aria-labelledby="featured">
     <div class="show-head">

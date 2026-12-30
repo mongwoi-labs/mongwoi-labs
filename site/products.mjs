@@ -1,4 +1,5 @@
 const releaseDetails = {
+  "agora": ["AI workspace", "People managing several AI assistants", "Make local models more accessible on mobile devices."],
   "hub": ["Study planner", "Independent learners choosing a field of study", "Extend the links between study paths and practical assignments."],
   "origin": [
     "Education platform",
@@ -58,6 +59,18 @@ export const products = [
     "color": "#56618d",
     "pale": "#dcdff3",
     "art": "library"
+  },
+  {
+    "id": "agora",
+    "name": "AGORA",
+    "field": "Creation",
+    "line": "Beyond Intelligence. Toward Wisdom.",
+    "description": "Give AI agents a shared brief, compare answers and hand work from one role to another.",
+    "capabilities": "Local models, agent teams, notes, prompts, Android APK, desktop downloads and offline workspace.",
+    "limits": "External assistants need manual submission. Provider accounts and limits apply.",
+    "color": "#6758a4",
+    "pale": "#e5dcff",
+    "art": "orbit"
   },
   {
     "id": "origin",

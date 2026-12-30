@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert page.url==before and len(page.context.pages)==1
    page.on("pageerror",lambda e:errors.append(str(e)))
    evidence=Path("evidence");evidence.mkdir(exist_ok=True)
-   for route in ["","academy/","products/","why-we-build/","research/","ecosystem/","about/","collaborate/","privacy/","404/","404.html"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   for route in ["","academy/","products/","why-we-build/","research/","ecosystem/","about/","collaborate/","privacy/","404/","404.html"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub","agora"]]:
     response=page.goto(url+route)
     assert response.status==200,route
     expect(page.locator("main h1")).to_be_visible()
@@ -80,9 +80,9 @@ with tempfile.TemporaryDirectory() as tmp:
    page.get_by_role("button",name="Pause animation").click()
    expect(play).to_be_visible()
    cards=page.locator("#showcase .show-item:visible")
-   expect(cards).to_have_count(10)
-   expect(page.locator("#showcase a")).to_have_count(1)
-   expect(page.locator("#showcase a")).to_have_attribute("href",hub_url)
+   expect(cards).to_have_count(11)
+   expect(page.locator("#showcase a.hub-link")).to_have_count(1)
+   expect(page.locator("#showcase a.hub-link")).to_have_attribute("href",hub_url)
    expect(page.locator("#showcase button[data-product]")).to_have_count(9)
    expect(cards.first).to_contain_text("Free academy")
    for width,columns in [(320,2),(390,2),(600,3),(768,4),(1024,6),(1440,6),(1920,6)]:
@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert page.locator(".plinth img").first.bounding_box()["width"] < min(175, width/columns)
    expect(page.locator(".show-item p:visible")).to_have_count(0)
    page.get_by_role("button",name="List view with descriptions").click()
-   expect(page.locator(".show-item p:visible")).to_have_count(10)
+   expect(page.locator(".show-item p:visible")).to_have_count(11)
    page.set_viewport_size({"width":320,"height":900})
    page.reload()
    expect(page.locator("#showcase")).to_have_attribute("data-layout","rows")
@@ -148,11 +148,11 @@ with tempfile.TemporaryDirectory() as tmp:
    plain.goto(url+"academy/")
    expect(plain.locator(".route-card:visible")).to_have_count(5)
    plain.goto(url)
-   expect(plain.locator("#showcase .show-item:visible")).to_have_count(10)
-   expect(plain.locator("#showcase a")).to_have_count(1)
-   expect(plain.locator("#showcase a")).to_have_attribute("href",hub_url)
+   expect(plain.locator("#showcase .show-item:visible")).to_have_count(11)
+   expect(plain.locator("#showcase a.hub-link")).to_have_count(1)
+   expect(plain.locator("#showcase a.hub-link")).to_have_attribute("href",hub_url)
    expect(plain.locator("#showcase button[data-product]")).to_have_count(9)
-   expect(plain.locator("#showcase .availability")).to_have_count(10)
+   expect(plain.locator("#showcase .availability")).to_have_count(11)
    plain.close()
    # Verify real pointer and keyboard navigation without relying on a third party in CI.
    free=b.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
@@ -175,14 +175,26 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(free.context.pages)==1
    assert outbound==[(hub_url,None)]*5,outbound
    free.close()
-   for route in ["products/","why-we-build/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub"]]:
+   for route in ["products/","why-we-build/","research/","ecosystem/"]+["products/"+x+"/" for x in ["origin","german","praxis","finalora","lantern","everhold","aetheris","aevum","orbit","hub","agora"]]:
     page.goto(url+route)
     if route=="ecosystem/":
      for row in page.locator(".map-list details").all():row.locator("summary").click()
     for button in page.locator('button[data-product]').all():dialog_check(button,"escape")
    page.goto(url+"products/")
-   expect(page.locator("#directory a")).to_have_count(1)
-   expect(page.locator("#directory a")).to_have_attribute("href",hub_url)
+   expect(page.locator("#directory a.agora-link")).to_have_count(1)
+   page.get_by_role("searchbox").fill("Android APK")
+   expect(page.locator("#count")).to_have_text("1 project")
+   page.locator("#directory a.agora-link").click()
+   expect(page).to_have_url(url+"products/agora/")
+   expect(page.locator(".ag-primary").first).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/")
+   page.locator('a[href="#install"]').click()
+   expect(page.locator("#install h2")).to_be_in_viewport()
+   with page.expect_download() as event:
+    page.locator("a[download]").click()
+   assert event.value.suggested_filename=="AGORA-2.0.0-Android.apk"
+   page.goto(url+"products/")
+   expect(page.locator("#directory a.hub-link")).to_have_count(1)
+   expect(page.locator("#directory a.hub-link")).to_have_attribute("href",hub_url)
    expect(page.locator("#directory button[data-product]")).to_have_count(9)
    page.get_by_role("button",name="List",exact=True).click()
    dialog_check(page.locator('#directory [data-product]').first,"Got it")
@@ -190,13 +202,13 @@ with tempfile.TemporaryDirectory() as tmp:
    page.goto(url+"products/?field=Learning")
    expect(page.locator("#count")).to_have_text("4 projects")
    page.get_by_role("button",name="All projects").click()
-   expect(page.locator("#count")).to_have_text("10 projects")
+   expect(page.locator("#count")).to_have_text("11 projects")
    page.get_by_role("searchbox").fill("finalora")
    expect(page.locator("#count")).to_have_text("1 project")
    page.get_by_role("searchbox").fill("not-a-project")
    expect(page.get_by_text("No matching projects.")).to_be_visible()
    page.get_by_role("button",name="Show all projects").click()
-   expect(page.locator("#count")).to_have_text("10 projects")
+   expect(page.locator("#count")).to_have_text("11 projects")
    page.get_by_role("button",name="List",exact=True).click()
    expect(page.locator("#directory")).to_have_attribute("data-view","list")
    page.reload()
@@ -234,7 +246,7 @@ with tempfile.TemporaryDirectory() as tmp:
    safe.route("**/assets/style.css*",lambda r:r.abort())
    safe.goto(url)
    expect(safe.locator("main h1")).to_be_visible()
-   expect(safe.locator("#showcase a")).to_have_attribute("href",hub_url)
+   expect(safe.locator("#showcase a.hub-link")).to_have_attribute("href",hub_url)
    safe.locator("#showcase [data-product]").first.click()
    expect(safe.locator("dialog[open]")).to_contain_text("Coming soon")
    assert safe.url==url
