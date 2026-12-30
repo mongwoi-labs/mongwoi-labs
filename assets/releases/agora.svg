@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AGORA">
+  <rect width="64" height="64" rx="16" fill="#080A12"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#D6B77A" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="11" fill="none" stroke="#987AFF" stroke-width="1.6"/>
+  <circle cx="32" cy="32" r="5.5" fill="#50E5C2"/>
+  <g fill="#D6B77A">
+    <rect x="14" y="46" width="2.2" height="8" rx="1"/>
+    <rect x="22" y="46" width="2.2" height="8" rx="1"/>
+    <rect x="30.9" y="46" width="2.2" height="8" rx="1"/>
+    <rect x="39.8" y="46" width="2.2" height="8" rx="1"/>
+    <rect x="47.8" y="46" width="2.2" height="8" rx="1"/>
+  </g>
+</svg>

@@ -4,9 +4,13 @@ import {journeys} from '../site/showcase.mjs';
 const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
 const sections=['#paths','#library','#study-studio'];
 const hubLinks=new Set([hubUrl,...sections.map(fragment=>hubUrl+fragment)]);
+const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v2.0.0/';
+const apk=base+'/assets/releases/AGORA-2.0.0-Android.apk';
+const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/',apk,'#install',
+  ...['AGORA-2.0.0-Windows-x64-Setup.exe','AGORA-2.0.0-Mac-Apple-Silicon.zip','AGORA-2.0.0-Mac-Intel.zip','SHA256SUMS.txt'].map(f=>binaries+f)]);
 const routes=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/','research/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
-  assert.equal(products.length,10);
+  assert.equal(products.length,11);
   assert.equal(new Set(products.map(p=>p.id)).size,products.length);
   for(const p of products){
     assert.match(p.id,/^[a-z]+$/);
@@ -37,7 +41,7 @@ test('purpose, menu, search snippets and bookmarks use the product mission',asyn
   assert.ok(sitemap.includes('/why-we-build/</loc>'));
   assert.doesNotMatch(sitemap,/research/i);
 });
-test('product repositories are not linked; limitations are explicit',async()=>{for(const p of products){const h=await fs.readFile('dist/products/'+p.id+'/index.html','utf8');assert.match(h,/What to know/);assert.doesNotMatch(h,/github\.com\/mongwoi-labs\//i);assert.match(h,/Who it is for/);assert.match(h,/Next direction/);assert.match(h,/Project preview/)}});
+test('product repositories are not linked; limitations are explicit',async()=>{for(const p of products.filter(item=>item.id!=='agora')){const h=await fs.readFile('dist/products/'+p.id+'/index.html','utf8');assert.match(h,/What to know/);assert.doesNotMatch(h,/github\.com\/mongwoi-labs\//i);assert.match(h,/Who it is for/);assert.match(h,/Next direction/);assert.match(h,/Project preview/)}});
 test('accessibility and motion safeguards',async()=>{const css=await fs.readFile('dist/assets/style.css','utf8');assert.match(css,/prefers-reduced-motion/);assert.match(css,/focus-visible/);assert.match(await fs.readFile('dist/index.html','utf8'),/Skip to content/)});
 test('catalogue controls have labels and progressive enhancement',async()=>{const h=await fs.readFile('dist/products/index.html','utf8');assert.match(h,/label for="product-search"/);assert.match(h,/data-view="list"/);assert.match(h,/class="empty-state" hidden/);assert.match(h,/data-search=/);assert.match(h,/aria-controls="main-nav"/)});
 
@@ -86,13 +90,26 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
   assert.ok(cards[0].includes('data-tone="hub"'));
   for(const html of [home,directory]){
     assert.equal((html.match(/<dialog /g)||[]).length,9);
-    assert.equal((html.match(/class="availability available"/g)||[]).length,1);
+    assert.equal((html.match(/class="availability available"/g)||[]).length,2);
     assert.equal(html.split('href="'+hubUrl+'"').length-1,html===home?2:1);
     assert.doesNotMatch(html,/All products are coming soon/i);
   }
   for(const p of products){
     const card=cards.find(c=>c.includes('src="'+base+'/assets/previews/'+p.id+'.webp"'));
     assert.ok(card,p.name);
+    if(p.id==='agora'){
+      for(const list of [card,directory]) assert.ok(list.includes('href="'+base+'/products/agora/"'));
+      assert.doesNotMatch(card,/Coming soon|commandfor/);
+      const content=await fs.readFile('dist/products/agora/index.html','utf8');
+      for(const href of agoraLinks) assert.ok(content.includes('href="'+href+'"'),href);
+      assert.match(content,/Windows is unsigned/);
+      assert.match(content,/lack Apple notarization/);
+      const {createHash}=await import('node:crypto');
+      const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
+      assert.equal(hash,'bbd05d8eb304c8b877bccfcc22a41b86db3eb6e1f0f151e6b6895481ea74d7c6');
+      assert.ok(content.includes(hash));
+      continue;
+    }
     if(p.id==='hub'){
       assert.ok(card.includes('href="'+hubUrl+'"'));
       assert.match(card,/Free academy/);
@@ -120,11 +137,16 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
   }
 });
 
-test('only approved internal routes, the free Hub and professional contact may be linked',async()=>{
-  const allowed=new Set(['','products/','academy/','why-we-build/','ecosystem/','about/','about/#story','collaborate/','privacy/'].map(r=>base+'/'+r));
+test('only approved internal routes, the free Hub, AGORA downloads and professional contact may be linked',async()=>{
+  const allowed=new Set(['','products/','products/agora/','academy/','why-we-build/','ecosystem/','about/','about/#story','collaborate/','privacy/'].map(r=>base+'/'+r));
   for(const route of [...routes,'404/']){
     const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
     const withoutHubLinks=h.replace(/<a href="([^"]+)"[^>]*>/g,(tag,dest)=>{
+      if(route==='products/agora/' && agoraLinks.has(dest)){
+        if(dest===apk) assert.ok(tag.endsWith(' download>'));
+        else assert.doesNotMatch(tag,/download=|target=|onclick=/i);
+        return '';
+      }
       if(!hubLinks.has(dest))return tag;
       assert.match(tag,/class="[^"]*hub-link"/);
       assert.match(tag,/rel="noopener noreferrer"/);
@@ -134,7 +156,7 @@ test('only approved internal routes, the free Hub and professional contact may b
     assert.doesNotMatch(h,/notice-hub|data-product="hub"|undefined|\[object Object\]/);
     assert.doesNotMatch(withoutHubLinks,/<(?:iframe|embed|object|base)\b|http-equiv="refresh"|(?:formaction|action|data-url|onclick|target|download)=|github\.com|(?:tahdaikhhui|mongwoi-labs)\.github\.io\/(?!mongwoi-labs\/)/i);
     for(const [,dest] of h.matchAll(/<a\b[^>]*\shref="([^"]*)"/gi)){
-      if(hubLinks.has(dest)||dest==='#main'||(route==='collaborate/'&&dest==='https://bd.linkedin.com/in/m0ng'))continue;
+      if((route==='products/agora/'&&agoraLinks.has(dest))||hubLinks.has(dest)||dest==='#main'||(route==='collaborate/'&&dest==='https://bd.linkedin.com/in/m0ng'))continue;
       assert.ok(allowed.has(dest.split('?')[0]),route+' unexpected navigation '+dest);
     }
     assert.equal((h.match(/<a\s/g)||[]).length,(h.match(/<a\b[^>]*\shref="/gi)||[]).length);
@@ -146,8 +168,8 @@ test('only approved internal routes, the free Hub and professional contact may b
   assert.deepEqual(await fs.readFile('dist/404/index.html'),await fs.readFile('dist/404.html'));
   assert.doesNotMatch(await fs.readFile('dist/assets/site.js','utf8'),/window\.open\(|location\.(?:assign|replace)\(|(?:location|location\.href)\s*=(?!=)|https?:\/\/|github\.io/i);
   const map=await fs.readFile('dist/sitemap.xml','utf8');
-  assert.doesNotMatch(map,/\/products\/[a-z]/);
-  assert.equal((map.match(/<loc>/g)||[]).length,8);
+  assert.doesNotMatch(map,/\/products\/(?!agora\/)[a-z]/);
+  assert.equal((map.match(/<loc>/g)||[]).length,9);
 });
 test('trademark branding is consistent across pages and assets',async()=>{for(const route of routes){const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');assert.match(h,/class="brand-tm">™<\/sup>/);assert.match(h,route?/<title>[^<]+ · Mongwoi Labs™<\/title>/:/<title>Mongwoi Labs™ \| [^<]+<\/title>/);assert.doesNotMatch(h,/Mongwoi Labs®/)}for(const file of ['logo-tm.svg','banner-tm.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/™/);assert.doesNotMatch(svg,/®/)}});
 
@@ -214,7 +236,7 @@ test('each export matches the regenerated branch assets',async()=>{
   }
 });
 
-test('Valley keeps one launch destination, procedural artwork and an accessible directory',async()=>{
+test('Valley keeps the academy launch in its hero, procedural artwork and an accessible directory',async()=>{
   const home=await fs.readFile('dist/index.html','utf8');
   assert.match(home,/<h1>Build for a world<br><em>without limits\.<\/em><\/h1>/);
   assert.ok(home.indexOf('id="showcase"')<home.indexOf('class="wrap spotlight"'));
@@ -253,7 +275,7 @@ test('every export retains the restrictive browser policy',async()=>{
 
 test('the sitemap, crawl rules and canonical public URLs agree',async()=>{
   const origin=(base==='/mongwoi-labs'?'https://mongwoi-labs.github.io':'https://mongwoilabs.me')+base+'/';
-  const pages=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/'];
+  const pages=['','academy/','products/','products/agora/','why-we-build/','ecosystem/','about/','collaborate/','privacy/'];
   const robots=await fs.readFile('dist/robots.txt','utf8');
   assert.equal(robots.trim(),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml');
   const map=await fs.readFile('dist/sitemap.xml','utf8');
