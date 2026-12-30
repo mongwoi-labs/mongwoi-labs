@@ -2,7 +2,7 @@ import {arrow} from './showcase.mjs';
 const app = 'https://mongwoi-labs.github.io/AGORA/';
 const releases = 'https://github.com/mongwoi-labs/AGORA/releases/download/v2.0.0/';
 const apk = 'assets/releases/AGORA-2.0.0-Android.apk';
-const digest = '459fec2a155eb57075be8c57b14da9f38310e8fa209898ae012629050df41154';
+const digest = 'bbd05d8eb304c8b877bccfcc22a41b86db3eb6e1f0f151e6b6895481ea74d7c6';
 const download = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
 
 export function agoraPage(u) {
@@ -29,8 +29,8 @@ export function agoraPage(u) {
         <a href="${releases}SHA256SUMS.txt" rel="noopener noreferrer">Verify downloads ${arrow(true)}</a>
       </div>
       <div class="ag-platforms">
-        <article><h3>Android</h3><p>Android 8 or later with a current WebView. The workspace is bundled for offline use.</p>
-          <a href="${u(apk)}" download>${download} Download APK · 3.6 MB</a></article>
+        <article><h3>Android</h3><p>Android 8 or later. Manage projects, hand off tasks and compare replies offline.</p>
+          <a href="${u(apk)}" download>${download} Download APK · 58 KB</a></article>
         <article><h3>Windows</h3><p>64-bit installer for Intel and AMD PCs. Run Setup to install the desktop app.</p>
           ${binary('Windows-x64-Setup.exe','Windows x64')}</article>
         <article><h3>Mac</h3><p>Check About This Mac to choose the right download for your processor.</p>
@@ -41,6 +41,7 @@ export function agoraPage(u) {
       <p class="ag-caution">Desktop downloads are evaluation builds. Windows is unsigned. Mac builds are ad hoc signed and lack Apple notarization. If your device blocks installation, use the web app and keep security protections on.</p>
       <details><summary>Installing and checking the Android APK</summary>
         <p>Download the developer-signed APK above. Open it from Downloads and confirm the installation if your device permits it. This is a direct release outside Google Play. If Android blocks it, use the web app. Keep Play Protect enabled.</p>
+        <p>The native app stores projects on your phone. Choose More to export a board and New project on the web to import it. Use the web or desktop edition for local models, prompts and notes.</p>
         <p>Package <code>me.mongwoilabs.agora</code> · Version 2.0.0</p>
         <p>APK SHA-256 <code>${digest}</code></p>
       </details>
@@ -57,7 +58,7 @@ export function agoraPage(u) {
     </section>
     <section class="wrap ag-info" aria-label="Using AGORA">
       <details open><summary>How do agents run?</summary>
-        <p>Load a compatible GGUF model to run tasks locally. Small models can run two jobs at once on suitable hardware. No model is included. For services like Claude and Manus, copy your assignment, submit it in the provider’s own interface and paste the reply back. Sign-in and provider limits apply.</p></details>
+        <p>In the web or desktop edition, load a compatible GGUF model to run tasks locally. Small models can run two jobs at once on suitable hardware. No model is included. For services like Claude and Manus, copy your assignment, submit it in the provider’s own interface and paste the reply back. Sign-in and provider limits apply.</p></details>
       <details><summary>Can I use multiple accounts?</summary>
         <p>The desktop app supports up to four panels with separate temporary sessions. Provider sign-in support varies. Browser tabs can share a login. On Android, external services open outside AGORA after you confirm.</p></details>
       <details><summary>How do I move between devices?</summary>
