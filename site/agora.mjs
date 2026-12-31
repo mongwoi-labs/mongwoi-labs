@@ -2,7 +2,7 @@ import {arrow} from './showcase.mjs';
 const app = 'https://mongwoi-labs.github.io/AGORA/';
 const releases = 'https://github.com/mongwoi-labs/AGORA/releases/download/v2.1.0/';
 const apk = 'assets/releases/AGORA-2.1.0-Android.apk';
-const digest = 'b3ede04c4d1cdd5f8512a9dc04703c26d3c8c81f23635524fb194881bf319f70';
+const digest = 'f8e3fea3951a0c26d832f6686a3792ee515ff1df1b3ba721f2ed1d3f4c23470f';
 const download = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
 
 export function agoraPage(u) {

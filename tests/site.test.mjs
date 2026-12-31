@@ -109,7 +109,7 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       assert.match(content,/lack Apple notarization/);
       const {createHash}=await import('node:crypto');
       const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
-      assert.equal(hash,'b3ede04c4d1cdd5f8512a9dc04703c26d3c8c81f23635524fb194881bf319f70');
+      assert.equal(hash,'f8e3fea3951a0c26d832f6686a3792ee515ff1df1b3ba721f2ed1d3f4c23470f');
       assert.ok(content.includes(hash));
       continue;
     }
