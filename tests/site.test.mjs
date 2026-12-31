@@ -4,10 +4,10 @@ import {journeys} from '../site/showcase.mjs';
 const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
 const sections=['#paths','#library','#study-studio'];
 const hubLinks=new Set([hubUrl,...sections.map(fragment=>hubUrl+fragment)]);
-const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v2.0.0/';
-const apk=base+'/assets/releases/AGORA-2.0.0-Android.apk';
+const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v2.1.0/';
+const apk=base+'/assets/releases/AGORA-2.1.0-Android.apk';
 const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/',apk,'#install',
-  ...['AGORA-2.0.0-Windows-x64-Setup.exe','AGORA-2.0.0-Mac-Apple-Silicon.zip','AGORA-2.0.0-Mac-Intel.zip','SHA256SUMS.txt'].map(f=>binaries+f)]);
+  ...['AGORA-2.1.0-Windows-x64-Setup.exe','AGORA-2.1.0-Mac-Apple-Silicon.zip','AGORA-2.1.0-Mac-Intel.zip','SHA256SUMS.txt'].map(f=>binaries+f)]);
 const routes=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/','research/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
   assert.equal(products.length,11);
@@ -102,11 +102,14 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       assert.doesNotMatch(card,/Coming soon|commandfor/);
       const content=await fs.readFile('dist/products/agora/index.html','utf8');
       for(const href of agoraLinks) assert.ok(content.includes('href="'+href+'"'),href);
+      assert.match(content,/Your AI team\.<br><em>One workspace\./);
+      assert.match(content,/51 prompts across 17 topics/);
+      assert.match(content,/Android System WebView/);
       assert.match(content,/Windows is unsigned/);
       assert.match(content,/lack Apple notarization/);
       const {createHash}=await import('node:crypto');
       const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
-      assert.equal(hash,'bbd05d8eb304c8b877bccfcc22a41b86db3eb6e1f0f151e6b6895481ea74d7c6');
+      assert.equal(hash,'b3ede04c4d1cdd5f8512a9dc04703c26d3c8c81f23635524fb194881bf319f70');
       assert.ok(content.includes(hash));
       continue;
     }
