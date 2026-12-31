@@ -191,7 +191,7 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator("#install h2")).to_be_in_viewport()
    with page.expect_download() as event:
     page.locator("a[download]").click()
-   assert event.value.suggested_filename=="AGORA-2.0.0-Android.apk"
+   assert event.value.suggested_filename=="AGORA-2.1.0-Android.apk"
    page.goto(url+"products/")
    expect(page.locator("#directory a.hub-link")).to_have_count(1)
    expect(page.locator("#directory a.hub-link")).to_have_attribute("href",hub_url)
