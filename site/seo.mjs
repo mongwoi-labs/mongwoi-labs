@@ -1,4 +1,4 @@
-import {apk, edition, version} from './agora-release.mjs';
+import {apk, published, version} from './agora-release.mjs';
 // Public metadata is built at export time. Browsers and crawlers receive the
 // same HTML, including the complete navigation and product availability.
 import {products} from './products.mjs';
@@ -9,7 +9,7 @@ const founderName='Mongwoiching Marma';
 const sections={
   'academy/':['Academy','CollectionPage'],
   'products/':['Products','CollectionPage'],
-  'products/agora/':[`AGORA ${edition}`,'ItemPage'],
+  'products/agora/':[`AGORA ${version}`,'ItemPage'],
   'why-we-build/':['Why we build','AboutPage'],
   'ecosystem/':['Disciplines','CollectionPage'],
   'about/':['About','AboutPage'],
@@ -64,7 +64,7 @@ export function metadata({route,title,desc,indexable,origin,u,esc}) {
     ]});
   }
   if(route==='products/agora/') page.mainEntity={
-    '@type':'SoftwareApplication',name:'AGORA',softwareVersion:version,
+    '@type':'SoftwareApplication',name:'AGORA',softwareVersion:version,datePublished:published,
     applicationCategory:'ProductivityApplication',operatingSystem:'Web, Android, Windows, macOS',
     isAccessibleForFree:true,provider:organization,url:canonical,description:desc,
     downloadUrl:absolute(apk)

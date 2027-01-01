@@ -4,17 +4,43 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
 permissions:
   contents: read
 concurrency:
   group: mongwoi-labs-pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            site
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check for a newer stable AGORA release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/sync-agora.mjs --plan
   validate:
+    needs: release
+    if: needs.release.outputs.version != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Check Pages domain, release marker and file safety
         run: python3 tools/check-release.py
       - uses: actions/setup-node@v4
@@ -23,6 +49,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check the committed fallback before staging any release
+        run: |
+          npm run build
+          npm test
+      - name: Verify AGORA files and stage a new release only in the Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          node tools/sync-agora.mjs "$VERSION"
+          if ! git diff --quiet -- site/agora-release.json; then
+            npm run build
+            node tools/snapshot.mjs --write
+          fi
       - name: Check legacy project-path export
         env:
           SITE_BASE: /mongwoi-labs
@@ -50,7 +90,7 @@ jobs:
           path: dist
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: validate
+    needs: [release, validate]
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -64,6 +104,7 @@ jobs:
       - name: Verify actual deployed revision
         env:
           SITE_URL: https://mongwoilabs.me
+          VERSION: ${{ needs.release.outputs.version }}
         run: |
           for i in $(seq 1 12); do
             if test "$(curl -fsSL "${SITE_URL%/}/release.txt?revision=$GITHUB_SHA" || true)" = "$GITHUB_SHA"; then
@@ -77,7 +118,15 @@ jobs:
               test -s /tmp/mongwoi-script.js
               curl -fsSL "${SITE_URL%/}/products/" -o /tmp/mongwoi-products.html
               grep -q 'class="catalog-tools"' /tmp/mongwoi-products.html
-              exit 0
+              if curl -fsSL "${SITE_URL%/}/products/agora/?version=$VERSION&run=$GITHUB_RUN_ID" -o /tmp/mongwoi-agora.html &&
+                 grep -Fq "Get AGORA <em>$VERSION</em>" /tmp/mongwoi-agora.html &&
+                 grep -Fq "/releases/download/v$VERSION/AGORA-$VERSION-Windows-x64-Setup.exe" /tmp/mongwoi-agora.html &&
+                 grep -Fq "/assets/releases/AGORA-$VERSION-Android.apk" /tmp/mongwoi-agora.html; then
+                curl -fsSL --retry 3 "${SITE_URL%/}/assets/releases/AGORA-$VERSION-Android.apk" -o /tmp/agora.apk
+                sha=$(sha256sum /tmp/agora.apk | cut -d' ' -f1)
+                grep -Fq "APK SHA-256 <code>$sha</code>" /tmp/mongwoi-agora.html
+                exit 0
+              fi
             fi
             sleep 5
           done

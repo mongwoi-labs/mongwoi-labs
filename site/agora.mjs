@@ -1,17 +1,17 @@
 import {arrow} from './showcase.mjs';
-import {app, apk, digest, edition, releases, version} from './agora-release.mjs';
+import {app, apk, dateLabel, files, published, version} from './agora-release.mjs';
 const download = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
 
 export function agoraPage(u) {
   const workspace = '<a href="'+app+'" class="ag-primary" rel="noopener noreferrer">Open workspace '+arrow(true)+'</a>';
-  const binary = (suffix, title) => '<a href="'+releases+'AGORA-'+version+'-'+suffix+'" rel="noopener noreferrer">'+download+title+'</a>';
+  const binary = (file, title) => '<a href="'+file.url+'" rel="noopener noreferrer">'+download+title+' · '+file.size+'</a>';
   return `<article class="ag-product">
     <section class="ag-horizon">
       <div class="wrap ag-frame">
         <div class="ag-intro">
-          <div class="ag-signature"><img src="${u('assets/releases/agora.svg')}" width="42" height="42" alt="">AGORA <span>${edition}</span></div>
+          <div class="ag-signature"><img src="${u('assets/releases/agora.svg')}" width="42" height="42" alt="">AGORA <span>${version}</span></div>
           <h1>Your AI team.<br><em>One dashboard.</em></h1>
-          <p>Give each agent a job. Run tasks in parallel or pass work from one agent to the next. Track each agent’s share of completed runs.</p>
+          <p>Organize up to 12 AI tabs on Android and desktop. Give each agent a task, pass drafts between them and keep their answers in one project.</p>
           <div class="ag-choices">${workspace}<a href="#install" class="ag-secondary">${download} Downloads</a></div>
           <p class="ag-small">Free and open source · No AGORA account required</p>
         </div>
@@ -22,34 +22,35 @@ export function agoraPage(u) {
       </div>
     </section>
     <section id="install" tabindex="-1" class="wrap ag-install" aria-labelledby="ag-downloads">
+      <p class="kicker">Released <time datetime="${published}">${dateLabel}</time></p>
       <div class="ag-heading"><h2 id="ag-downloads">Get AGORA <em>${version}</em></h2>
-        <a href="${releases}SHA256SUMS.txt" rel="noopener noreferrer">Verify downloads ${arrow(true)}</a>
+        <a href="${files.checksums.url}" rel="noopener noreferrer">Verify downloads ${arrow(true)}</a>
       </div>
       <div class="ag-platforms">
-        <article><h3>Android</h3><p>Android 8 or later. Open up to four team panels on compatible devices. Log runs as agents finish.</p>
-          <a href="${u(apk)}" download>${download} Download APK · 281 KB</a></article>
+        <article><h3>Android</h3><p>Android 8 or later. Open Sessions to add AI tabs on compatible devices.</p>
+          <a href="${u(apk)}" download>${download} Download APK · ${files.android.size}</a></article>
         <article><h3>Windows</h3><p>For Intel and AMD 64-bit PCs. Close AGORA, then run Setup to install or upgrade.</p>
-          ${binary('Windows-x64-Setup.exe','Windows x64')}</article>
+          ${binary(files.windows,'Windows x64')}</article>
         <article><h3>Mac</h3><p>Check About This Mac to choose the right download for your processor.</p>
-          ${binary('Mac-Apple-Silicon.zip','Apple silicon')}${binary('Mac-Intel.zip','Intel Mac')}</article>
+          ${binary(files.silicon,'Apple silicon')}${binary(files.intel,'Intel Mac')}</article>
         <article><h3>iPhone &amp; iPad</h3><p>Open AGORA in Safari. Choose Share, then Add to Home Screen to install the web app.</p>
           <a href="${app}" rel="noopener noreferrer">Open web app ${arrow(true)}</a></article>
       </div>
       <p class="ag-caution">Windows is unsigned. Mac builds are ad hoc signed and lack Apple notarization. If your device blocks installation, use the web app and keep security protections on.</p>
       <details><summary>What if the Windows app opens to a blank window?</summary>
-        <p>Upgrading from 2.1? Close AGORA and run the new installer. If the dashboard stays blank, open <strong>AGORA (compatibility mode)</strong> from the Start menu. This turns off graphics acceleration and keeps your projects. Save any startup code if you need help.</p></details>
+        <p>Close AGORA and run the new installer. If the dashboard stays blank, open <strong>AGORA (compatibility mode)</strong> from the Start menu. This turns off graphics acceleration and keeps your projects. Save any startup code if you need help.</p></details>
       <details><summary>Installing and checking the Android APK</summary>
         <p>Download the developer-signed APK above. Open it from Downloads and confirm the installation if your device permits it. This is a direct release outside Google Play. If Android blocks it, use the web app. Keep Play Protect enabled.</p>
         <p>Updating an existing installation? Export a board from More before installing over your existing app. Projects and favorite prompts stay on your phone. Opening provider sites in Sessions requires internet access. No account or model is included.</p>
         <p>Package <code>me.mongwoilabs.agora</code> · Version ${version}</p>
-        <p>APK SHA-256 <code>${digest}</code></p>
+        <p>APK SHA-256 <code>${files.android.sha256}</code></p>
       </details>
     </section>
     <section class="wrap ag-tour" aria-labelledby="ag-tour-title">
       <div>
         <p class="kicker">Inside the workspace</p>
         <h2 id="ag-tour-title">Give every agent<br>a role.</h2>
-        <p>Browse 51 prompts across 17 topics, from fixing Wi-Fi to writing a YouTube documentary. Fill in the details, preview the prompt and add it to your project or one agent’s assignment.</p>
+        <p>Browse 51 prompts across 17 topics. Start with a complete example, edit it for your project and use the follow-up to refine the answer. Choose <strong>Get the free PDF</strong> in the prompt library for 200 prompts in the 210-page handbook.</p>
         <p>Choose <strong>Run team → Relay</strong> to pass source notes to a writer, then send the draft to an editor. Resume the project later or export the final report.</p>
         ${workspace}
       </div>
@@ -59,7 +60,7 @@ export function agoraPage(u) {
       <details open><summary>How do agents run?</summary>
         <p>In the web or desktop edition, load a compatible GGUF model to run tasks locally. Small models can run two jobs at once on suitable hardware. No model is included. For services like Claude and Manus, copy your assignment, submit it in the provider’s own interface and paste the reply back. Sign-in and provider limits apply.</p></details>
       <details><summary>Can I use multiple accounts?</summary>
-        <p>On Android, choose Open team for up to four panels, including separate accounts for the same service. Each panel has its own sign-in on Android System WebView versions that support multiple profiles. Close a panel to clear its profile. If your device or provider requires an external browser, those tabs can share a login. Desktop can show the team dashboard alongside three separate temporary sessions. On the web, use different browser profiles for account separation.</p></details>
+        <p>Choose from 31 AI websites and tools. On Android, choose Sessions → Open team or + Panel to add up to 12 AI tabs. Swipe the numbered tabs above the grid to reach the rest of your team. Separate sign-ins require Android System WebView with multiple profiles. Desktop supports up to 12 temporary sessions alongside the dashboard. External browser tabs may share a login. Use separate browser profiles for different accounts.</p></details>
       <details><summary>How do Parallel and Relay work?</summary>
         <p>Choose Run team and select your agents. Parallel gives everyone an independent task. Relay passes the last result to the next agent. Eligible local models can run automatically on web and desktop. On Android and external sites, you review, paste and send each task. Save the reply to continue. The current run stays on your device. Export a report before replacing it.</p></details>
       <details open><summary>What do the usage charts measure?</summary>
