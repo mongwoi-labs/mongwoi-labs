@@ -1,0 +1,26 @@
+{
+  "version": "2.5.0",
+  "published": "2027-01-01",
+  "files": {
+    "android": {
+      "bytes": 297363,
+      "sha256": "74cc7ff63648942ad8f6f874a454319088b6328ec59416de5a82591b8c98bcba"
+    },
+    "windows": {
+      "bytes": 169487668,
+      "sha256": "cdfddc81cb28565abdde9282eee97bd4b1592d704222d18a8c5f834189035585"
+    },
+    "silicon": {
+      "bytes": 132222701,
+      "sha256": "4e070b42752edacc2c96640702ff5f2c11c9c90d38f573fa21aa8581719427b4"
+    },
+    "intel": {
+      "bytes": 138939328,
+      "sha256": "173834234d745b1f3d3b73d02ca2a7a2319ea5fba0454de175c1d37f9978186c"
+    },
+    "checksums": {
+      "bytes": 560,
+      "sha256": "d266667a6b0c0a64bfe2d4cb401e2116b87e12c7b66c9e846f6aade23969eaa6"
+    }
+  }
+}

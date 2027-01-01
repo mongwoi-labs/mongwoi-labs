@@ -1,8 +1,10 @@
-import functools,os,tempfile,threading
+import functools,os,tempfile,threading,json,hashlib
 from pathlib import Path
 from time import monotonic
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
+release=json.loads(Path("site/agora-release.json").read_text())
+version=release["version"]
 hub_url="https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/"
 base=os.environ.get("SITE_BASE","").rstrip("/")
 with tempfile.TemporaryDirectory() as tmp:
@@ -54,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp:
       expect(link).to_be_visible()
       assert link.evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1}"),(route,width,link.inner_text())
      if width<=700: menu.click()
-    if route in ["","academy/","products/","why-we-build/","ecosystem/","about/","products/finalora/"]:
+    if route in ["","academy/","products/","why-we-build/","ecosystem/","about/","products/finalora/","products/agora/"]:
      for width in [390,1440]:
       page.set_viewport_size({"width":width,"height":900})
       filename=(route.replace("/","-").strip("-") or "home")+"-"+str(width)+".png"
@@ -191,8 +193,13 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator("#install h2")).to_be_in_viewport()
    with page.expect_download() as event:
     page.locator("a[download]").click()
-   assert event.value.suggested_filename=="AGORA-2.4.0-Android.apk"
-   expect(page.locator("#ag-downloads")).to_have_text("Get AGORA 2.4.0")
+   assert event.value.suggested_filename==f"AGORA-{version}-Android.apk"
+   assert hashlib.sha256(event.value.path().read_bytes()).hexdigest()==release["files"]["android"]["sha256"]
+   binaries=f"https://github.com/mongwoi-labs/AGORA/releases/download/v{version}/"
+   for name,suffix in [("Windows x64","Windows-x64-Setup.exe"),("Apple silicon","Mac-Apple-Silicon.zip"),("Intel Mac","Mac-Intel.zip")]:
+    expect(page.get_by_role("link",name=name)).to_have_attribute("href",f"{binaries}AGORA-{version}-{suffix}")
+   expect(page.get_by_role("link",name="Verify downloads")).to_have_attribute("href",binaries+"SHA256SUMS.txt")
+   expect(page.locator("#ag-downloads")).to_have_text(f"Get AGORA {version}")
    page.get_by_text("What if the Windows app opens to a blank window?",exact=True).click()
    expect(page.get_by_text("AGORA (compatibility mode)",exact=True)).to_be_visible()
    page.goto(url+"products/")

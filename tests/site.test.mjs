@@ -4,10 +4,12 @@ import {journeys} from '../site/showcase.mjs';
 const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
 const sections=['#paths','#library','#study-studio'];
 const hubLinks=new Set([hubUrl,...sections.map(fragment=>hubUrl+fragment)]);
-const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v2.4.0/';
-const apk=base+'/assets/releases/AGORA-2.4.0-Android.apk';
-const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/',apk,'#install',
-  ...['AGORA-2.4.0-Windows-x64-Setup.exe','AGORA-2.4.0-Mac-Apple-Silicon.zip','AGORA-2.4.0-Mac-Intel.zip','SHA256SUMS.txt'].map(f=>binaries+f)]);
+import {files, version, published, pinned} from '../site/agora-release.mjs';
+import {manifest, plan, verifyChecksums, deployedVersion} from '../tools/sync-agora.mjs';
+const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v'+version+'/';
+const apk=base+'/assets/releases/AGORA-'+version+'-Android.apk';
+const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/',apk,'#install',binaries+'SHA256SUMS.txt',
+  ...['Windows-x64-Setup.exe','Mac-Apple-Silicon.zip','Mac-Intel.zip'].map(f=>binaries+'AGORA-'+version+'-'+f)]);
 const routes=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/','research/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
   assert.equal(products.length,11);
@@ -115,7 +117,12 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       assert.match(content,/lack Apple notarization/);
       const {createHash}=await import('node:crypto');
       const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
-      assert.equal(hash,'77e0fd0bda523fe805a9d30adb801f316388103d2c4ff8789637d7d42a374f48');
+      assert.equal(hash,files.android.sha256);
+      if(version==='2.5.0') assert.equal(hash,'74cc7ff63648942ad8f6f874a454319088b6328ec59416de5a82591b8c98bcba');
+      assert.equal((await fs.stat('dist'+apk.slice(base.length))).size,files.android.bytes);
+      assert.match(content,/up to 12 AI tabs/);
+      assert.match(content,/210-page handbook/);
+      assert.doesNotMatch(content,/four (team )?panels|three separate temporary sessions/);
       assert.ok(content.includes(hash));
       continue;
     }
@@ -350,19 +357,72 @@ test('structured data describes the visible organization, navigation and learnin
 test('AGORA listings, downloads and search metadata describe the same current release',async()=>{
   for(const route of [...routes,'404/']){
     const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
-    assert.doesNotMatch(html,/AGORA[ -]2\.[0-3]\b|AGORA\/releases\/download\/v2\.[0-3]\b|Get 2\.[0-3]\b|compare their answers/i,route);
+    assert.doesNotMatch(html,/AGORA[ -]2\.[0-4]\b|AGORA\/releases\/download\/v2\.[0-4]\b|Get 2\.[0-4]\b|compare their answers/i,route);
     for (const link of html.matchAll(/<a [^>]*class="[^"]*agora-link[^"]*"[^>]*>/g)) {
       assert.ok(link[0].includes('href="'+base+'/products/agora/"'),route);
-      assert.match(link[0],/AGORA Get 2\.4 · Open workspace and downloads/,route);
+      assert.ok(link[0].includes('AGORA Get '+version+' · Open workspace and downloads'),route);
     }
     if(route==='products/agora/'){
       const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
       const app=graph.find(n=>n['@type']==='ItemPage').mainEntity;
-      assert.equal(app.softwareVersion,'2.4.0');
+      assert.equal(app.softwareVersion,version);
+      assert.equal(app.datePublished,published);
+      assert.ok(html.includes('<time datetime="'+published+'">'));
+      if (!base) assert.equal(deployedVersion(html),version);
+      for (const id of ['android','windows','silicon','intel']) {
+        const file=files[id];
+        const href=id==='android'?apk:file.url;
+        const link=html.split('<a href="'+href+'"')[1].split('</a>')[0];
+        assert.ok(link.endsWith(' · '+file.size),id);
+      }
       assert.equal(new URL(app.downloadUrl).pathname,apk);
-      assert.match(html,/<title>AGORA 2\.4 – AI team dashboard/);
-      assert.match(html,/Get AGORA <em>2\.4\.0<\/em>/);
+      assert.ok(html.includes('<title>AGORA '+version+' – AI team dashboard'));
+      assert.ok(html.includes('Get AGORA <em>'+version+'</em>'));
       assert.match(html,/AGORA \(compatibility mode\)/);
     }
   }
+});
+
+function releaseFixture() {
+  return {
+    draft:false, prerelease:false, tag_name:'v'+version, published_at:published+'T00:00:00Z',
+    html_url:'https://github.com/mongwoi-labs/AGORA/releases/tag/v'+version,
+    assets:Object.values(files).map(f=>({
+      name:f.name, state:'uploaded', size:f.bytes, digest:'sha256:'+f.sha256, browser_download_url:f.url
+    }))
+  };
+}
+
+test('AGORA sync requires the stable release and every expected official asset',()=>{
+  assert.deepEqual(manifest(releaseFixture()),pinned);
+  for (const change of [
+    r=>r.draft=true, r=>r.prerelease=true, r=>r.tag_name+='-rc.1', r=>r.tag_name='v../new',
+    r=>r.assets.pop(), r=>r.assets.splice(2,1), r=>r.assets.push(r.assets[0]),
+    r=>r.assets[0].state='new', r=>r.assets[0].size=0, r=>r.assets[0].digest=null,
+    r=>r.assets[0].browser_download_url='https://example.org/not-the-apk',
+    r=>r.assets[1].browser_download_url+='?wrong', r=>r.assets[3].name='AGORA-old-Mac-Intel.zip'
+  ]) {
+    const bad=releaseFixture();
+    change(bad);
+    assert.throws(()=>manifest(bad));
+  }
+});
+
+test('AGORA checksums must match each of the four published downloads',()=>{
+  const sums=['android','intel','silicon','windows'].map(id=>files[id].sha256+'  '+files[id].name).join('\n');
+  verifyChecksums(sums,files);
+  assert.throws(()=>verifyChecksums(sums.replace(files.android.sha256,'wrong'),files));
+  assert.throws(()=>verifyChecksums(sums+'\n'+sums,files));
+  assert.throws(()=>verifyChecksums(sums.split('\n').slice(1).join('\n'),files));
+});
+
+test('AGORA refresh skips unchanged hours, handles multi-digit releases and cannot roll back',()=>{
+  assert.equal(plan(pinned,version,'schedule'),'');
+  assert.equal(plan(pinned,version,'push'),version);
+  const next={...pinned,version:'999.10.1'};
+  assert.equal(plan(next,'999.9.0','schedule'),next.version);
+  assert.throws(()=>plan(pinned,next.version,'schedule'));
+  assert.throws(()=>plan({...pinned,version:'1.0.0'},'1.0.0','push'));
+  assert.throws(()=>plan({...pinned,published:'2025-01-01'},version,'push'));
+  assert.throws(()=>deployedVersion('<html>Offline</html>'));
 });
