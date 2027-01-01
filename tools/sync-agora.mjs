@@ -96,13 +96,17 @@ async function verifyFile(file, dir) {
 
 function verifyAndroid(path, version) {
   const root = join(process.env.ANDROID_HOME,'build-tools');
-  const tools = readdirSync(root).filter(validVersion).sort(compareVersions).at(-1);
+  // Prefer the same Build Tools version as AGORA's signing workflow.
+  const available = readdirSync(root).filter(validVersion);
+  const tools = available.includes('35.0.0') ? '35.0.0' : available.sort(compareVersions).at(-1);
   assert.ok(tools, 'Android Build Tools required');
   const run = (tool,args)=>execFileSync(join(root,tools,tool),[...args,path],{encoding:'utf8'});
-  const signers = run('apksigner',['verify','--print-certs']);
-  assert.deepEqual([...signers.matchAll(/^Signer #\d+ certificate SHA-256 digest: (\w+)$/gm)].map(m=>m[1]),[certificate]);
-  const info = run('aapt',['dump','badging']).split('\n')[0];
-  assert.ok(info.startsWith("package: name='me.mongwoilabs.agora' ") && info.includes("versionName='"+version+"'"),info);
+  const signers = run('apksigner',['verify','--verbose','--print-certs']);
+  // The text before "certificate" varies by build-tools version.
+  const fingerprints = [...signers.matchAll(/certificate SHA-256 digest:\s*([a-f0-9]{64})\b/gi)];
+  assert.deepEqual(fingerprints.map(m=>m[1].toLowerCase()), [certificate], 'Unexpected AGORA signer in '+tools+'\n'+signers);
+  const info = run('aapt',['dump','badging']).split('\n').find(line=>line.startsWith('package: '));
+  assert.ok(info?.startsWith("package: name='me.mongwoilabs.agora' ") && info.includes("versionName='"+version+"'"),info);
 }
 
 // Stage only verified bytes and normalized metadata in a disposable Actions checkout.
