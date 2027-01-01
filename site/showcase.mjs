@@ -1,3 +1,4 @@
+import {edition} from './agora-release.mjs';
 import {products} from './products.mjs';
 
 // The free academy and AGORA are published. Product records cannot supply destinations.
@@ -28,9 +29,9 @@ export function showcase({u,esc}){
   const soon = '<span class="availability">'+clock+'Coming soon</span>';
   const status = (p,action=false) => p.id==='hub'
     ? '<span class="availability available">'+(action?'Open free academy':'Free academy')+arrow(true)+'</span>'
-    : p.id==='agora' ? '<span class="availability available">Get 2.1 '+arrow()+'</span>' : soon;
+    : p.id==='agora' ? '<span class="availability available">Get '+edition+' '+arrow()+'</span>' : soon;
   const trigger = (p,body,cl='preview-button',label=p.name,topicIndex=null) => {
-    if(p.id==='agora') return `<a href="${u('products/agora/')}" class="${cl} agora-link" aria-label="AGORA Get 2.1 · Open workspace and downloads">${body}</a>`;
+    if(p.id==='agora') return `<a href="${u('products/agora/')}" class="${cl} agora-link" aria-label="AGORA Get ${edition} · Open workspace and downloads">${body}</a>`;
     if(p.id==='hub'){
       const section=topicIndex===null?'':hubSections[topicIndex];
       if(section===undefined)throw Error('Unrecognized academy section');

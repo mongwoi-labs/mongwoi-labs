@@ -4,10 +4,10 @@ import {journeys} from '../site/showcase.mjs';
 const hubUrl='https://mongwoi-labs.github.io/Tohkkhui-Learning-Hub/';
 const sections=['#paths','#library','#study-studio'];
 const hubLinks=new Set([hubUrl,...sections.map(fragment=>hubUrl+fragment)]);
-const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v2.1.0/';
-const apk=base+'/assets/releases/AGORA-2.1.0-Android.apk';
+const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v2.4.0/';
+const apk=base+'/assets/releases/AGORA-2.4.0-Android.apk';
 const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/',apk,'#install',
-  ...['AGORA-2.1.0-Windows-x64-Setup.exe','AGORA-2.1.0-Mac-Apple-Silicon.zip','AGORA-2.1.0-Mac-Intel.zip','SHA256SUMS.txt'].map(f=>binaries+f)]);
+  ...['AGORA-2.4.0-Windows-x64-Setup.exe','AGORA-2.4.0-Mac-Apple-Silicon.zip','AGORA-2.4.0-Mac-Intel.zip','SHA256SUMS.txt'].map(f=>binaries+f)]);
 const routes=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/','research/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
   assert.equal(products.length,11);
@@ -102,14 +102,20 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       assert.doesNotMatch(card,/Coming soon|commandfor/);
       const content=await fs.readFile('dist/products/agora/index.html','utf8');
       for(const href of agoraLinks) assert.ok(content.includes('href="'+href+'"'),href);
-      assert.match(content,/Your AI team\.<br><em>One workspace\./);
+      assert.match(content,/Your AI team\.<br><em>One dashboard\./);
+      assert.match(content,/share of project runs/);
+      assert.equal(content.split('What do the usage charts measure?').length,2);
+      assert.equal(content.split('How do Parallel and Relay work?').length,2);
+      assert.equal(content.split('What if the Windows app opens to a blank window?').length,2);
+      assert.equal(content.split('Run history and account labels').length,2);
+      assert.doesNotMatch(content,/head.to.head|compare (answers|replies|their answers)/i);
       assert.match(content,/51 prompts across 17 topics/);
       assert.match(content,/Android System WebView/);
       assert.match(content,/Windows is unsigned/);
       assert.match(content,/lack Apple notarization/);
       const {createHash}=await import('node:crypto');
       const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
-      assert.equal(hash,'f8e3fea3951a0c26d832f6686a3792ee515ff1df1b3ba721f2ed1d3f4c23470f');
+      assert.equal(hash,'77e0fd0bda523fe805a9d30adb801f316388103d2c4ff8789637d7d42a374f48');
       assert.ok(content.includes(hash));
       continue;
     }
@@ -337,6 +343,26 @@ test('structured data describes the visible organization, navigation and learnin
     if(route==='academy/'){
       assert.equal(page.about.name,'TOHKHHUI Learning Hub');
       assert.equal(page.about.isAccessibleForFree,true);
+    }
+  }
+});
+
+test('AGORA listings, downloads and search metadata describe the same current release',async()=>{
+  for(const route of [...routes,'404/']){
+    const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
+    assert.doesNotMatch(html,/AGORA[ -]2\.[0-3]\b|AGORA\/releases\/download\/v2\.[0-3]\b|Get 2\.[0-3]\b|compare their answers/i,route);
+    for (const link of html.matchAll(/<a [^>]*class="[^"]*agora-link[^"]*"[^>]*>/g)) {
+      assert.ok(link[0].includes('href="'+base+'/products/agora/"'),route);
+      assert.match(link[0],/AGORA Get 2\.4 · Open workspace and downloads/,route);
+    }
+    if(route==='products/agora/'){
+      const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+      const app=graph.find(n=>n['@type']==='ItemPage').mainEntity;
+      assert.equal(app.softwareVersion,'2.4.0');
+      assert.equal(new URL(app.downloadUrl).pathname,apk);
+      assert.match(html,/<title>AGORA 2\.4 – AI team dashboard/);
+      assert.match(html,/Get AGORA <em>2\.4\.0<\/em>/);
+      assert.match(html,/AGORA \(compatibility mode\)/);
     }
   }
 });
