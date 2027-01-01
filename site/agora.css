@@ -1,4 +1,4 @@
-/* AGORA 2.1 */
+/* AGORA product and downloads */
 .ag-horizon{background:radial-gradient(ellipse at 77% 57%,#222042 0,transparent 54%),linear-gradient(123deg,#0b0d19,#0a0913);color:#f5f2ea;overflow:hidden;--accent:#50e5c2}
 .ag-frame{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;padding-block:clamp(44px,5vw,84px)}
 .ag-signature,.ag-choices,.ag-primary,.ag-secondary,.ag-heading,.ag-heading a,.ag-platforms a{display:flex;align-items:center;gap:10px}

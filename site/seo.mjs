@@ -1,3 +1,4 @@
+import {apk, edition, version} from './agora-release.mjs';
 // Public metadata is built at export time. Browsers and crawlers receive the
 // same HTML, including the complete navigation and product availability.
 import {products} from './products.mjs';
@@ -8,7 +9,7 @@ const founderName='Mongwoiching Marma';
 const sections={
   'academy/':['Academy','CollectionPage'],
   'products/':['Products','CollectionPage'],
-  'products/agora/':['AGORA 2.1','ItemPage'],
+  'products/agora/':[`AGORA ${edition}`,'ItemPage'],
   'why-we-build/':['Why we build','AboutPage'],
   'ecosystem/':['Disciplines','CollectionPage'],
   'about/':['About','AboutPage'],
@@ -63,10 +64,10 @@ export function metadata({route,title,desc,indexable,origin,u,esc}) {
     ]});
   }
   if(route==='products/agora/') page.mainEntity={
-    '@type':'SoftwareApplication',name:'AGORA',softwareVersion:'2.1.0',
+    '@type':'SoftwareApplication',name:'AGORA',softwareVersion:version,
     applicationCategory:'ProductivityApplication',operatingSystem:'Web, Android, Windows, macOS',
     isAccessibleForFree:true,provider:organization,url:canonical,description:desc,
-    downloadUrl:absolute('assets/releases/AGORA-2.1.0-Android.apk')
+    downloadUrl:absolute(apk)
   };
   if(route==='products/') page.mainEntity=itemList(products.map(p=>p.name));
   if(route==='ecosystem/') page.mainEntity=itemList([...new Set(products.map(p=>p.field))]);
