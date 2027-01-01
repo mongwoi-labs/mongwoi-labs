@@ -54,7 +54,7 @@ export function agoraPage(u) {
         <p>Choose <strong>Run team → Relay</strong> to pass source notes to a writer, then send the draft to an editor. Resume the project later or export the final report.</p>
         ${workspace}
       </div>
-      <figure><img src="${u('assets/previews/agora.webp')}" loading="lazy" width="1440" height="950" alt="Team dashboard example with a shared brief and three agents. Six example runs are split across the team."></figure>
+      <figure><img src="${u('assets/previews/agora.webp')}" loading="lazy" width="1280" height="906" alt="AGORA team dashboard with a shared brief, prompt library and three side-by-side agent assignments."></figure>
     </section>
     <section class="wrap ag-info" aria-label="Using AGORA">
       <details open><summary>How do agents run?</summary>
