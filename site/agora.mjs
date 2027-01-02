@@ -19,11 +19,21 @@ export function agoraPage(u) {
         <div class="ag-intro">
           <div class="ag-signature"><img src="${u('assets/releases/agora.svg')}" width="42" height="42" alt="">AGORA <span>${version}</span></div>
           <h1>Your AI team.<br><em>One dashboard.</em></h1>
-          <p>Give each agent a role, share one brief and pass drafts between up to 12 AI tabs on Android and desktop.</p>
+          <p>Share a brief across up to 12 AI tabs, or chat directly with a model using your own API token.</p>
           <div class="ag-choices">${workspace}<a href="#install" class="ag-secondary">${download} Downloads</a></div>
           <p class="ag-small">Free and open source · No AGORA account required</p>
         </div>
         ${agentMap(u)}
+      </div>
+      <div class="wrap ag-tools" id="tools">
+        <a href="${app}api-chat/" rel="noopener noreferrer">
+          <svg class="ag-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4Z"/><path d="M8 9h8m-8 4h5"/></svg>
+          <span><strong>Open API chat</strong><small>Use your own model and token</small></span>${arrow(true)}
+        </a>
+        <a href="${app}prompt-library/" rel="noopener noreferrer">
+          <svg class="ag-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg>
+          <span><strong>Free prompt handbook</strong><small>Preview pages or unlock the original PDF</small></span>${arrow(true)}
+        </a>
       </div>
     </section>
     <section id="install" tabindex="-1" class="wrap ag-install" aria-labelledby="ag-downloads">
@@ -55,13 +65,18 @@ export function agoraPage(u) {
       <div>
         <p class="kicker">Inside the workspace</p>
         <h2 id="ag-tour-title">Give every agent <br>a role.</h2>
-        <p>Browse 51 prompts across 17 topics. Start with a complete example, edit it for your project and use the follow-up to refine the answer. Select <strong>Get the free PDF</strong> for the 210-page handbook with 200 prompts.</p>
+        <p>Browse 51 prompts across 17 topics. Personalize a working example or explore the 210-page handbook for paired chat and agent prompts.</p>
         <p>Choose <strong>Run team → Relay</strong> to pass source notes to a writer, then send the draft to an editor. Resume the project later or export the final report.</p>
         ${workspace}
       </div>
-      <figure><img src="${u('assets/previews/agora.webp')}" loading="lazy" width="1440" height="906" alt="AGORA web dashboard with a shared brief, prompt library and three side-by-side agent assignments."></figure>
+      <figure><img src="${u('assets/previews/agora.webp')}" loading="lazy" width="1440" height="906" alt="AGORA dashboard with a shared brief, prompt library, API chat and three agent assignments."></figure>
     </section>
     <section class="wrap ag-info" aria-labelledby="ag-help"><h2 id="ag-help">Using AGORA</h2>
+      <details><summary>How do I connect my AI provider?</summary>
+        <p>Choose <strong>API chat</strong> beside the shared brief. Select OpenAI, Gemini or Claude, or enter a trusted HTTPS endpoint that accepts Chat Completions or Anthropic Messages. Enter the exact model ID and a restricted token for that provider.</p>
+        <p>For web chat, use a temporary token from a gateway that allows browser requests (CORS). Keep master keys on your server. The installed apps can connect directly.</p>
+        <p>Check the destination before sending. Each message includes up to six previous turns. Board content stays separate. Disconnect to clear the conversation and token from AGORA. Provider charges and retention policies may apply.</p>
+      </details>
       <details><summary>How do agents run?</summary>
         <p>In the web or desktop edition, load a compatible GGUF model to run tasks locally. Small models can run two jobs at once on suitable hardware. No model is included. For services like Claude and Manus, copy your assignment, submit it in the provider’s own interface and paste the reply back. Sign-in and provider limits apply.</p></details>
       <details><summary>Can I use multiple accounts?</summary>

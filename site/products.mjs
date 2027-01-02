@@ -66,8 +66,8 @@ export const products = [
     "field": "Creation",
     "line": "Beyond Intelligence. Toward Wisdom.",
     "description": "Bring multiple AI agents and accounts into one dashboard. Assign tasks, hand off work and track agent usage.",
-    "capabilities": "Multi-account panels, local agents, usage charts, 51 prompts, Android APK, desktop downloads and offline project boards.",
-    "limits": "External assistants need manual submission. Provider accounts and limits apply.",
+    "capabilities": "API chat, multi-account panels, local agents, usage charts, 51 prompts, a free handbook, Android APK, desktop downloads and offline project boards.",
+    "limits": "API chat requires a compatible endpoint and your own token. Provider charges may apply.",
     "color": "#0d7352",
     "pale": "#bcf4db",
     "art": "orbit"
