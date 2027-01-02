@@ -8,7 +8,8 @@ import {files, version, published, pinned} from '../site/agora-release.mjs';
 import {manifest, plan, verifyChecksums, deployedVersion} from '../tools/sync-agora.mjs';
 const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v'+version+'/';
 const apk=base+'/assets/releases/AGORA-'+version+'-Android.apk';
-const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/',apk,'#install',binaries+'SHA256SUMS.txt',
+const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/','https://mongwoi-labs.github.io/AGORA/api-chat/',
+  'https://mongwoi-labs.github.io/AGORA/prompt-library/',apk,'#install',binaries+'SHA256SUMS.txt',
   ...['Windows-x64-Setup.exe','Mac-Apple-Silicon.zip','Mac-Intel.zip'].map(f=>binaries+'AGORA-'+version+'-'+f)]);
 const routes=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/','research/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
@@ -122,6 +123,11 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       assert.equal((await fs.stat('dist'+apk.slice(base.length))).size,files.android.bytes);
       assert.match(content,/up to 12 AI tabs/);
       assert.match(content,/210-page handbook/);
+      assert.match(content,/Open API chat/);
+      assert.match(content,/Chat Completions or Anthropic Messages/);
+      assert.match(content,/Free prompt handbook/);
+      assert.equal(content.split('/AGORA/api-chat/').length,2);
+      assert.equal(content.split('/AGORA/prompt-library/').length,2);
       assert.doesNotMatch(content,/four (team )?panels|three separate temporary sessions/);
       assert.ok(content.includes(hash));
       continue;

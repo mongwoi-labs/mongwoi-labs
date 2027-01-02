@@ -189,6 +189,8 @@ with tempfile.TemporaryDirectory() as tmp:
    page.locator("#directory a.agora-link").click()
    expect(page).to_have_url(url+"products/agora/")
    expect(page.locator(".ag-primary").first).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/")
+   expect(page.get_by_role("link",name="Open API chat")).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/api-chat/")
+   expect(page.get_by_role("link",name="Free prompt handbook")).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/prompt-library/")
    expect(page.locator(".ag-map .ag-role")).to_have_count(3)
    expect(page.locator(".ag-map [data-agora-motion]")).to_be_hidden()
    expect(page.locator(".ag-map .ag-input")).to_have_css("animation-name","none")
