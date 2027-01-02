@@ -1,3 +1,4 @@
+import re
 import functools,os,tempfile,threading,json,hashlib
 from pathlib import Path
 from time import monotonic
@@ -188,9 +189,9 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(page.locator("#count")).to_have_text("1 project")
    page.locator("#directory a.agora-link").click()
    expect(page).to_have_url(url+"products/agora/")
-   expect(page.locator(".ag-primary").first).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/")
-   expect(page.get_by_role("link",name="Open API chat")).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/api-chat/")
-   expect(page.get_by_role("link",name="Free prompt handbook")).to_have_attribute("href","https://mongwoi-labs.github.io/AGORA/prompt-library/")
+   expect(page.locator(".ag-primary").first).to_have_attribute("href",base+"/products/agora/workspace/")
+   expect(page.get_by_role("link",name="Open API chat")).to_have_attribute("href",base+"/products/agora/workspace/api-chat/")
+   expect(page.get_by_role("link",name="Free prompt handbook")).to_have_attribute("href",base+"/products/agora/workspace/prompt-library/")
    expect(page.locator(".ag-map .ag-role")).to_have_count(3)
    expect(page.locator(".ag-map [data-agora-motion]")).to_be_hidden()
    expect(page.locator(".ag-map .ag-input")).to_have_css("animation-name","none")
@@ -276,6 +277,43 @@ with tempfile.TemporaryDirectory() as tmp:
    expect(safe.locator("dialog[open]")).to_contain_text("Coming soon")
    assert safe.url==url
    safe.close()
+   # Check all client routes on this host with no provider credentials.
+   work=url+"products/agora/workspace/"
+   session=b.new_context(viewport={"width":393,"height":851},reduced_motion="reduce")
+   client=session.new_page()
+   client.on('pageerror',lambda e:errors.append(str(e)))
+   client.goto(url+"products/agora/")
+   client.locator('.ag-primary').first.click()
+   expect(client).to_have_url(work)
+   expect(client.get_by_role("heading", name="Team dashboard")).to_be_visible()
+   client.wait_for_function("async()=>!!(await navigator.serviceWorker.ready).active")
+   client.screenshot(path=str(evidence/"workspace.png"))
+   with session.expect_page() as opened:
+    client.get_by_role('button',name='API chat',exact=True).click()
+   chat=opened.value
+   expect(chat).to_have_url(work+'api-chat/')
+   expect(chat.locator('#provider')).to_be_visible()
+   chat.locator('#provider').select_option('google')
+   expect(chat.locator('#model')).to_have_value('gemini-4-carbon')
+   chat.screenshot(path=str(evidence/"chat.png"),full_page=True)
+   session.set_offline(True)
+   chat.reload()
+   chat.locator('#book').click()
+   expect(chat.locator('#list button')).to_have_count(251)
+   chat.locator('#search').fill("M-01")
+   chat.locator('#list button').first.click()
+   expect(chat.locator('#editor')).to_have_value(re.compile('ROLE & EXPERTISE'))
+   chat.locator('#use').click()
+   expect(chat.locator('#draft')).to_have_value(re.compile('ROLE & EXPERTISE'))
+   assert not chat.locator('#token').input_value()
+   session.set_offline(False)
+   client.goto(url+"products/agora/")
+   client.get_by_role('link',name='Free prompt handbook').click()
+   expect(client).to_have_url(work+'prompt-library/')
+   expect(client.locator('#post-link')).to_have_count(1)
+   assert not errors,errors
+   session.close()
+
    assert not errors,errors[:4]
    b.close()
  finally: server.shutdown()

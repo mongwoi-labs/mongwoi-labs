@@ -8,8 +8,8 @@ import {files, version, published, pinned} from '../site/agora-release.mjs';
 import {manifest, plan, verifyChecksums, deployedVersion} from '../tools/sync-agora.mjs';
 const binaries='https://github.com/mongwoi-labs/AGORA/releases/download/v'+version+'/';
 const apk=base+'/assets/releases/AGORA-'+version+'-Android.apk';
-const agoraLinks=new Set(['https://mongwoi-labs.github.io/AGORA/','https://mongwoi-labs.github.io/AGORA/api-chat/',
-  'https://mongwoi-labs.github.io/AGORA/prompt-library/',apk,'#install',binaries+'SHA256SUMS.txt',
+const agoraLinks=new Set([base+'/products/agora/workspace/',base+'/products/agora/workspace/api-chat/',
+  base+'/products/agora/workspace/prompt-library/',apk,'#install',binaries+'SHA256SUMS.txt',
   ...['Windows-x64-Setup.exe','Mac-Apple-Silicon.zip','Mac-Intel.zip'].map(f=>binaries+'AGORA-'+version+'-'+f)]);
 const routes=['','academy/','products/','why-we-build/','ecosystem/','about/','collaborate/','privacy/','research/',...products.map(p=>'products/'+p.id+'/')];
 test('each preview has a distinct ID and carries no project destination',()=>{
@@ -119,6 +119,7 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       const {createHash}=await import('node:crypto');
       const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
       assert.equal(hash,files.android.sha256);
+      if(version==='2.8.0') assert.equal(hash,'09e11655c4c0689ccd47e9b72d44f38dc61c71c74afb03421576282e7837d3c8');
       if(version==='2.7.0') assert.equal(hash,'3c6b54d3867513a98c4b8701ba2e9b861dba2cf058b40d156cd58035ec646756');
       if(version==='2.5.0') assert.equal(hash,'74cc7ff63648942ad8f6f874a454319088b6328ec59416de5a82591b8c98bcba');
       assert.equal((await fs.stat('dist'+apk.slice(base.length))).size,files.android.bytes);
@@ -127,8 +128,8 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       assert.match(content,/Open API chat/);
       assert.match(content,/Chat Completions or Anthropic Messages/);
       assert.match(content,/Free prompt handbook/);
-      assert.equal(content.split('/AGORA/api-chat/').length,2);
-      assert.equal(content.split('/AGORA/prompt-library/').length,2);
+      assert.equal(content.split('/products/agora/workspace/api-chat/').length,2);
+      assert.equal(content.split('/products/agora/workspace/prompt-library/').length,2);
       assert.doesNotMatch(content,/four (team )?panels|three separate temporary sessions/);
       assert.ok(content.includes(hash));
       continue;
@@ -192,7 +193,7 @@ test('only approved internal routes, the free Hub, AGORA downloads and professio
   assert.doesNotMatch(await fs.readFile('dist/assets/site.js','utf8'),/window\.open\(|location\.(?:assign|replace)\(|(?:location|location\.href)\s*=(?!=)|https?:\/\/|github\.io/i);
   const map=await fs.readFile('dist/sitemap.xml','utf8');
   assert.doesNotMatch(map,/\/products\/(?!agora\/)[a-z]/);
-  assert.equal((map.match(/<loc>/g)||[]).length,9);
+  assert.equal((map.match(/<loc>/g)||[]).length,12);
 });
 test('trademark branding is consistent across pages and assets',async()=>{for(const route of routes){const h=await fs.readFile(path.join('dist',route,'index.html'),'utf8');assert.match(h,/class="brand-tm">™<\/sup>/);assert.match(h,route?/<title>[^<]+ · Mongwoi Labs™<\/title>/:/<title>Mongwoi Labs™ \| [^<]+<\/title>/);assert.doesNotMatch(h,/Mongwoi Labs®/)}for(const file of ['logo-tm.svg','banner-tm.svg','identity.svg','brand.svg']){const svg=await fs.readFile('dist/assets/'+file,'utf8');assert.match(svg,/™/);assert.doesNotMatch(svg,/®/)}});
 
@@ -302,7 +303,7 @@ test('the sitemap, crawl rules and canonical public URLs agree',async()=>{
   const robots=await fs.readFile('dist/robots.txt','utf8');
   assert.equal(robots.trim(),'User-agent: *\nAllow: /\nSitemap: '+origin+'sitemap.xml');
   const map=await fs.readFile('dist/sitemap.xml','utf8');
-  assert.deepEqual([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort(),pages.map(r=>origin+r).sort());
+  assert.deepEqual([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort(),[...pages,'products/agora/workspace/','products/agora/workspace/api-chat/','products/agora/workspace/prompt-library/'].map(r=>origin+r).sort());
   const titles=new Set(), descriptions=new Set();
   for(const route of [...routes,'404/']){
     const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
@@ -432,4 +433,30 @@ test('AGORA refresh skips unchanged hours, handles multi-digit releases and cann
   assert.throws(()=>plan({...pinned,version:'1.0.0'},'1.0.0','push'));
   assert.throws(()=>plan({...pinned,published:'2025-01-01'},version,'push'));
   assert.throws(()=>deployedVersion('<html>Offline</html>'));
+});
+
+test('the full AGORA client, chat and handbook are local to the product',async()=>{
+  const relative='products/agora/workspace/';
+  const prefix=base+'/'+relative;
+  const read=file=>fs.readFile('dist/'+relative+file,'utf8');
+  for(const page of ['index.html','api-chat/index.html','prompt-library/index.html']){
+    const html=await read(page);
+    assert.ok(html.includes('https://mongwoilabs.me/'+relative));
+    assert.doesNotMatch(html,/github\.io\/AGORA|github\.com\/mongwoi-labs\/AGORA|<iframe/i);
+    assert.match(html,/Content-Security-Policy/);
+    for(const [,src] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)){
+      if (src.startsWith(prefix))await fs.access('dist/'+src.slice(base.length));
+    }
+  }
+  assert.ok((await read('index.html')).includes('src="'+prefix+'assets/index-'));
+  const manifest=JSON.parse(await read('precache.json'));
+  for(const name of ['index.html','api-chat/index.html','api-chat/chat.js','api-chat/prompts.js'])assert.ok(manifest.includes('./'+name));
+  for(const name of manifest){assert.ok(name.startsWith('./')&&!name.includes('..'));await fs.access('dist/'+relative+name.slice(2));}
+  const prompts=JSON.parse((await read('api-chat/prompts.js')).split('window.agoraPrompts=')[1].trim().slice(0,-1));
+  assert.equal(prompts.length,251);
+  assert.equal(prompts.filter(p=>p.kind==='Agent').length,100);
+  assert.equal(prompts.filter(p=>p.kind==='Model').length,100);
+  const {createHash}=await import('node:crypto');
+  const original=await fs.readFile('dist/'+relative+'prompt-library/The-Ultimate-AI-Prompt-Handbook-2027.pdf');
+  assert.equal(createHash('sha256').update(original).digest('hex'),'60020c03a42d11ea55e3cf92db4668867fe3163043405eff925a8105e89b3d1d');
 });

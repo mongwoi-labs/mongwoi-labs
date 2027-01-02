@@ -1,0 +1,1 @@
+function e(e=`id`){let t=crypto.getRandomValues(new Uint8Array(8)),n=Array.from(t,e=>e.toString(16).padStart(2,`0`)).join(``);return`${e}_${Date.now().toString(36)}_${n}`}function t(){return new Date().toISOString()}export{t as n,e as t};

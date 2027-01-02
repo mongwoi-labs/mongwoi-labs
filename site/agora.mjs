@@ -1,6 +1,7 @@
 import {agentMap} from './agora-map.mjs';
 import {arrow} from './showcase.mjs';
-import {app, apk, dateLabel, files, published, version} from './agora-release.mjs';
+import {workspace as workspacePath} from './workspace.mjs';
+import {apk, dateLabel, files, published, version} from './agora-release.mjs';
 const download = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
 
 const devices = {
@@ -11,6 +12,7 @@ const devices = {
 };
 const device = name => '<svg class="ag-device" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+devices[name]+'"/></svg>';
 export function agoraPage(u) {
+  const app=u(workspacePath);
   const workspace = '<a href="'+app+'" class="ag-primary" rel="noopener noreferrer">Open workspace '+arrow(true)+'</a>';
   const binary = (file, title) => '<a href="'+file.url+'" rel="noopener noreferrer">'+download+title+' · '+file.size+'</a>';
   return `<article class="ag-product">
@@ -19,7 +21,7 @@ export function agoraPage(u) {
         <div class="ag-intro">
           <div class="ag-signature"><img src="${u('assets/releases/agora.svg')}" width="42" height="42" alt="">AGORA <span>${version}</span></div>
           <h1>Your AI team.<br><em>One dashboard.</em></h1>
-          <p>Share a brief across up to 12 AI tabs, or chat directly with a model using your own API token.</p>
+          <p>Share a brief across up to 12 AI tabs. Dictate a draft, pick a prompt or chat with your own model.</p>
           <div class="ag-choices">${workspace}<a href="#install" class="ag-secondary">${download} Downloads</a></div>
           <p class="ag-small">Free and open source · No AGORA account required</p>
         </div>
@@ -28,11 +30,11 @@ export function agoraPage(u) {
       <div class="wrap ag-tools" id="tools">
         <a href="${app}api-chat/" rel="noopener noreferrer">
           <svg class="ag-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4Z"/><path d="M8 9h8m-8 4h5"/></svg>
-          <span><strong>Open API chat</strong><small>Use your own model and token</small></span>${arrow(true)}
+          <span><strong>Open API chat</strong><small>Gemini, Codex, Claude and more</small></span>${arrow(true)}
         </a>
         <a href="${app}prompt-library/" rel="noopener noreferrer">
           <svg class="ag-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg>
-          <span><strong>Free prompt handbook</strong><small>Preview pages or unlock the original PDF</small></span>${arrow(true)}
+          <span><strong>Free prompt handbook</strong><small>200 prompts and the original PDF</small></span>${arrow(true)}
         </a>
       </div>
     </section>
@@ -41,6 +43,7 @@ export function agoraPage(u) {
       <div class="ag-heading"><h2 id="ag-downloads">Get AGORA <em>${version}</em></h2>
         <a href="${files.checksums.url}" rel="noopener noreferrer">Verify downloads ${arrow(true)}</a>
       </div>
+      <p class="ag-included">Android, Windows and Mac include API chat, voice controls, the editable prompt library and an offline PDF. Bring your own API key for online chat.</p>
       <div class="ag-platforms">
         <article><h3>${device('Android')}Android</h3><p>Android 8 or later. Open Sessions to add AI tabs on compatible devices.</p>
           <a href="${u(apk)}" download>${download} Download APK · ${files.android.size}</a></article>
@@ -65,7 +68,7 @@ export function agoraPage(u) {
       <div>
         <p class="kicker">Inside the workspace</p>
         <h2 id="ag-tour-title">Give every agent <br>a role.</h2>
-        <p>Browse 51 prompts across 17 topics. Personalize a working example or explore the 210-page handbook for paired chat and agent prompts.</p>
+        <p>Browse 51 prompts across 17 topics. Open <strong>API chat → Prompts</strong> to search the 210-page handbook, edit any of its 200 prompts and insert it into your draft. In the apps, choose <strong>Save original PDF</strong> to keep a copy offline.</p>
         <p>Choose <strong>Run team → Relay</strong> to pass source notes to a writer, then send the draft to an editor. Resume the project later or export the final report.</p>
         ${workspace}
       </div>
@@ -73,10 +76,16 @@ export function agoraPage(u) {
     </section>
     <section class="wrap ag-info" aria-labelledby="ag-help"><h2 id="ag-help">Using AGORA</h2>
       <details><summary>How do I connect my AI provider?</summary>
-        <p>Choose <strong>API chat</strong> beside the shared brief. Select OpenAI, Gemini or Claude, or enter a trusted HTTPS endpoint that accepts Chat Completions or Anthropic Messages. Enter the exact model ID and a restricted token for that provider.</p>
+        <p>Choose <strong>API chat</strong> beside the shared brief. Choose Google Gemini, OpenAI, Codex, Claude, DeepSeek, Groq or OpenRouter. You can also enter a trusted HTTPS endpoint for Responses, Chat Completions or Anthropic Messages. Codex offers coding help in chat without file or terminal access.</p>
         <p>For web chat, use a temporary token from a gateway that allows browser requests (CORS). Keep master keys on your server. The installed apps can connect directly.</p>
         <p>Check the destination before sending. Each message includes up to six previous turns. Board content stays separate. Disconnect to clear the conversation and token from AGORA. Provider charges and retention policies may apply.</p>
       </details>
+      <details><summary>How do I use a Google AI Studio key?</summary>
+        <p>Create a restricted project key in Google AI Studio. Open <strong>API chat → Google Gemini · AI Studio</strong> in the app. Choose a model available to your project, paste the key into the API key field and select <strong>Start chat</strong>. Review your message and press Send. Disconnect when finished.</p></details>
+      <details><summary>How does voice chat work?</summary>
+        <p>Choose <strong>Voice</strong>, select your language and turn on spoken replies if you want them. Dictation produces a draft you can edit before sending. Android uses the system recognizer. On Windows or Mac, use keyboard dictation or record a voice draft with OpenAI or Groq. Browser speech support varies. Voice services may process audio online and charge for transcription.</p></details>
+      <details><summary>Where are my older web projects?</summary>
+        <p>The Mongwoi Labs workspace has separate browser storage. Export each board as JSON from your previous AGORA tab, then import the file in this workspace. Desktop and Android upgrades keep their existing local storage.</p></details>
       <details><summary>How do agents run?</summary>
         <p>In the web or desktop edition, load a compatible GGUF model to run tasks locally. Small models can run two jobs at once on suitable hardware. No model is included. For services like Claude and Manus, copy your assignment, submit it in the provider’s own interface and paste the reply back. Sign-in and provider limits apply.</p></details>
       <details><summary>Can I use multiple accounts?</summary>

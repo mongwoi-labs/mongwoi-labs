@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mongwoilabs.me/products/agora/workspace/sitemap.xml

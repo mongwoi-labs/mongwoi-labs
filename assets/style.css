@@ -657,6 +657,7 @@ body:has(.ag-product) .footer {
 .ag-product .kicker {margin:0 0 10px;color:var(--muted)}
 .ag-product h2 {font:760 clamp(33px,3.3vw,48px)/1.15 var(--sans);letter-spacing:-.055em;margin:0;color:var(--ink)}
 .ag-heading {justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.ag-included {max-width:720px;color:var(--muted);margin:0 0 24px;line-height:1.6}
 .ag-heading em {font:inherit;color:var(--muted)}
 .ag-heading a,.ag-platforms a {color:var(--accent);font-size:14px;font-weight:700;min-height:44px;text-decoration:none;line-height:1.4}
 .ag-heading a:hover,.ag-platforms a:hover {text-decoration:underline}
