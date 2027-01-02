@@ -66,7 +66,7 @@ export const products = [
     "field": "Creation",
     "line": "Beyond Intelligence. Toward Wisdom.",
     "description": "Bring multiple AI agents and accounts into one dashboard. Assign tasks, hand off work and track agent usage.",
-    "capabilities": "API chat, multi-account panels, local agents, usage charts, 51 prompts, a free handbook, Android APK, desktop downloads and offline project boards.",
+    "capabilities": "API chat with Gemini, Codex and Claude, voice drafts, multi-account panels, local agents, usage charts, 51 templates, 200 offline handbook prompts, Android APK, Windows and Mac downloads.",
     "limits": "API chat requires a compatible endpoint and your own token. Provider charges may apply.",
     "color": "#0d7352",
     "pale": "#bcf4db",

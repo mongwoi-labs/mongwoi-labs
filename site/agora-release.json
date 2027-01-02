@@ -1,26 +1,26 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "published": "2027-01-02",
   "files": {
     "android": {
-      "bytes": 293694,
-      "sha256": "3c6b54d3867513a98c4b8701ba2e9b861dba2cf058b40d156cd58035ec646756"
+      "bytes": 6921159,
+      "sha256": "09e11655c4c0689ccd47e9b72d44f38dc61c71c74afb03421576282e7837d3c8"
     },
     "windows": {
-      "bytes": 169259458,
-      "sha256": "aa89172178ecfc853678da1096d1a0c15436469c3f5aa71f48ad487dc10a85c5"
+      "bytes": 169438122,
+      "sha256": "f27cc8ac1cdb0ef3ce9227e172dfa7c082e43d8ace7b5c08d47dee07697af520"
     },
     "silicon": {
-      "bytes": 132092105,
-      "sha256": "9d8e91237582014c013778088c6b61faef1d340c186099b456365795e4a88865"
+      "bytes": 132274810,
+      "sha256": "04ac763db7ba7252bb2e51373e3ae118892950b40cc86ad3e26abafe1a1f7fd3"
     },
     "intel": {
-      "bytes": 138808735,
-      "sha256": "ce349be925a1cfce1d39f8a4fcbe8ee11adee3e629a0aa98455f2115a824a68d"
+      "bytes": 138991439,
+      "sha256": "8e8b2ddbf800997f2195a360d701d3c2b2e562fde10b4704e6a8d7a423ad7eb0"
     },
     "checksums": {
       "bytes": 560,
-      "sha256": "ddf5e35eb22f9cbafdb2804c2b71225b38705692fdacc62407a53f00380df8f9"
+      "sha256": "90f586a9fa2c412329292a48f87033699c434c8daaa17e2b2909eb3ae05b675e"
     }
   }
 }

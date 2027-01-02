@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,interactive-widget=resizes-content"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https:; form-action 'none'; base-uri 'none'; frame-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b100e" />
+    <title>API chat · AGORA by Mongwoi Labs</title>
+    <link rel="canonical" href="https://mongwoilabs.me/products/agora/workspace/api-chat/" />
+    <link rel="stylesheet" href="chat.css" />
+    <link rel="icon" href="../brand/symbol.svg" />
+    <script defer src="prompts.js"></script>
+    <script defer src="chat.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../" id="back" aria-label="AGORA workspace"
+        ><img src="../brand/symbol.svg" alt="" width="32" height="32" /><span>AGORA</span></a
+      >
+      <h1>API chat</h1>
+      <button id="book">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" /></svg
+        >Prompts
+      </button>
+      <button id="reset" hidden>New chat</button><button id="disconnect" hidden>Disconnect</button>
+    </header>
+    <main>
+      <section id="setup" aria-labelledby="setup-title">
+        <div class="intro">
+          <div class="insignia" aria-hidden="true">
+            <img src="../brand/symbol.svg" alt="" width="46" height="46" /><span></span><span></span
+            ><span></span><span></span><span></span>
+          </div>
+          <p class="kicker">Mongwoi Labs &nbsp; / &nbsp; AGORA 2.8</p>
+          <h2 id="setup-title">Start with<br /><em>a prompt.</em></h2>
+          <p class="lead">
+            Write a brief, dictate an idea or pick a prompt. Connect a model when you’re ready.
+          </p>
+          <div id="pad"></div>
+        </div>
+        <div class="card">
+          <h3>Connection</h3>
+          <label for="provider">Provider</label>
+          <select id="provider">
+            <option value="custom">Custom · Chat Completions</option>
+            <option value="google">Google Gemini · AI Studio</option>
+            <option value="openai">OpenAI · GPT</option>
+            <option value="codex">OpenAI · Codex</option>
+            <option value="anthropic">Anthropic · Claude</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="groq">Groq</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="responses">Custom · Responses</option>
+            <option value="messages">Custom · Anthropic Messages</option>
+          </select>
+          <p class="note" id="tip"></p>
+          <div id="address">
+            <label for="endpoint">HTTPS endpoint</label>
+            <input
+              id="endpoint"
+              type="url"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="off"
+              maxlength="1024"
+            />
+          </div>
+          <p id="destination"></p>
+          <label for="model">Model ID <span id="pickHint">Choose or type</span></label>
+          <input
+            id="model"
+            list="models"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="Model name from your provider"
+            maxlength="150"
+          />
+          <datalist id="models"></datalist>
+          <div id="picks"></div>
+          <label for="token"><b id="keyName">Access token</b> <span>Session only</span></label>
+          <input
+            id="token"
+            type="password"
+            autocomplete="off"
+            placeholder="API key or personal token"
+            maxlength="4096"
+            spellcheck="false"
+          />
+          <p class="note" id="hint">
+            Use a trusted CORS gateway with a short-lived token. Keep permanent keys in a secure
+            backend. Provider charges may apply.
+          </p>
+          <p role="alert" id="problem"></p>
+          <button id="start" class="primary">Start chat <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section id="thread" hidden aria-label="Conversation">
+        <div class="identity">
+          <div><strong id="name"></strong><span id="host"></span></div>
+          <button id="editRole">Instructions</button>
+        </div>
+        <div id="feed">
+          <div id="welcome">
+            <img src="../brand/symbol.svg" width="46" height="46" alt="" />
+            <h2>What are you working on?</h2>
+            <div id="ideas">
+              <button
+                data-prompt="Turn this brief into an ordered plan with milestones, risks and a first action. Ask about missing details first.&#10;&#10;"
+              >
+                Plan a project
+              </button>
+              <button
+                data-prompt="Edit this draft for clarity and concision. Keep my voice and explain your three key edits.&#10;&#10;"
+              >
+                Polish a draft
+              </button>
+              <button
+                data-prompt="Summarize these notes into decisions, open questions and actions. Only assign owners if named.&#10;&#10;"
+              >
+                Summarize notes
+              </button>
+            </div>
+          </div>
+          <div id="messages" role="log" aria-label="Chat messages"></div>
+        </div>
+        <div id="dock"></div>
+        <p class="note foot">
+          Includes up to 6 previous turns. Disconnect clears this chat and its key.
+        </p>
+      </section>
+      <div id="composer">
+        <div class="compose">
+          <textarea
+            id="draft"
+            aria-label="Message"
+            placeholder="Write or paste a prompt…"
+            rows="4"
+            maxlength="16000"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+          <div class="row">
+            <button id="browse" title="Browse prompts">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Insert
+            </button>
+            <button id="voice">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10a8 8 0 0016 0M12 18v4M9 22h6" />
+                <rect x="9" y="2" width="6" height="12" rx="3" /></svg
+              >Voice
+            </button>
+            <button id="copyDraft">Copy</button>
+            <button class="primary" id="send" hidden>Send ↑</button>
+            <button id="stop" hidden>Stop</button>
+          </div>
+        </div>
+        <div class="bar">
+          <p role="status" id="status"></p>
+          <button id="quiet" hidden>Stop voice</button>
+        </div>
+      </div>
+    </main>
+    <dialog id="library" aria-labelledby="libTitle">
+      <div class="dialogHead">
+        <h3 id="libTitle">Prompt handbook</h3>
+        <button data-close>Close</button>
+      </div>
+      <div id="shelf">
+        <div class="searchRow">
+          <input
+            type="search"
+            id="search"
+            placeholder="Search title, topic or prompt…"
+            aria-label="Search prompts"
+            autocomplete="off"
+          /><select id="format" aria-label="Filter by type">
+            <option value="">All types</option>
+            <option>Model</option>
+            <option>Agent</option>
+            <option>Template</option>
+          </select>
+        </div>
+        <div class="bookMeta">
+          <span id="count" role="status"></span><button id="save" hidden>Save original PDF</button
+          ><a id="webBook" href="../prompt-library/" target="_blank" rel="noopener noreferrer"
+            >Get the free PDF ↗</a
+          >
+        </div>
+        <p role="status" id="saveNote"></p>
+        <div id="list"></div>
+      </div>
+      <div id="preview" hidden>
+        <button id="return">← Results</button>
+        <p id="meta" class="kicker"></p>
+        <h4 id="title"></h4>
+        <textarea
+          id="editor"
+          aria-label="Edit prompt"
+          maxlength="16000"
+          spellcheck="false"
+        ></textarea>
+        <div class="row">
+          <button id="example">Example</button><button id="copyPrompt">Copy</button
+          ><button class="primary" id="use">Insert prompt</button>
+        </div>
+        <p id="editNote" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="settings" aria-labelledby="roleTitle">
+      <div class="dialogHead">
+        <h3 id="roleTitle">Chat instructions</h3>
+        <button data-close>Cancel</button>
+      </div>
+      <div class="inner">
+        <label for="role">Starting point</label>
+        <select id="role">
+          <option value="">Custom</option>
+          <option
+            value="Answer in concise steps. State assumptions, distinguish evidence from uncertainty and ask for missing information."
+          >
+            Analyst
+          </option>
+          <option
+            value="Review the code I provide. Explain likely causes, suggest the smallest safe change and include tests. Do not claim you ran commands."
+          >
+            Code reviewer
+          </option>
+          <option
+            value="Keep my tone. Edit for clarity and accuracy, then list the most important changes."
+          >
+            Editor
+          </option>
+          <option
+            value="Teach the topic in small steps. Give one example and check my understanding before moving on."
+          >
+            Tutor
+          </option>
+        </select>
+        <label for="rules">Sent with each message in this chat</label>
+        <textarea
+          id="rules"
+          rows="5"
+          maxlength="4000"
+          placeholder="Set a role, language or output format…"
+        ></textarea>
+        <button class="primary" id="apply">Apply instructions</button>
+      </div>
+    </dialog>
+    <dialog id="speech" aria-labelledby="speechTitle">
+      <div class="dialogHead">
+        <h3 id="speechTitle">Voice chat</h3>
+        <button data-close>Close</button>
+      </div>
+      <div class="inner">
+        <label for="language">Language</label>
+        <select id="language">
+          <option value="en-US">English</option>
+          <option value="bn-BD">বাংলা</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="es-ES">Español</option>
+          <option value="fr-FR">Français</option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="aloud" />Read new replies aloud</label>
+        <p class="note">
+          Voice services may process audio or text online. Review the draft before you send it.
+        </p>
+        <p id="speechHelp"></p>
+        <button class="primary" id="listen">Start dictation</button>
+      </div>
+    </dialog>
+  </body>
+</html>

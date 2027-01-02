@@ -16,7 +16,7 @@ The website can evolve without a visual baseline approval or per-file hash manif
 
 ## AGORA downloads
 
-The workspace stays at `https://mongwoi-labs.github.io/AGORA/`. The public download page is `https://mongwoilabs.me/products/agora/#install`. Only the published stable AGORA release is eligible. Publishing an app or approving a new build still happens in the AGORA project.
+The workspace, API chat and prompt handbook run under `https://mongwoilabs.me/products/agora/workspace/`. Stage the verified web export from the AGORA release under `products/agora/workspace` and review its SHA-256 inventory in `site/workspace.json` together. The build checks every file, including the original PDF. Future desktop and Android download refreshes remain independent of web changes. The public download page is `https://mongwoilabs.me/products/agora/#install`. Only the published stable AGORA release is eligible. Publishing an app or approving a new build still happens in the AGORA project.
 
 - Pages checks GitHub Releases at minute 23 of each hour, on manual runs and on main pushes. An unchanged scheduled check skips the build. Use the **Validate and publish Mongwoi Labs** workflow on main for an immediate refresh.
 - The checked-in manifest and signed APK are the branch fallback. Pull requests verify them against their exact published tag. Pages checks this fallback before staging a newer release in its disposable checkout. The workflow has no repository write permission. Production can advance beyond the pinned fallback without changing the site's commit.

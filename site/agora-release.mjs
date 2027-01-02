@@ -1,7 +1,6 @@
-// The app stays on GitHub Pages. Only versioned release data enters the static site.
+// The workspace is served on Mongwoi Labs. Desktop downloads use verified release assets.
 import {readFileSync} from 'node:fs';
 
-export const app = 'https://mongwoi-labs.github.io/AGORA/';
 export const repo = 'https://github.com/mongwoi-labs/AGORA';
 export const suffixes = {
   android: 'Android.apk',
