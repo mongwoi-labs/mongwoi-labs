@@ -1,7 +1,15 @@
+import {agentMap} from './agora-map.mjs';
 import {arrow} from './showcase.mjs';
 import {app, apk, dateLabel, files, published, version} from './agora-release.mjs';
 const download = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
 
+const devices = {
+  Android: 'M3 16h18M4 16a8 8 0 0 1 16 0M8 9 6 5m10 4 2-4M9 12v.4m6-.4v.4',
+  Windows: 'M3 5 21 3v18L3 19ZM3 12h18M11 4v16',
+  Mac: 'M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v11H4ZM2 18h20l-2 2H4Z',
+  iOS: 'M8 3h8q2 0 2 2v14q0 2-2 2H8q-2 0-2-2V5q0-2 2-2ZM11 17.5h2'
+};
+const device = name => '<svg class="ag-device" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+devices[name]+'"/></svg>';
 export function agoraPage(u) {
   const workspace = '<a href="'+app+'" class="ag-primary" rel="noopener noreferrer">Open workspace '+arrow(true)+'</a>';
   const binary = (file, title) => '<a href="'+file.url+'" rel="noopener noreferrer">'+download+title+' · '+file.size+'</a>';
@@ -11,14 +19,11 @@ export function agoraPage(u) {
         <div class="ag-intro">
           <div class="ag-signature"><img src="${u('assets/releases/agora.svg')}" width="42" height="42" alt="">AGORA <span>${version}</span></div>
           <h1>Your AI team.<br><em>One dashboard.</em></h1>
-          <p>Organize up to 12 AI tabs on Android and desktop. Give each agent a task, pass drafts between them and keep their answers in one project.</p>
+          <p>Give each agent a role, share one brief and pass drafts between up to 12 AI tabs on Android and desktop.</p>
           <div class="ag-choices">${workspace}<a href="#install" class="ag-secondary">${download} Downloads</a></div>
           <p class="ag-small">Free and open source · No AGORA account required</p>
         </div>
-        <div class="ag-orbit">
-          <canvas aria-hidden="true" data-agora-globe></canvas>
-          <button type="button" hidden data-agora-motion>Pause motion</button>
-        </div>
+        ${agentMap(u)}
       </div>
     </section>
     <section id="install" tabindex="-1" class="wrap ag-install" aria-labelledby="ag-downloads">
@@ -27,13 +32,13 @@ export function agoraPage(u) {
         <a href="${files.checksums.url}" rel="noopener noreferrer">Verify downloads ${arrow(true)}</a>
       </div>
       <div class="ag-platforms">
-        <article><h3>Android</h3><p>Android 8 or later. Open Sessions to add AI tabs on compatible devices.</p>
+        <article><h3>${device('Android')}Android</h3><p>Android 8 or later. Open Sessions to add AI tabs on compatible devices.</p>
           <a href="${u(apk)}" download>${download} Download APK · ${files.android.size}</a></article>
-        <article><h3>Windows</h3><p>For Intel and AMD 64-bit PCs. Close AGORA, then run Setup to install or upgrade.</p>
+        <article><h3>${device('Windows')}Windows</h3><p>For Intel and AMD 64-bit PCs. Close AGORA, then run Setup to install or upgrade.</p>
           ${binary(files.windows,'Windows x64')}</article>
-        <article><h3>Mac</h3><p>Check About This Mac to choose the right download for your processor.</p>
+        <article><h3>${device('Mac')}Mac</h3><p>Check About This Mac to choose the right download for your processor.</p>
           ${binary(files.silicon,'Apple silicon')}${binary(files.intel,'Intel Mac')}</article>
-        <article><h3>iPhone &amp; iPad</h3><p>Open AGORA in Safari. Choose Share, then Add to Home Screen to install the web app.</p>
+        <article><h3>${device('iOS')}iPhone &amp; iPad</h3><p>Open AGORA in Safari. Choose Share, then Add to Home Screen to install the web app.</p>
           <a href="${app}" rel="noopener noreferrer">Open web app ${arrow(true)}</a></article>
       </div>
       <p class="ag-caution">Windows is unsigned. Mac builds are ad hoc signed and lack Apple notarization. If your device blocks installation, use the web app and keep security protections on.</p>
@@ -49,21 +54,21 @@ export function agoraPage(u) {
     <section class="wrap ag-tour" aria-labelledby="ag-tour-title">
       <div>
         <p class="kicker">Inside the workspace</p>
-        <h2 id="ag-tour-title">Give every agent<br>a role.</h2>
-        <p>Browse 51 prompts across 17 topics. Start with a complete example, edit it for your project and use the follow-up to refine the answer. Choose <strong>Get the free PDF</strong> in the prompt library for 200 prompts in the 210-page handbook.</p>
+        <h2 id="ag-tour-title">Give every agent <br>a role.</h2>
+        <p>Browse 51 prompts across 17 topics. Start with a complete example, edit it for your project and use the follow-up to refine the answer. Select <strong>Get the free PDF</strong> for the 210-page handbook with 200 prompts.</p>
         <p>Choose <strong>Run team → Relay</strong> to pass source notes to a writer, then send the draft to an editor. Resume the project later or export the final report.</p>
         ${workspace}
       </div>
-      <figure><img src="${u('assets/previews/agora.webp')}" loading="lazy" width="1280" height="906" alt="AGORA team dashboard with a shared brief, prompt library and three side-by-side agent assignments."></figure>
+      <figure><img src="${u('assets/previews/agora.webp')}" loading="lazy" width="1440" height="906" alt="AGORA web dashboard with a shared brief, prompt library and three side-by-side agent assignments."></figure>
     </section>
-    <section class="wrap ag-info" aria-label="Using AGORA">
-      <details open><summary>How do agents run?</summary>
+    <section class="wrap ag-info" aria-labelledby="ag-help"><h2 id="ag-help">Using AGORA</h2>
+      <details><summary>How do agents run?</summary>
         <p>In the web or desktop edition, load a compatible GGUF model to run tasks locally. Small models can run two jobs at once on suitable hardware. No model is included. For services like Claude and Manus, copy your assignment, submit it in the provider’s own interface and paste the reply back. Sign-in and provider limits apply.</p></details>
       <details><summary>Can I use multiple accounts?</summary>
         <p>Choose from 31 AI websites and tools. On Android, choose Sessions → Open team or + Panel to add up to 12 AI tabs. Swipe the numbered tabs above the grid to reach the rest of your team. Separate sign-ins require Android System WebView with multiple profiles. Desktop supports up to 12 temporary sessions alongside the dashboard. External browser tabs may share a login. Use separate browser profiles for different accounts.</p></details>
       <details><summary>How do Parallel and Relay work?</summary>
         <p>Choose Run team and select your agents. Parallel gives everyone an independent task. Relay passes the last result to the next agent. Eligible local models can run automatically on web and desktop. On Android and external sites, you review, paste and send each task. Save the reply to continue. The current run stays on your device. Export a report before replacing it.</p></details>
-      <details open><summary>What do the usage charts measure?</summary>
+      <details><summary>What do the usage charts measure?</summary>
         <p>Agent usage shows each agent’s share of project runs. If one agent handles three of six runs, its share is 50%. Successful local runs count automatically on the web and desktop. Saving an external result inside a team run counts once. Use Log run only for separate work. Filter by agent, service or account label. The dashboard cannot read provider quotas, token counts or billing.</p></details>
       <details><summary>How do I move between devices?</summary>
         <p>Export a project as JSON and import it on the other device. Each installation keeps its own data. Run history and account labels stay on the original device. Back up your library separately before clearing storage or uninstalling. Local files and exports are unencrypted.</p></details>
