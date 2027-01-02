@@ -119,6 +119,7 @@ test('the Hub opens directly and all nine previews keep local dialogs, including
       const {createHash}=await import('node:crypto');
       const hash=createHash('sha256').update(await fs.readFile('dist'+apk.slice(base.length))).digest('hex');
       assert.equal(hash,files.android.sha256);
+      if(version==='2.7.0') assert.equal(hash,'3c6b54d3867513a98c4b8701ba2e9b861dba2cf058b40d156cd58035ec646756');
       if(version==='2.5.0') assert.equal(hash,'74cc7ff63648942ad8f6f874a454319088b6328ec59416de5a82591b8c98bcba');
       assert.equal((await fs.stat('dist'+apk.slice(base.length))).size,files.android.bytes);
       assert.match(content,/up to 12 AI tabs/);
@@ -363,7 +364,7 @@ test('structured data describes the visible organization, navigation and learnin
 test('AGORA listings, downloads and search metadata describe the same current release',async()=>{
   for(const route of [...routes,'404/']){
     const html=await fs.readFile(path.join('dist',route,'index.html'),'utf8');
-    assert.doesNotMatch(html,/AGORA[ -]2\.[0-4]\b|AGORA\/releases\/download\/v2\.[0-4]\b|Get 2\.[0-4]\b|compare their answers/i,route);
+    assert.doesNotMatch(html,/AGORA[ -]2\.[0-6]\b|AGORA\/releases\/download\/v2\.[0-6]\b|Get 2\.[0-6]\b|compare their answers/i,route);
     for (const link of html.matchAll(/<a [^>]*class="[^"]*agora-link[^"]*"[^>]*>/g)) {
       assert.ok(link[0].includes('href="'+base+'/products/agora/"'),route);
       assert.ok(link[0].includes('AGORA Get '+version+' · Open workspace and downloads'),route);
